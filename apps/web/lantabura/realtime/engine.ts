@@ -39,6 +39,7 @@ export const startRealtime = (rootStore: RootStore) => {
   let seenBeforeHello = seenAt;
   let clockOffset = 0;
   let missedSince: number | undefined;
+  let gaps = 0;
   const sawStream = () => {
     seenAt = Date.now() + clockOffset;
   };
@@ -184,6 +185,7 @@ export const startRealtime = (rootStore: RootStore) => {
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
     const board = getBoard();
     const since = missedSince;
+    const gap = gaps;
     if (!workspaceSlug || !workspaceId || !board || since === undefined) {
       missedSince = undefined;
       return;
@@ -230,8 +232,8 @@ export const startRealtime = (rootStore: RootStore) => {
           await syncBoard(workspaceSlug, part);
         }
       }
-      // unless events were missed again while loading
-      if (missedSince === since) missedSince = undefined;
+      // unless events were missed again while loading: the queued run needs it
+      if (gaps === gap) missedSince = undefined;
     } catch (error) {
       console.debug("[realtime] board catch-up failed", error);
       boardRefetch.request(RETRY_MS * 5);
@@ -256,6 +258,7 @@ export const startRealtime = (rootStore: RootStore) => {
     // on a reconnect the new `hello` has already moved `seenAt` on
     const from = reason === "reconnect" ? seenBeforeHello : seenAt;
     missedSince = Math.min(missedSince ?? from, from);
+    gaps += 1;
     boardRefetch.request();
     notifications.request();
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
