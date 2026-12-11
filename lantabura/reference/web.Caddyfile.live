@@ -1,0 +1,60 @@
+{
+	servers {
+		trusted_proxies static private_ranges
+	}
+
+	# handle must come after rate_limit, or the SPA shell below would skip the rate limit.
+	order rate_limit before handle
+}
+
+:3000 {
+	root * /usr/share/caddy/html
+
+	# Lantabura: /assets/* are content-hashed JS/CSS; one Plane page load fetches ~300 of them,
+	# which alone exceeded the 300/min limit. Rate-limit everything except /assets/*.
+	@not_assets not path /assets/*
+	rate_limit @not_assets {
+		zone static {
+			key {client_ip}
+			events 300
+			window 1m
+		}
+	}
+
+	# Lantabura: /assets/* filenames contain a content hash, so they never change in place.
+	# Let browsers and Cloudflare cache them for a year. Only for files that exist, so the
+	# index.html SPA fallback for a missing asset is never cached. index.html is not affected.
+	@hashed_assets {
+		path /assets/*
+		file
+	}
+	header @hashed_assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Security headers (HSTS is set at the TLS terminator)
+	header {
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		X-XSS-Protection "1; mode=block"
+	}
+
+	# SPA fallback
+	try_files {path} /index.html
+
+	# Lantabura: plane-realtime. The SPA page (index.html, also used as the fallback above)
+	# gets one extra <script> that reloads open boards when work items change elsewhere.
+	# index.html itself is read as-is (readFile does not run templates inside it).
+	@spa_shell path / /index.html
+	handle @spa_shell {
+		header Content-Type "text/html; charset=utf-8"
+		templates
+		respond `{{ readFile "/index.html" | replace "</head>" "<script defer src=\"/realtime/client.js\"></script></head>" }}` 200
+	}
+
+	file_server
+
+	# Access logs to stdout (default in Caddy)
+	log {
+		output stdout
+		format console
+	}
+}
