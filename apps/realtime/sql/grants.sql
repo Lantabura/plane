@@ -25,6 +25,8 @@ GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at,
   ON issue_labels TO plane_realtime;
 GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON issue_comments TO plane_realtime;
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issue_links TO plane_realtime;
 
 GRANT SELECT (id, receiver_id, workspace_id, created_at, updated_at, deleted_at, read_at)
   ON notifications TO plane_realtime;

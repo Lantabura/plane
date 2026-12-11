@@ -46,6 +46,7 @@ export type SourceTable =
   | "issue_assignees"
   | "issue_labels"
   | "issue_comments"
+  | "issue_links"
   | "notifications"
   | "states"
   | "labels"

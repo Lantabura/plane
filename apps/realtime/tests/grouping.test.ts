@@ -60,6 +60,7 @@ describe("groupRows: issue events", () => {
       row("module_issues", { issueId: "i2" }),
       row("issue_assignees", { issueId: "i3" }),
       row("issue_comments", { issueId: "i4" }),
+      row("issue_links", { issueId: "i5" }),
     ]);
     expect(delivery.data).toMatchObject({
       items: [
@@ -67,6 +68,7 @@ describe("groupRows: issue events", () => {
         { i: "i2", t: ["props"] },
         { i: "i3", t: ["props"] },
         { i: "i4", t: ["comments"] },
+        { i: "i5", t: ["links"] },
       ],
     });
   });
