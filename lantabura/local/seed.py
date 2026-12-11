@@ -9,6 +9,7 @@
 
 import os
 from datetime import date, timedelta
+from uuid import uuid4
 
 from django.core.cache import cache
 from rest_framework.test import APIClient
@@ -107,7 +108,9 @@ else:
             f"{project_url}/issues/",
             {
                 "name": f"Test work item {n:02d}",
-                "description_html": f"<p>Seeded description for work item {n:02d}.</p>",
+                # As the editor stores it: otherwise the first viewer saves it back, which looks like their edit.
+                "description_html": f'<p class="editor-paragraph-block" data-id="{uuid4()}">'
+                f"Seeded description for work item {n:02d}.</p>",
                 "state_id": states[n % len(states)]["id"],
                 "priority": priorities[n % len(priorities)],
                 "assignee_ids": [str(u.id) for u in assignees[n % len(assignees)]],
