@@ -24,6 +24,8 @@ import { IssueTypeSwitcher } from "@/components/issues/issue-type-switcher";
 // plane web hooks
 // services
 import { WorkItemVersionService } from "@/services/issue";
+// lantabura: realtime sync
+import { RemoteDescriptionNotice } from "@/lantabura/realtime/description-notice";
 // local components
 import type { TIssueOperations } from "../issue-detail";
 import { DescriptionOverflow } from "../issue-detail/description-overflow";
@@ -146,6 +148,8 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
           workspaceSlug={workspaceSlug}
         />
       </DescriptionOverflow>
+      {/* lantabura: remote description changes */}
+      <RemoteDescriptionNotice issueId={issue.id} editorRef={editorRef} isSubmitting={isSubmitting} />
 
       <div className="flex items-center justify-between gap-2">
         {currentUser && (

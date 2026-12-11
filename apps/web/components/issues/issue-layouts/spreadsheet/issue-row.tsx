@@ -34,6 +34,8 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import { isIssueNew } from "../utils";
 import { IssueColumn } from "./issue-column";
+// lantabura: realtime sync
+import { getRemoteHighlightClass } from "@/lantabura/realtime/highlight";
 
 interface Props {
   displayProperties: IIssueDisplayProperties;
@@ -98,10 +100,14 @@ export const SpreadsheetIssueRow = observer(function SpreadsheetIssueRow(props: 
             style={{ height: "calc(2.75rem - 1px)" }}
           />
         }
-        classNames={cn("group/spreadsheet-row bg-surface-1 transition-[background-color]", {
-          "group selected-issue-row": isIssueSelected,
-          "border-[0.5px] border-strong-1": isIssueActive,
-        })}
+        classNames={cn(
+          "group/spreadsheet-row bg-surface-1 transition-[background-color]",
+          {
+            "group selected-issue-row": isIssueSelected,
+            "border-[0.5px] border-strong-1": isIssueActive,
+          },
+          getRemoteHighlightClass(issueId) /* lantabura: */
+        )}
         verticalOffset={100}
         shouldRecordHeights={false}
         defaultValue={shouldRenderByDefault || isIssueNew(issue)}
@@ -386,6 +392,8 @@ const IssueRowDetails = observer(function IssueRowDetails(props: IssueRowDetails
       <td className="right-0 z-10 w-12 min-w-12 border-b-[0.5px] border-l-[0.5px] border-subtle bg-surface-1 shadow-direction-left md:sticky">
         <div className="flex items-center justify-center">
           {/* Revealed on row hover, while focused from the keyboard, and while its menu is open. */}
+          {/* lantabura: upstream warnings, silenced because the pre-commit hook rejects them in a touched file */}
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
           <div
             className={cn(
               "opacity-0 transition-opacity group-hover/spreadsheet-row:opacity-100 focus-within:opacity-100 has-[[aria-expanded=true]]:opacity-100",

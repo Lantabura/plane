@@ -12,6 +12,8 @@ import type { TIssue } from "@plane/types";
 // helpers
 import { getCurrentDateTimeInISO } from "@plane/utils";
 import { rootStore } from "@/lib/store-context";
+// lantabura: realtime sync
+import { markLocalWrite } from "@/lantabura/realtime/local-writes";
 // services
 import { IssueService } from "@/services/issue";
 
@@ -107,6 +109,7 @@ export class IssueStore implements IIssueStore {
    */
   updateIssue = (issueId: string, issue: Partial<TIssue>) => {
     if (!issue || !issueId || !this.issuesMap[issueId]) return;
+    markLocalWrite(issueId, issue); // lantabura: realtime defers its own echo
     runInAction(() => {
       set(this.issuesMap, [issueId, "updated_at"], getCurrentDateTimeInISO());
       Object.keys(issue).forEach((key) => {
