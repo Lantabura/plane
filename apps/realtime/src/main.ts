@@ -1,0 +1,47 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { createAuthenticator } from "./auth";
+import { PollingChangeSource } from "./change-source";
+import { createDatabase } from "./db";
+import { Hub } from "./hub";
+import { MembershipCache } from "./membership";
+import { startServer } from "./server";
+
+function positiveInteger(name: string, fallback: number): number {
+  const value = Number(process.env[name] || fallback);
+  if (!Number.isInteger(value) || value <= 0) throw new Error(`${name} must be a positive integer`);
+  return value;
+}
+
+const port = positiveInteger("PORT", 3000);
+const pollMs = positiveInteger("POLL_MS", 1500);
+const apiUrl = process.env.PLANE_API_URL || "http://api:8000";
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) throw new Error("DATABASE_URL is required");
+
+const database = createDatabase(databaseUrl);
+const source = new PollingChangeSource(database, { pollMs });
+const membership = new MembershipCache((userId) => database.accessFor(userId));
+const hub = new Hub(membership);
+
+const server = startServer({
+  port,
+  pollMs,
+  authenticate: createAuthenticator({ apiUrl }),
+  membership,
+  hub,
+  status: source,
+});
+source.start(
+  (rows) => hub.publish(rows),
+  (reason) => hub.resync(reason)
+);
+
+console.log(`plane-realtime listening on :${server.port}, polling every ${pollMs} ms`);
+
+// As PID 1 in a container, the process ignores signals it does not handle.
+for (const signal of ["SIGTERM", "SIGINT"] as const) process.on(signal, () => process.exit(0));
