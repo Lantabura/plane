@@ -17,6 +17,9 @@ import { UserService } from "@/services/user.service";
 // store
 import type { CoreRootStore } from "../root.store";
 
+// lantabura: "en" is the untouched backend default, so display Indonesian for it
+const toDisplayLanguage = (language: string) => (language === "en" ? "id" : language) as TLanguage;
+
 type TError = {
   status: string;
   message: string;
@@ -112,7 +115,7 @@ export class ProfileStore implements IUserProfileStore {
         this.data = userProfile;
       });
       if (userProfile.language) {
-        void setLanguage(userProfile.language as TLanguage);
+        void setLanguage(toDisplayLanguage(userProfile.language)); // lantabura: default to Indonesian
       }
       return userProfile;
     } catch (error) {
@@ -139,7 +142,7 @@ export class ProfileStore implements IUserProfileStore {
         this.mutateUserProfile(data);
       }
       if (data.language) {
-        void setLanguage(data.language as TLanguage);
+        void setLanguage(toDisplayLanguage(data.language)); // lantabura: default to Indonesian
       }
       const userProfile = await this.userService.updateCurrentUserProfile(data);
       return userProfile;

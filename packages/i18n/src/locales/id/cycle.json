@@ -2,39 +2,39 @@
   "active_cycle": {
     "empty_state": {
       "progress": {
-        "title": "Tambahkan item kerja ke siklus untuk melihat kemajuannya"
+        "title": "Tambahkan work item ke cycle untuk melihat progresnya"
       },
       "chart": {
-        "title": "Tambahkan item kerja ke siklus untuk melihat grafik burndown."
+        "title": "Tambahkan work item ke cycle untuk melihat grafik burndown."
       },
       "priority_issue": {
-        "title": "Amati item kerja prioritas yang ditangani dalam siklus pada pandangan pertama."
+        "title": "Lihat sekilas work item prioritas tinggi yang dikerjakan di cycle ini."
       },
       "assignee": {
-        "title": "Tambahkan penugasan ke item kerja untuk melihat pembagian kerja berdasarkan penugasan."
+        "title": "Tambahkan penanggung jawab ke work item untuk melihat pembagian kerja per penanggung jawab."
       },
       "label": {
-        "title": "Tambahkan label ke item kerja untuk melihat pembagian kerja berdasarkan label."
+        "title": "Tambahkan label ke work item untuk melihat pembagian kerja per label."
       }
     }
   },
   "cycle": {
-    "label": "{count, plural, one {Siklus} other {Siklus}}",
-    "no_cycle": "Tidak ada siklus"
+    "label": "{count, plural, one {Cycle} other {Cycle}}",
+    "no_cycle": "Tanpa cycle"
   },
   "active_cycle_analytics": {
     "empty_state": {
       "progress": {
-        "title": "Tambahkan item kerja ke siklus untuk melihat\n kemajuannya"
+        "title": "Tambahkan work item ke cycle untuk melihat\n progresnya"
       },
       "priority": {
-        "title": "Amati item kerja prioritas tinggi yang ditangani dalam\n siklus secara sekilas."
+        "title": "Lihat sekilas work item prioritas tinggi yang dikerjakan\n di cycle ini."
       },
       "assignee": {
-        "title": "Tambahkan penanggung jawab ke item kerja untuk melihat\n pembagian pekerjaan berdasarkan penanggung jawab."
+        "title": "Tambahkan penanggung jawab ke work item untuk melihat\n pembagian kerja per penanggung jawab."
       },
       "label": {
-        "title": "Tambahkan label ke item kerja untuk melihat\n pembagian pekerjaan berdasarkan label."
+        "title": "Tambahkan label ke work item untuk melihat\n pembagian kerja per label."
       }
     }
   }

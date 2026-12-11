@@ -1,58 +1,58 @@
 {
   "stickies": {
-    "title": "Catatan tempel Anda",
+    "title": "Sticky kamu",
     "placeholder": "klik untuk mengetik di sini",
-    "all": "Semua catatan tempel",
-    "no-data": "Tuliskan sebuah ide, tangkap momen aha, atau catat pemikiran brilian. Tambahkan catatan tempel untuk memulai.",
-    "add": "Tambah catatan tempel",
+    "all": "Semua Sticky",
+    "no-data": "Catat ide, momen aha, atau gagasan yang melintas. Tambahkan Sticky untuk memulai.",
+    "add": "Tambah Sticky",
     "search_placeholder": "Cari berdasarkan judul",
-    "delete": "Hapus catatan tempel",
-    "delete_confirmation": "Apakah Anda yakin ingin menghapus catatan tempel ini?",
+    "delete": "Hapus Sticky",
+    "delete_confirmation": "Yakin ingin menghapus Sticky ini?",
     "empty_state": {
-      "simple": "Tuliskan sebuah ide, tangkap momen aha, atau catat pemikiran brilian. Tambahkan catatan tempel untuk memulai.",
+      "simple": "Catat ide, momen aha, atau gagasan yang melintas. Tambahkan Sticky untuk memulai.",
       "general": {
-        "title": "Catatan tempel adalah catatan cepat dan tugas yang Anda buat secara langsung.",
-        "description": "Tangkap pemikiran dan ide Anda dengan mudah dengan membuat catatan tempel yang dapat Anda akses kapan saja dan dari mana saja.",
+        "title": "Sticky adalah catatan cepat dan daftar tugas yang kamu tulis sambil jalan.",
+        "description": "Tangkap pikiran dan ide dengan mudah lewat Sticky yang bisa kamu akses kapan saja dan di mana saja.",
         "primary_button": {
-          "text": "Tambah catatan tempel"
+          "text": "Tambah Sticky"
         }
       },
       "search": {
-        "title": "Itu tidak cocok dengan salah satu catatan tempel Anda.",
-        "description": "Coba istilah yang berbeda atau beri tahu kami\njika Anda yakin pencarian Anda benar. ",
+        "title": "Tidak ada Sticky kamu yang cocok.",
+        "description": "Coba kata kunci lain atau beri tahu kami\nkalau kamu yakin pencarianmu sudah benar. ",
         "primary_button": {
-          "text": "Tambah catatan tempel"
+          "text": "Tambah Sticky"
         }
       }
     },
     "toasts": {
       "errors": {
-        "wrong_name": "Nama catatan tempel tidak boleh lebih dari 100 karakter.",
-        "already_exists": "Sudah ada catatan tempel dengan tidak ada deskripsi"
+        "wrong_name": "Nama Sticky tidak boleh lebih dari 100 karakter.",
+        "already_exists": "Sudah ada Sticky tanpa deskripsi"
       },
       "created": {
-        "title": "Catatan tempel berhasil dibuat",
-        "message": "Catatan tempel telah berhasil dibuat"
+        "title": "Sticky dibuat",
+        "message": "Sticky berhasil dibuat"
       },
       "not_created": {
-        "title": "Catatan tempel tidak dibuat",
-        "message": "Catatan tempel tidak dapat dibuat"
+        "title": "Sticky tidak dibuat",
+        "message": "Sticky tidak bisa dibuat"
       },
       "updated": {
-        "title": "Catatan tempel diperbarui",
-        "message": "Catatan tempel telah berhasil diperbarui"
+        "title": "Sticky diperbarui",
+        "message": "Sticky berhasil diperbarui"
       },
       "not_updated": {
-        "title": "Catatan tempel tidak diperbarui",
-        "message": "Catatan tempel tidak dapat diperbarui"
+        "title": "Sticky tidak diperbarui",
+        "message": "Sticky tidak bisa diperbarui"
       },
       "removed": {
-        "title": "Catatan tempel dihapus",
-        "message": "Catatan tempel telah berhasil dihapus"
+        "title": "Sticky dihapus",
+        "message": "Sticky berhasil dihapus"
       },
       "not_removed": {
-        "title": "Catatan tempel tidak dihapus",
-        "message": "Catatan tempel tidak dapat dihapus"
+        "title": "Sticky tidak dihapus",
+        "message": "Sticky tidak bisa dihapus"
       }
     }
   }

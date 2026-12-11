@@ -2,140 +2,140 @@
   "product_tour": {
     "workitems": {
       "step_zero": {
-        "title": "Selamat datang di ruang kerja Anda",
-        "description": "Untuk membantu Anda memulai, kami telah membuat Proyek Demo untuk Anda. Mari tambahkan item pekerjaan pertama Anda."
+        "title": "Selamat datang di workspace kamu",
+        "description": "Supaya kamu cepat mulai, kami sudah membuatkan project demo. Yuk tambahkan work item pertama kamu."
       },
       "step_one": {
-        "title": "Klik \"+ Tambah item pekerjaan\"",
-        "description": "Mulailah dengan mengklik tombol \"+ Item Pekerjaan Baru\". Anda dapat membuat tugas, bug, atau jenis khusus yang sesuai dengan kebutuhan Anda."
+        "title": "Klik \"+ Tambah work item\"",
+        "description": "Mulai dengan klik tombol \"+ Work item baru\". Kamu bisa membuat tugas, bug, atau jenis kustom sesuai kebutuhan."
       },
       "step_two": {
-        "title": "Filter item pekerjaan Anda",
-        "description": "Gunakan filter untuk mempersempit daftar Anda dengan cepat. Anda dapat memfilter berdasarkan status, prioritas, atau anggota tim. "
+        "title": "Filter work item kamu",
+        "description": "Pakai filter untuk menyaring daftar dengan cepat. Kamu bisa memfilter berdasarkan status, prioritas, atau anggota tim. "
       },
       "step_three": {
-        "title": "Lihat, kelompokkan, dan urutkan item pekerjaan sesuai kebutuhan.",
-        "description": "Lihat properti yang diperlukan, dan kelompokkan atau urutkan item pekerjaan sesuai kebutuhan Anda."
+        "title": "Lihat, kelompokkan, dan urutkan work item sesuai kebutuhan.",
+        "description": "Lihat properti yang kamu butuhkan, lalu kelompokkan atau urutkan work item sesukamu."
       },
       "step_four": {
-        "title": "Visualisasikan sesuka Anda",
-        "description": "Pilih properti mana yang ingin Anda lihat dalam daftar. Anda juga dapat mengelompokkan dan mengurutkan item pekerjaan dengan cara Anda sendiri."
+        "title": "Tampilkan sesukamu",
+        "description": "Pilih properti yang ingin ditampilkan di daftar. Kamu juga bisa mengelompokkan dan mengurutkan work item dengan caramu sendiri."
       }
     },
     "cycle": {
       "step_zero": {
-        "title": "Buat kemajuan dengan Siklus",
-        "description": "Tekan Q untuk membuat Siklus. Beri nama dan tetapkan tanggal—hanya satu siklus per proyek."
+        "title": "Raih progres dengan Cycle",
+        "description": "Tekan Q untuk membuat Cycle. Beri nama dan atur tanggalnya — satu cycle per project."
       },
       "step_one": {
-        "title": "Buat siklus baru",
-        "description": "Tekan Q untuk membuat Siklus. Beri nama dan tetapkan tanggal—hanya satu siklus per proyek."
+        "title": "Buat cycle baru",
+        "description": "Tekan Q untuk membuat Cycle. Beri nama dan atur tanggalnya — satu cycle per project."
       },
       "step_two": {
         "title": "Klik \"+\"",
-        "description": "Mulailah dengan mengklik tombol \"+\". Tambahkan item pekerjaan baru atau yang sudah ada langsung dari halaman Siklus."
+        "description": "Mulai dengan klik tombol \"+\". Tambahkan work item baru atau yang sudah ada langsung dari halaman Cycle."
       },
       "step_three": {
-        "title": "Ringkasan siklus",
-        "description": "Lacak kemajuan siklus, produktivitas tim, dan prioritas—dan selidiki jika ada yang tertinggal."
+        "title": "Ringkasan cycle",
+        "description": "Lacak progres cycle, produktivitas tim, dan prioritas — lalu cari tahu kalau ada yang tertinggal."
       },
       "step_four": {
-        "title": "Transfer item pekerjaan",
-        "description": "Setelah tanggal jatuh tempo, siklus selesai secara otomatis. Pindahkan pekerjaan yang belum selesai ke siklus lain."
+        "title": "Pindahkan work item",
+        "description": "Setelah tanggal akhirnya lewat, cycle otomatis selesai. Pindahkan pekerjaan yang belum beres ke cycle lain."
       }
     },
     "module": {
       "step_zero": {
-        "title": "Bagi proyek Anda menjadi Modul",
-        "description": "Modul adalah proyek yang lebih kecil dan terfokus yang membantu pengguna mengelompokkan dan mengorganisir item pekerjaan dalam jangka waktu tertentu."
+        "title": "Pecah project kamu menjadi Module",
+        "description": "Module adalah project kecil yang terfokus untuk mengelompokkan dan merapikan work item dalam jangka waktu tertentu."
       },
       "step_one": {
-        "title": "Buat Modul",
-        "description": "Modul adalah proyek yang lebih kecil dan terfokus yang membantu pengguna mengelompokkan dan mengorganisir item pekerjaan dalam jangka waktu tertentu."
+        "title": "Buat Module",
+        "description": "Module adalah project kecil yang terfokus untuk mengelompokkan dan merapikan work item dalam jangka waktu tertentu."
       },
       "step_two": {
         "title": "Klik \"+\"",
-        "description": "Mulailah dengan mengklik tombol \"+\". Tambahkan item pekerjaan baru atau yang sudah ada langsung dari halaman Modul."
+        "description": "Mulai dengan klik tombol \"+\". Tambahkan work item baru atau yang sudah ada langsung dari halaman Module."
       },
       "step_three": {
-        "title": "Status modul",
-        "description": "Modul menggunakan status ini untuk membantu pengguna merencanakan dan melacak kemajuan serta tahapan dengan jelas."
+        "title": "Status module",
+        "description": "Module memakai status ini supaya perencanaan, progres, dan tahapannya mudah dilacak."
       },
       "step_four": {
-        "title": "Kemajuan modul",
-        "description": "Kemajuan modul dilacak melalui item yang diselesaikan, dengan analitik untuk memantau kinerja."
+        "title": "Progres module",
+        "description": "Progres module dihitung dari work item yang selesai, dengan analitik untuk memantau kinerja."
       }
     },
     "page": {
       "step_zero": {
-        "title": "Dokumentasikan dengan Halaman bertenaga AI",
-        "description": "Halaman di Plane memungkinkan Anda menangkap, mengorganisir, dan berkolaborasi pada info proyek—tanpa alat eksternal."
+        "title": "Dokumentasikan dengan Pages bertenaga AI",
+        "description": "Pages di Plane membantu kamu mencatat, merapikan, dan berkolaborasi soal info project — tanpa alat tambahan."
       },
       "step_one": {
-        "title": "Jadikan halaman Publik atau Privat",
-        "description": "Halaman dapat diatur sebagai publik, terlihat oleh semua orang di ruang kerja Anda, atau privat, hanya dapat diakses oleh Anda."
+        "title": "Jadikan page Publik atau Privat",
+        "description": "Page bisa diatur publik, terlihat oleh semua orang di workspace kamu, atau privat, hanya bisa diakses olehmu."
       },
       "step_two": {
         "title": "Gunakan perintah /",
-        "description": "Gunakan / pada halaman untuk menambahkan konten dari 16 jenis blok, termasuk daftar, gambar, tabel, dan embed."
+        "description": "Ketik / di page untuk menambahkan konten dari 16 jenis blok, termasuk daftar, gambar, tabel, dan embed."
       },
       "step_three": {
-        "title": "Tindakan halaman",
-        "description": "Setelah halaman Anda dibuat, Anda dapat mengklik menu ••• di sudut kanan atas untuk melakukan tindakan berikut."
+        "title": "Aksi page",
+        "description": "Setelah page dibuat, klik menu ••• di kanan atas untuk melakukan aksi berikut."
       },
       "step_four": {
         "title": "Daftar isi",
-        "description": "Dapatkan tampilan menyeluruh halaman Anda dengan mengklik ikon panel untuk melihat semua judul."
+        "description": "Lihat gambaran menyeluruh page dengan klik ikon panel untuk menampilkan semua heading."
       },
       "step_five": {
         "title": "Riwayat versi",
-        "description": "Halaman melacak semua edit dengan riwayat versi, memungkinkan Anda memulihkan versi sebelumnya jika diperlukan."
+        "description": "Pages menyimpan semua perubahan di riwayat versi, jadi kamu bisa memulihkan versi sebelumnya kapan pun perlu."
       }
     },
     "intake": {
       "step_zero": {
-        "title": "Sederhanakan permintaan dengan intake",
-        "description": "Fitur eksklusif Plane yang memungkinkan Tamu membuat item pekerjaan untuk bug, permintaan, atau tiket."
+        "title": "Sederhanakan permintaan dengan Intake",
+        "description": "Fitur khas Plane yang memungkinkan Tamu membuat work item untuk bug, permintaan, atau tiket."
       },
       "step_one": {
-        "title": "Permintaan intake terbuka/tertutup",
-        "description": "Permintaan yang tertunda tetap di tab Terbuka, dan setelah ditangani oleh admin atau anggota, mereka pindah ke Tertutup."
+        "title": "Permintaan Intake terbuka/ditutup",
+        "description": "Permintaan yang masih menunggu ada di tab Terbuka. Setelah ditangani admin atau anggota, permintaan pindah ke tab Ditutup."
       },
       "step_two": {
-        "title": "Terima/tolak permintaan yang tertunda",
-        "description": "Terima untuk mengedit dan memindahkan item pekerjaan ke proyek Anda, atau tolak untuk menandainya sebagai Dibatalkan."
+        "title": "Terima/tolak permintaan yang menunggu",
+        "description": "Terima untuk mengedit dan memindahkan work item ke project kamu, atau tolak untuk menandainya Dibatalkan."
       },
       "step_three": {
-        "title": "Tunda untuk sekarang",
-        "description": "Item pekerjaan dapat ditunda untuk ditinjau di lain waktu. Ini akan dipindahkan ke bagian bawah daftar permintaan terbuka Anda."
+        "title": "Tunda dulu",
+        "description": "Work item bisa ditunda untuk ditinjau nanti. Work item akan dipindahkan ke bagian bawah daftar permintaan terbuka."
       }
     },
     "mcp_connectors": {
       "step_zero": {
-        "title": "Berhenti berpindah tab. Hubungkan dunia Anda.",
-        "description": "Tautkan GitHub, Slack untuk melacak PR dan meringkas obrolan langsung di Plane AI."
+        "title": "Stop gonta-ganti tab. Hubungkan semuanya.",
+        "description": "Tautkan GitHub dan Slack untuk melacak PR dan meringkas obrolan langsung di Plane AI."
       }
     },
     "navigation": {
       "modal": {
-        "title": "Navigasi, dibayangkan ulang",
-        "sub_title": "Ruang kerja Anda sekarang lebih mudah dijelajahi dengan navigasi yang lebih cerdas dan disederhanakan.",
-        "highlight_1": "Struktur panel kiri yang disederhanakan untuk penemuan lebih cepat",
-        "highlight_2": "Pencarian global yang ditingkatkan untuk melompat ke apa pun secara instan",
-        "highlight_3": "Pengelompokan kategori yang lebih cerdas untuk kejelasan dan fokus",
-        "footer": "Ingin panduan singkat?"
+        "title": "Navigasi yang dirancang ulang",
+        "sub_title": "Workspace kamu sekarang lebih mudah dijelajahi dengan navigasi yang lebih pintar dan sederhana.",
+        "highlight_1": "Struktur panel kiri yang lebih ringkas, jadi semuanya lebih cepat ditemukan",
+        "highlight_2": "Pencarian global yang lebih baik untuk langsung lompat ke mana saja",
+        "highlight_3": "Pengelompokan kategori yang lebih pintar biar jelas dan fokus",
+        "footer": "Mau dipandu sebentar?"
       },
       "step_zero": {
-        "title": "Temukan apa pun secara instan",
-        "description": "Gunakan pencarian universal untuk melompat ke tugas, proyek, halaman, dan orang—tanpa meninggalkan alur Anda."
+        "title": "Temukan apa pun seketika",
+        "description": "Pakai pencarian universal untuk lompat ke tugas, project, page, dan orang — tanpa keluar dari alur kerjamu."
       },
       "step_one": {
-        "title": "Tetap kendalikan pembaruan",
-        "description": "Kotak masuk Anda menyimpan semua sebutan, persetujuan, dan aktivitas di satu tempat, sehingga Anda tidak pernah melewatkan pekerjaan penting."
+        "title": "Tetap pegang kendali atas pembaruan",
+        "description": "Kotak masuk kamu mengumpulkan semua sebutan, persetujuan, dan aktivitas di satu tempat, jadi pekerjaan penting tidak terlewat."
       },
       "step_two": {
-        "title": "Personalisasi Navigasi Anda",
-        "description": "Sesuaikan apa yang Anda lihat dan cara Anda bernavigasi di Preferensi."
+        "title": "Atur navigasi sesukamu",
+        "description": "Atur apa yang kamu lihat dan cara kamu bernavigasi di Preferensi."
       }
     },
     "actions": {
@@ -148,28 +148,28 @@
       "got_it": "Mengerti"
     },
     "seed_data": {
-      "title": "Ini adalah proyek demo Anda",
-      "description": "Proyek memungkinkan Anda mengelola tim, tugas, dan segala yang Anda butuhkan untuk menyelesaikan pekerjaan di ruang kerja Anda."
+      "title": "Ini project demo kamu",
+      "description": "Project membantu kamu mengelola tim, tugas, dan semua yang dibutuhkan untuk menyelesaikan pekerjaan di workspace."
     }
   },
   "get_started": {
     "title": "Hai {name}, selamat datang!",
-    "description": "Inilah semua yang Anda butuhkan untuk memulai perjalanan Anda dengan Plane.",
+    "description": "Ini semua yang kamu butuhkan untuk memulai perjalanan bareng Plane.",
     "checklist_section": {
       "title": "Mulai",
-      "description": "Mulai pengaturan Anda dan lihat ide Anda terwujud lebih cepat.",
+      "description": "Mulai penyiapan dan wujudkan ide kamu lebih cepat.",
       "checklist_items": {
         "item_1": {
-          "title": "Buat proyek"
+          "title": "Buat project"
         },
         "item_2": {
-          "title": "Buat item pekerjaan"
+          "title": "Buat work item"
         },
         "item_3": {
           "title": "Undang anggota tim"
         },
         "item_4": {
-          "title": "Buat halaman"
+          "title": "Buat page"
         },
         "item_5": {
           "title": "Coba obrolan Plane AI"
@@ -180,16 +180,16 @@
       }
     },
     "team_section": {
-      "title": "Undang tim Anda",
+      "title": "Undang tim kamu",
       "description": "Undang rekan tim dan mulai membangun bersama."
     },
     "integrations_section": {
-      "title": "Tingkatkan ruang kerja Anda",
+      "title": "Tingkatkan kemampuan workspace kamu",
       "more_integrations": "Jelajahi lebih banyak integrasi"
     },
     "switch_to_plane_section": {
       "title": "Temukan mengapa tim beralih ke Plane",
-      "description": "Bandingkan Plane dengan alat yang Anda gunakan hari ini dan lihat perbedaannya."
+      "description": "Bandingkan Plane dengan alat yang kamu pakai sekarang dan lihat bedanya."
     }
   }
 }

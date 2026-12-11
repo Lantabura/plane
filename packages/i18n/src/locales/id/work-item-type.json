@@ -1,30 +1,30 @@
 {
   "work_item_types": {
-    "label": "Tipe Item Kerja",
-    "label_lowercase": "tipe item kerja",
+    "label": "Jenis Work Item",
+    "label_lowercase": "jenis work item",
     "settings": {
-      "description": "Sesuaikan dan tambahkan properti Anda sendiri untuk menyesuaikannya dengan kebutuhan tim Anda.",
-      "cant_delete_default_message": "Jenis item kerja ini tidak dapat dihapus karena diatur sebagai default untuk proyek ini.",
+      "description": "Sesuaikan dan tambahkan properti sendiri sesuai kebutuhan tim kamu.",
+      "cant_delete_default_message": "Jenis work item ini tidak bisa dihapus karena menjadi default untuk project ini.",
       "set_as_default": "Atur sebagai default",
-      "cant_set_default_inactive_message": "Aktifkan tipe ini sebelum mengaturnya sebagai default",
+      "cant_set_default_inactive_message": "Aktifkan jenis ini sebelum menjadikannya default",
       "set_default_confirmation": {
-        "title": "Atur sebagai tipe item kerja default",
-        "description": "Mengatur {name} sebagai default akan mengimpornya ke semua proyek di ruang kerja ini. Semua item kerja baru akan menggunakan tipe ini secara default.",
+        "title": "Jadikan jenis work item default",
+        "description": "Menjadikan {name} sebagai default akan mengimpornya ke semua project di workspace ini. Semua work item baru akan memakai jenis ini secara default.",
         "confirm_button": "Atur sebagai default"
       },
       "properties": {
         "title": "Properti kustom",
         "description": "Buat dan sesuaikan properti.",
-        "tooltip": "Setiap tipe item kerja dilengkapi dengan serangkaian properti default seperti Judul, Deskripsi, Penerima tugas, Status, Prioritas, Tanggal mulai, Tanggal jatuh tempo, Modul, Siklus, dll. Anda juga dapat menyesuaikan dan menambahkan properti Anda sendiri untuk menyesuaikannya dengan kebutuhan tim Anda.",
+        "tooltip": "Setiap jenis work item punya properti default seperti Judul, Deskripsi, Penanggung jawab, Status, Prioritas, Tanggal mulai, Tenggat, Module, Cycle, dan lainnya. Kamu juga bisa menambahkan properti sendiri sesuai kebutuhan tim.",
         "add_button": "Tambah properti baru",
         "project": {
           "add_button": {
-            "import_from_workspace": "Impor dari ruang kerja"
+            "import_from_workspace": "Impor dari workspace"
           }
         },
         "dropdown": {
-          "label": "Tipe properti",
-          "placeholder": "Pilih tipe"
+          "label": "Jenis properti",
+          "placeholder": "Pilih jenis"
         },
         "property_type": {
           "text": {
@@ -93,7 +93,7 @@
                 "placeholder": "Tambah opsi",
                 "errors": {
                   "name": {
-                    "required": "Nama opsi diperlukan.",
+                    "required": "Nama opsi wajib diisi.",
                     "integrity": "Opsi dengan nama yang sama sudah ada."
                   }
                 }
@@ -117,8 +117,8 @@
               "message": "Properti {name} berhasil dibuat."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Gagal membuat properti. Silakan coba lagi!"
+              "title": "Gagal!",
+              "message": "Gagal membuat properti. Coba lagi!"
             }
           },
           "update": {
@@ -127,8 +127,8 @@
               "message": "Properti {name} berhasil diperbarui."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Gagal memperbarui properti. Silakan coba lagi!"
+              "title": "Gagal!",
+              "message": "Gagal memperbarui properti. Coba lagi!"
             }
           },
           "delete": {
@@ -137,8 +137,8 @@
               "message": "Properti {name} berhasil dihapus."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Gagal menghapus properti. Silakan coba lagi!"
+              "title": "Gagal!",
+              "message": "Gagal menghapus properti. Coba lagi!"
             }
           },
           "enable_disable": {
@@ -148,8 +148,8 @@
               "message": "Properti {name} berhasil {action}."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Gagal {action} properti. Silakan coba lagi!"
+              "title": "Gagal!",
+              "message": "Gagal {action} properti. Coba lagi!"
             }
           }
         },
@@ -168,19 +168,19 @@
           },
           "errors": {
             "name": {
-              "required": "Anda harus memberi nama properti Anda.",
+              "required": "Properti harus diberi nama.",
               "max_length": "Nama properti tidak boleh melebihi 255 karakter."
             },
             "property_type": {
-              "required": "Anda harus memilih tipe properti."
+              "required": "Pilih jenis properti."
             },
             "options": {
-              "required": "Anda harus menambahkan setidaknya satu opsi."
+              "required": "Tambahkan minimal satu opsi."
             },
             "formula": {
-              "required": "Ekspresi rumus diperlukan.",
+              "required": "Ekspresi rumus wajib diisi.",
               "invalid": "Rumus tidak valid: {error}",
-              "circular_reference": "Referensi melingkar terdeteksi. Rumus tidak dapat mereferensikan dirinya sendiri secara langsung maupun tidak langsung.",
+              "circular_reference": "Referensi melingkar terdeteksi. Rumus tidak boleh merujuk dirinya sendiri, langsung maupun tidak langsung.",
               "invalid_reference": "Rumus mereferensikan properti yang tidak ada."
             }
           }
@@ -194,8 +194,8 @@
           "validation_success": "Rumus valid! Mengembalikan {resultType}",
           "validation_success_with_refs": "Rumus valid! Mengembalikan {resultType} ({count} kolom direferensikan)",
           "error": {
-            "empty": "Silakan masukkan rumus",
-            "missing_context": "Konteks ruang kerja, proyek, atau tipe item kerja tidak ditemukan",
+            "empty": "Masukkan rumus",
+            "missing_context": "Konteks workspace, project, atau jenis work item tidak ditemukan",
             "validation_failed": "Validasi gagal"
           },
           "picker": {
@@ -212,30 +212,30 @@
         },
         "delete_confirmation": {
           "title": "Hapus properti ini",
-          "description": "Penghapusan properti dapat menyebabkan hilangnya data yang ada.",
-          "secondary_description": "Apakah Anda ingin menonaktifkan properti sebagai gantinya?",
-          "primary_button": "{action}, hapus itu",
-          "secondary_button": "Ya, nonaktifkan itu"
+          "description": "Menghapus properti bisa membuat data yang ada hilang.",
+          "secondary_description": "Mau dinonaktifkan saja?",
+          "primary_button": "{action}, hapus saja",
+          "secondary_button": "Ya, nonaktifkan"
         },
         "mandate_confirmation": {
           "label": "Properti wajib",
-          "content": "Sepertinya ada opsi default untuk properti ini. Membuat properti menjadi wajib akan menghapus nilai default dan pengguna harus menambahkan nilai pilihan mereka.",
+          "content": "Sepertinya properti ini punya opsi default. Kalau dijadikan wajib, nilai default akan dihapus dan pengguna harus mengisi nilai pilihannya sendiri.",
           "tooltip": {
-            "disabled": "Tipe properti ini tidak dapat dijadikan wajib",
+            "disabled": "Jenis properti ini tidak bisa dijadikan wajib",
             "enabled": "Hapus centang untuk menandai kolom sebagai opsional",
             "checked": "Centang untuk menandai kolom sebagai wajib"
           }
         },
         "empty_state": {
           "title": "Tambahkan properti kustom",
-          "description": "Properti baru yang Anda tambahkan untuk tipe item kerja ini akan ditampilkan di sini."
+          "description": "Properti baru yang kamu tambahkan untuk jenis work item ini akan muncul di sini."
         }
       },
       "types": {
-        "title": "Tipe",
-        "description": "Buat dan sesuaikan tipe item kerja dengan properti.",
+        "title": "Jenis",
+        "description": "Buat dan sesuaikan jenis work item beserta propertinya.",
         "sort_options": {
-          "project_count": "Jumlah proyek yang menjadi bagian"
+          "project_count": "Jumlah project yang memakai"
         },
         "filter_options": {
           "show_active": "Tampilkan aktif",
@@ -244,11 +244,11 @@
         "project": {
           "add_button": {
             "create_new": "Buat baru",
-            "import_from_workspace": "Impor dari ruang kerja"
+            "import_from_workspace": "Impor dari workspace"
           },
           "banner": {
-            "with_access": "Aktifkan tipe item kerja untuk mengimpor tipe dari level ruang kerja",
-            "without_access": "Tipe item kerja dinonaktifkan. Hubungi admin ruang kerja untuk mengaktifkannya di pengaturan ruang kerja."
+            "with_access": "Aktifkan jenis work item untuk mengimpor jenis dari tingkat workspace",
+            "without_access": "Jenis work item dinonaktifkan. Hubungi admin workspace untuk mengaktifkannya di pengaturan workspace."
           }
         }
       },
@@ -259,12 +259,12 @@
           "title": "Tambah properti",
           "empty": {
             "title": "Tidak ada properti tersedia",
-            "description": "Semua properti telah ditautkan ke tipe ini."
+            "description": "Semua properti sudah ditautkan ke jenis ini."
           }
         },
         "unlink_confirmation": {
           "title": "Lepas tautan properti",
-          "description": "Melepas tautan properti ini akan menghapus secara permanen semua nilainya di setiap item kerja yang menggunakan tipe ini. Tindakan ini tidak dapat dibatalkan.",
+          "description": "Melepas tautan properti ini akan menghapus permanen semua nilainya di setiap work item yang memakai jenis ini. Tindakan ini tidak bisa dibatalkan.",
           "input_label": "Ketik",
           "input_label_suffix": "untuk melanjutkan:",
           "confirm": "Lepas tautan properti",
@@ -273,55 +273,55 @@
       },
       "item_delete_confirmation": {
         "title": "Hapus jenis ini",
-        "description": "Penghapusan tipe dapat menyebabkan hilangnya data yang ada.",
-        "can_disable_warning": "Apakah Anda ingin menonaktifkan jenisnya saja?",
+        "description": "Menghapus jenis bisa membuat data yang ada hilang.",
+        "can_disable_warning": "Mau dinonaktifkan saja?",
         "primary_button": "Ya, hapus",
         "toast": {
           "success": {
             "title": "Berhasil!",
-            "message": "Jenis item kerja berhasil dihapus."
+            "message": "Jenis work item berhasil dihapus."
           },
           "error": {
-            "title": "Kesalahan!",
-            "message": "Gagal menghapus jenis item kerja. Silakan coba lagi!"
+            "title": "Gagal!",
+            "message": "Gagal menghapus jenis work item. Coba lagi!"
           }
         },
         "errors": {
-          "cannot_delete_default_work_item_type": "Tidak dapat menghapus jenis item kerja default",
-          "cannot_delete_work_item_type_with_associated_work_items": "Tidak dapat menghapus jenis item kerja yang memiliki item kerja terkait"
+          "cannot_delete_default_work_item_type": "Jenis work item default tidak bisa dihapus",
+          "cannot_delete_work_item_type_with_associated_work_items": "Jenis work item yang masih punya work item tidak bisa dihapus"
         }
       }
     },
     "create": {
-      "title": "Buat tipe item kerja",
-      "button": "Tambah tipe item kerja",
+      "title": "Buat jenis work item",
+      "button": "Tambah jenis work item",
       "toast": {
         "success": {
           "title": "Berhasil!",
-          "message": "Tipe item kerja berhasil dibuat."
+          "message": "Jenis work item berhasil dibuat."
         },
         "error": {
-          "title": "Kesalahan!",
+          "title": "Gagal!",
           "message": {
-            "default": "Gagal membuat tipe item kerja. Silakan coba lagi!",
-            "conflict": "Tipe {name} sudah ada. Pilih nama lain."
+            "default": "Gagal membuat jenis work item. Coba lagi!",
+            "conflict": "Jenis {name} sudah ada. Pilih nama lain."
           }
         }
       }
     },
     "update": {
-      "title": "Perbarui tipe item kerja",
-      "button": "Perbarui tipe item kerja",
+      "title": "Perbarui jenis work item",
+      "button": "Perbarui jenis work item",
       "toast": {
         "success": {
           "title": "Berhasil!",
-          "message": "Tipe item kerja {name} berhasil diperbarui."
+          "message": "Jenis work item {name} berhasil diperbarui."
         },
         "error": {
-          "title": "Kesalahan!",
+          "title": "Gagal!",
           "message": {
-            "default": "Gagal memperbarui tipe item kerja. Silakan coba lagi!",
-            "conflict": "Tipe {name} sudah ada. Pilih nama lain."
+            "default": "Gagal memperbarui jenis work item. Coba lagi!",
+            "conflict": "Jenis {name} sudah ada. Pilih nama lain."
           }
         }
       }
@@ -329,45 +329,45 @@
     "create_update": {
       "form": {
         "name": {
-          "placeholder": "Berikan nama unik untuk tipe item kerja ini"
+          "placeholder": "Beri nama unik untuk jenis work item ini"
         },
         "description": {
-          "placeholder": "Jelaskan untuk apa tipe item kerja ini dimaksudkan dan kapan akan digunakan."
+          "placeholder": "Jelaskan fungsi jenis work item ini dan kapan dipakai."
         }
       }
     },
     "enable_disable": {
       "toast": {
-        "loading": "{action} tipe item kerja {name}",
+        "loading": "{action} jenis work item {name}",
         "success": {
           "title": "Berhasil!",
-          "message": "Tipe item kerja {name} berhasil {action}."
+          "message": "Jenis work item {name} berhasil {action}."
         },
         "error": {
-          "title": "Kesalahan!",
-          "message": "Gagal {action} tipe item kerja. Silakan coba lagi!"
+          "title": "Gagal!",
+          "message": "Gagal {action} jenis work item. Coba lagi!"
         }
       },
       "tooltip": "Klik untuk {action}"
     },
     "change_confirmation": {
-      "title": "Ubah tipe item kerja?",
-      "description": "Mengubah tipe item kerja dapat mengakibatkan hilangnya nilai properti kustom yang spesifik untuk tipe saat ini. Tindakan ini tidak dapat dibatalkan.",
+      "title": "Ubah jenis work item?",
+      "description": "Mengubah jenis work item bisa menghilangkan nilai properti kustom milik jenis saat ini. Tindakan ini tidak bisa dibatalkan.",
       "button": {
         "loading": "Mengubah",
-        "default": "Ubah tipe"
+        "default": "Ubah jenis"
       }
     },
     "empty_state": {
       "enable": {
-        "title": "Aktifkan Tipe Item Kerja",
-        "description": "Bentuk item kerja sesuai dengan pekerjaan Anda dengan Tipe item kerja. Sesuaikan dengan ikon, latar belakang, dan properti dan konfigurasikan untuk proyek ini.",
+        "title": "Aktifkan Jenis Work Item",
+        "description": "Bentuk work item sesuai cara kerja kamu dengan jenis work item. Atur ikon, latar belakang, dan properti, lalu konfigurasikan untuk project ini.",
         "primary_button": {
           "text": "Aktifkan"
         },
         "confirmation": {
-          "title": "Setelah diaktifkan, Tipe Item Kerja tidak dapat dinonaktifkan.",
-          "description": "Item Kerja Plane akan menjadi tipe item kerja default untuk proyek ini dan akan muncul dengan ikon dan latar belakangnya di proyek ini.",
+          "title": "Setelah diaktifkan, Jenis Work Item tidak bisa dinonaktifkan.",
+          "description": "Work Item bawaan Plane akan menjadi jenis work item default untuk project ini dan tampil dengan ikon serta latar belakangnya.",
           "button": {
             "default": "Aktifkan",
             "loading": "Menyiapkan"
@@ -375,17 +375,17 @@
         }
       },
       "get_pro": {
-        "title": "Dapatkan Pro untuk mengaktifkan Tipe item kerja.",
-        "description": "Bentuk item kerja sesuai dengan pekerjaan Anda dengan Tipe item kerja. Sesuaikan dengan ikon, latar belakang, dan properti dan konfigurasikan untuk proyek ini.",
+        "title": "Dapatkan Pro untuk mengaktifkan jenis work item.",
+        "description": "Bentuk work item sesuai cara kerja kamu dengan jenis work item. Atur ikon, latar belakang, dan properti, lalu konfigurasikan untuk project ini.",
         "primary_button": {
           "text": "Dapatkan Pro"
         }
       },
       "upgrade": {
-        "title": "Tingkatkan untuk mengaktifkan Tipe item kerja.",
-        "description": "Bentuk item kerja sesuai dengan pekerjaan Anda dengan Tipe item kerja. Sesuaikan dengan ikon, latar belakang, dan properti dan konfigurasikan untuk proyek ini.",
+        "title": "Upgrade untuk mengaktifkan jenis work item.",
+        "description": "Bentuk work item sesuai cara kerja kamu dengan jenis work item. Atur ikon, latar belakang, dan properti, lalu konfigurasikan untuk project ini.",
         "primary_button": {
-          "text": "Tingkatkan"
+          "text": "Upgrade"
         }
       }
     }
@@ -394,21 +394,21 @@
     "settings": {
       "title": "Hierarki",
       "tab_label": "Hierarki",
-      "description": "Atur tingkat hierarki untuk mengorganisir pekerjaan Anda. Setiap tingkat mendefinisikan hubungan induk dengan item langsung di atasnya dan hubungan anak dengan item langsung di bawahnya. ",
+      "description": "Atur tingkat hierarki untuk menata pekerjaan. Setiap tingkat menjadi anak dari tingkat tepat di atasnya dan induk dari tingkat tepat di bawahnya. ",
       "sidebar_label": "Hierarki",
       "enable_control": {
         "title": "Aktifkan hierarki",
-        "description": "Buat hubungan induk-anak antara berbagai jenis item pekerjaan.",
-        "tooltip": "Anda tidak dapat menonaktifkan hierarki setelah diaktifkan."
+        "description": "Buat hubungan induk-anak antarjenis work item.",
+        "tooltip": "Hierarki tidak bisa dinonaktifkan setelah diaktifkan."
       },
       "workspace_work_item_types_disabled_banner": {
-        "content": "Tentukan Jenis Item Pekerjaan terlebih dahulu untuk membuat hierarki baru.",
-        "cta": "Pengaturan jenis item pekerjaan"
+        "content": "Tentukan jenis work item dulu untuk membuat hierarki baru.",
+        "cta": "Pengaturan jenis work item"
       }
     },
     "levels": {
       "max_level_placeholder": "Seret dan lepas jenis untuk menambahkan tingkat hierarki baru",
-      "empty_level_placeholder": "Seret dan lepas jenis item pekerjaan ke tingkat {level}",
+      "empty_level_placeholder": "Seret dan lepas jenis work item ke tingkat {level}",
       "drag_tooltip": "Seret untuk mengubah tingkat",
       "quick_actions": {
         "set_as_default": {
@@ -420,8 +420,8 @@
               "message": "Tingkat hierarki {level} berhasil ditetapkan sebagai default."
             },
             "error": {
-              "title": "Error!",
-              "message": "Gagal menetapkan tingkat hierarki {level} sebagai default. Silakan coba lagi."
+              "title": "Gagal!",
+              "message": "Gagal menetapkan tingkat hierarki {level} sebagai default. Coba lagi."
             }
           }
         }
@@ -435,42 +435,42 @@
       }
     },
     "break_hierarchy_modal": {
-      "title": "Menyimpan akan memutus tautan yang ada",
+      "title": "Validasi gagal!",
       "content": {
-        "intro": "Jenis item pekerjaan {workItemTypeName} memiliki:",
-        "parent_items": "{count, plural, other {# tautan induk akan dihapus}}.",
-        "child_items": "{count, plural, other {sub-item pekerjaan}}",
+        "intro": "Jenis work item {workItemTypeName} memiliki:",
+        "parent_items": "{count, plural, other {work item induk}}",
+        "child_items": "{count, plural, other {sub-work item}}",
         "parent_line_suffix_when_also_children": ", dan ",
-        "footer": "Perubahan ini akan menghapus hubungan induk-anak dari item pekerjaan yang ada dengan jenis {workItemTypeName}."
+        "footer": "Perubahan ini akan menghapus hubungan induk-anak dari work item yang ada dengan jenis {workItemTypeName}."
       },
       "confirm_input": {
         "label": "Ketik \"konfirmasi\" untuk melanjutkan.",
         "placeholder": "konfirmasi"
       },
       "error_toast": {
-        "title": "Kesalahan!",
-        "message": "Gagal melepaskan tautan dan menyimpan. Silakan coba lagi."
+        "title": "Gagal!",
+        "message": "Gagal memutus hierarki. Coba lagi."
       },
       "confirm_button": {
-        "loading": "Menyimpan",
-        "default": "Simpan tetap"
+        "loading": "Menerapkan",
+        "default": "Terapkan & lepas tautan"
       }
     },
     "work_item_modal": {
       "invalid_work_item_type_create_toast": {
-        "title": "Kesalahan!",
-        "message": "Jenis item pekerjaan yang dipilih tidak dapat digunakan untuk membuat item pekerjaan baru karena melanggar aturan hierarki."
+        "title": "Gagal!",
+        "message": "Jenis work item yang dipilih tidak bisa dipakai untuk membuat work item baru karena melanggar aturan hierarki."
       },
       "invalid_work_item_type_update_toast": {
-        "title": "Kesalahan!",
-        "message": "Jenis item pekerjaan tidak dapat diperbarui karena melanggar aturan hierarki."
+        "title": "Gagal!",
+        "message": "Jenis work item tidak bisa diperbarui karena melanggar aturan hierarki."
       }
     },
     "work_item_type_modal": {
       "level": "Tingkat hierarki",
       "invalid_level_toast": {
-        "title": "Kesalahan!",
-        "message": "Jenis item kerja tidak dapat diperbarui karena melanggar aturan hierarki."
+        "title": "Gagal!",
+        "message": "Jenis work item tidak bisa diperbarui karena melanggar aturan hierarki."
       }
     }
   }

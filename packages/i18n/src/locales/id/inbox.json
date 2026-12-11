@@ -24,30 +24,30 @@
     },
     "modals": {
       "decline": {
-        "title": "Tolak item kerja",
-        "content": "Apakah Anda yakin ingin menolak item kerja {value}?"
+        "title": "Tolak work item",
+        "content": "Yakin ingin menolak work item {value}?"
       },
       "delete": {
-        "title": "Hapus item kerja",
-        "content": "Apakah Anda yakin ingin menghapus item kerja {value}?",
-        "success": "Item kerja berhasil dihapus"
+        "title": "Hapus work item",
+        "content": "Yakin ingin menghapus work item {value}?",
+        "success": "Work item berhasil dihapus"
       }
     },
     "errors": {
-      "snooze_permission": "Hanya admin proyek yang bisa menunda/menghapus penundaan item kerja",
-      "accept_permission": "Hanya admin proyek yang bisa menerima item kerja",
-      "decline_permission": "Hanya admin proyek yang bisa menolak item kerja"
+      "snooze_permission": "Hanya admin project yang bisa menunda atau membatalkan penundaan work item",
+      "accept_permission": "Hanya admin project yang bisa menerima work item",
+      "decline_permission": "Hanya admin project yang bisa menolak work item"
     },
     "actions": {
       "accept": "Terima",
       "decline": "Tolak",
       "snooze": "Tunda",
-      "unsnooze": "Hapus penundaan",
-      "copy": "Salin tautan item kerja",
+      "unsnooze": "Batalkan penundaan",
+      "copy": "Salin tautan work item",
       "delete": "Hapus",
-      "open": "Buka item kerja",
+      "open": "Buka work item",
       "mark_as_duplicate": "Tandai sebagai duplikat",
-      "move": "Pindahkan {value} ke item kerja proyek"
+      "move": "Pindahkan {value} ke work item project"
     },
     "source": {
       "in-app": "dalam aplikasi"
@@ -57,30 +57,30 @@
       "updated_at": "Diperbarui pada",
       "id": "ID"
     },
-    "label": "Pendapat",
-    "page_label": "{workspace} - Pendapat",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Buat item kerja pendapat"
+      "title": "Buat work item Intake"
     },
     "tabs": {
       "open": "Terbuka",
-      "closed": "Tutup"
+      "closed": "Ditutup"
     },
     "empty_state": {
       "sidebar_open_tab": {
-        "title": "Tidak ada item kerja terbuka",
-        "description": "Temukan item kerja terbuka di sini. Buat item kerja baru."
+        "title": "Tidak ada work item terbuka",
+        "description": "Work item yang masih terbuka ada di sini. Buat work item baru."
       },
       "sidebar_closed_tab": {
-        "title": "Tidak ada item kerja tertutup",
-        "description": "Semua item kerja yang diterima atau ditolak dapat ditemukan di sini."
+        "title": "Tidak ada work item yang ditutup",
+        "description": "Semua work item yang diterima atau ditolak ada di sini."
       },
       "sidebar_filter": {
-        "title": "Tidak ada item kerja yang cocok",
-        "description": "Tidak ada item kerja yang cocok dengan filter yang diterapkan dalam pendapat. Buat item kerja baru."
+        "title": "Tidak ada work item yang cocok",
+        "description": "Tidak ada work item yang cocok dengan filter di Intake. Buat work item baru."
       },
       "detail": {
-        "title": "Pilih item kerja untuk melihat detailnya."
+        "title": "Pilih work item untuk melihat detailnya."
       }
     }
   }

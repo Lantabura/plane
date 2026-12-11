@@ -22,75 +22,75 @@
     },
     "delete_modal": {
       "title": "Hapus koleksi",
-      "page_count": "Koleksi ini memiliki {pageCount} halaman. Pilih apa yang akan terjadi pada halaman tersebut.",
-      "transfer_title": "Pindahkan halaman dan hapus koleksi",
-      "transfer_description": "Pindahkan semua halaman ke koleksi lain sebelum menghapus. Halaman dan izinnya akan tetap dipertahankan.",
-      "transfer_warning": "Halaman yang dipindahkan akan mewarisi izin dari koleksi yang dipilih.",
-      "transfer_target_label": "Pindahkan halaman ke",
+      "page_count": "Koleksi ini berisi {pageCount} page. Pilih apa yang akan dilakukan pada page tersebut.",
+      "transfer_title": "Pindahkan page lalu hapus koleksi",
+      "transfer_description": "Pindahkan semua page ke koleksi lain sebelum menghapus. Page dan izinnya tetap dipertahankan.",
+      "transfer_warning": "Page yang dipindahkan akan mengikuti izin koleksi yang dipilih.",
+      "transfer_target_label": "Pindahkan page ke",
       "transfer_target_placeholder": "Pilih koleksi",
-      "delete_with_pages_title": "Hapus koleksi beserta halamannya",
-      "delete_with_pages_description": "Hapus koleksi dan semua halamannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "delete_with_pages_title": "Hapus koleksi beserta page-nya",
+      "delete_with_pages_description": "Hapus permanen koleksi dan semua page di dalamnya. Tindakan ini tidak bisa dibatalkan.",
       "submit": "Hapus koleksi"
     },
     "header": {
-      "add_page": "Tambah halaman"
+      "add_page": "Tambah page"
     },
     "menu": {
-      "create_new_page": "Buat halaman baru",
-      "add_existing_page": "Tambah halaman yang sudah ada",
+      "create_new_page": "Buat page baru",
+      "add_existing_page": "Tambah page yang sudah ada",
       "edit_collection": "Edit koleksi",
       "collection_options": "Opsi koleksi"
     },
     "add_existing_page_modal": {
-      "search_placeholder": "Cari halaman",
-      "success_message": "{count} halaman ditambahkan ke koleksi.",
-      "error_message": "Halaman tidak dapat dipindahkan. Silakan coba lagi.",
-      "no_pages_found": "Tidak ada halaman yang cocok dengan pencarian Anda",
-      "no_pages_available": "Tidak ada halaman yang tersedia untuk dipindahkan",
+      "search_placeholder": "Cari page",
+      "success_message": "{count} page ditambahkan ke koleksi.",
+      "error_message": "Page tidak bisa dipindahkan. Coba lagi.",
+      "no_pages_found": "Tidak ada page yang cocok dengan pencarian kamu",
+      "no_pages_available": "Tidak ada page yang bisa dipindahkan",
       "submit": "Pindahkan"
     },
     "list": {
       "invite_only": "Hanya undangan",
-      "remove_error": "Halaman tidak dapat dihapus dari koleksi.",
-      "no_matching_pages": "Tidak ada halaman yang cocok",
-      "remove_search_criteria": "Hapus kriteria pencarian untuk melihat semua halaman",
-      "remove_filters": "Hapus filter untuk melihat semua halaman",
-      "no_pages_title": "Belum ada halaman",
-      "no_pages_description": "Koleksi ini belum memiliki halaman.",
+      "remove_error": "Page tidak bisa dihapus dari koleksi.",
+      "no_matching_pages": "Tidak ada page yang cocok",
+      "remove_search_criteria": "Hapus kriteria pencarian untuk melihat semua page",
+      "remove_filters": "Hapus filter untuk melihat semua page",
+      "no_pages_title": "Belum ada page",
+      "no_pages_description": "Koleksi ini belum punya page.",
       "untitled": "Tanpa judul",
       "restricted_access": "Akses terbatas",
-      "collapse_page": "Ciutkan halaman",
-      "expand_page": "Bentangkan halaman",
-      "page_actions": "Aksi halaman",
-      "page_link_copied": "Tautan halaman disalin ke clipboard.",
+      "collapse_page": "Ciutkan page",
+      "expand_page": "Bentangkan page",
+      "page_actions": "Aksi page",
+      "page_link_copied": "Tautan page disalin ke clipboard.",
       "columns": {
-        "page_name": "Nama halaman",
+        "page_name": "Nama page",
         "owner": "Pemilik",
-        "nested_pages": "Halaman bertingkat",
+        "nested_pages": "Page bertingkat",
         "last_activity": "Aktivitas terakhir",
         "actions": "Aksi"
       }
     },
     "toasts": {
       "created": "Koleksi berhasil dibuat.",
-      "create_error": "Koleksi tidak dapat dibuat. Silakan coba lagi.",
+      "create_error": "Koleksi tidak bisa dibuat. Coba lagi.",
       "renamed": "Nama koleksi berhasil diubah.",
-      "rename_error": "Koleksi tidak dapat diperbarui. Silakan coba lagi.",
-      "transferred_deleted": "Halaman dipindahkan dan koleksi dihapus.",
-      "deleted_with_pages": "Koleksi dan halamannya dihapus.",
-      "delete_error": "Koleksi tidak dapat dihapus. Silakan coba lagi.",
-      "target_required": "Silakan pilih koleksi tujuan untuk memindahkan halaman.",
-      "create_page_error": "Halaman tidak dapat dibuat. Silakan coba lagi.",
-      "create_page_in_collection_error": "Halaman tidak dapat dibuat atau ditambahkan ke koleksi. Silakan coba lagi.",
+      "rename_error": "Koleksi tidak bisa diperbarui. Coba lagi.",
+      "transferred_deleted": "Page dipindahkan dan koleksi dihapus.",
+      "deleted_with_pages": "Koleksi dan page di dalamnya dihapus.",
+      "delete_error": "Koleksi tidak bisa dihapus. Coba lagi.",
+      "target_required": "Pilih koleksi tujuan untuk memindahkan page.",
+      "create_page_error": "Page tidak bisa dibuat. Coba lagi.",
+      "create_page_in_collection_error": "Page tidak bisa dibuat atau ditambahkan ke koleksi. Coba lagi.",
       "collection_link_copied": "Tautan koleksi disalin ke clipboard."
     }
   },
   "wiki": {
     "upgrade_flow": {
-      "title": "Tingkatkan untuk membuka Wiki",
-      "description": "Buka halaman publik, riwayat versi, halaman yang dibagikan, kolaborasi real-time, dan halaman ruang kerja untuk wiki, dokumen seluruh perusahaan, dan basis pengetahuan dengan Plane Pro.",
+      "title": "Upgrade untuk membuka Wiki",
+      "description": "Dapatkan page publik, riwayat versi, page yang dibagikan, kolaborasi real-time, dan page workspace untuk wiki, dokumen seluruh perusahaan, dan basis pengetahuan dengan Plane Pro.",
       "upgrade_button": {
-        "text": "Tingkatkan"
+        "text": "Upgrade"
       },
       "learn_more_button": {
         "text": "Pelajari lebih lanjut"
@@ -100,14 +100,14 @@
         "loading": "Mengunduh"
       },
       "tabs": {
-        "nested_pages": "Halaman Bertingkat",
+        "nested_pages": "Page bertingkat",
         "add_embeds": "Tambah embed",
-        "publish_pages": "Publikasikan halaman",
+        "publish_pages": "Publikasikan page",
         "comments": "Komentar"
       }
     },
     "nested_pages_download_banner": {
-      "title": "Halaman bertingkat memerlukan paket berbayar. Tingkatkan untuk membukanya."
+      "title": "Page bertingkat perlu paket berbayar. Upgrade untuk membukanya."
     }
   }
 }
