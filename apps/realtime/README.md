@@ -1,0 +1,76 @@
+# plane-realtime
+
+Tells open Plane tabs what changed. It polls the Plane database with a read-only role and pushes
+IDs (never content) over Server-Sent Events to the users allowed to know about them. The browser
+then loads the data through the Plane API with its own session.
+
+The event format is the contract in [`lantabura/SPEC.md`, section 2.4](../../lantabura/SPEC.md);
+its TypeScript form is [`src/types.ts`](src/types.ts).
+
+## Environment
+
+| Variable        | Default           | Meaning                                                                                             |
+| --------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`  | required          | `postgresql://plane_realtime:<password>@<host>:5432/<db>`. URL-encode special characters.           |
+| `PLANE_API_URL` | `http://api:8000` | Where to ask who owns a session cookie. The API's `ALLOWED_HOSTS` must accept the host in this URL. |
+| `PORT`          | `3000`            | HTTP port.                                                                                          |
+| `POLL_MS`       | `1500`            | Pause between two polls.                                                                            |
+
+## Database role
+
+After Plane's migrations, create the role once and apply the column grants (idempotent):
+
+```sh
+psql -v ON_ERROR_STOP=1 -c "CREATE ROLE plane_realtime LOGIN PASSWORD '…';"   # only if it is missing
+psql -v ON_ERROR_STOP=1 -f sql/grants.sql
+psql -f sql/verify.sql
+```
+
+Run `grants.sql` again after an upgrade of this service: a missing column grant stops every poll
+(`/health` answers 503 with the Postgres error).
+
+## Endpoints
+
+Each path works with and without the `/realtime` prefix.
+
+| Path               | Answer                                                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `/realtime/events` | SSE stream: `hello`, then `issue`, `notification`, `entity`, `resync`; `: ping` every 20 s. `204` not logged in, `503` unavailable. |
+| `/realtime/health` | `{ok, clients, lastPollOk, lastPollError}`; `200`, or `503` when polling has stopped.                                               |
+
+A reverse proxy must not buffer the stream (Caddy: `flush_interval -1`).
+
+## Behaviour to know about
+
+- The service keeps no history. A client catches up by itself after every reconnect.
+- `resync` follows a database outage longer than the 5 s overlap window.
+- Membership is cached for 60 s and reloaded at once when a membership row changes. Plane changes
+  some memberships without touching `updated_at`; those take up to 60 s.
+- The session is checked when the stream opens, not again while it stays open.
+- Run one instance. Each instance polls on its own, which is correct but repeats the work.
+
+## Layout
+
+| File                   | Role                                                    |
+| ---------------------- | ------------------------------------------------------- |
+| `src/change-source.ts` | `ChangeSource` interface, polling, watermark and de-dup |
+| `src/db.ts`            | All SQL                                                 |
+| `src/topics.ts`        | Activity field to topics                                |
+| `src/grouping.ts`      | Changed rows to events and audiences                    |
+| `src/membership.ts`    | Membership cache                                        |
+| `src/hub.ts`           | Connected clients and delivery                          |
+| `src/auth.ts`          | Session cookie to user                                  |
+| `src/server.ts`        | HTTP and SSE                                            |
+
+To replace polling (for example with logical replication), implement `ChangeSource` and have it
+produce `ChangeRow`s. Events and the frontend stay as they are.
+
+## Development
+
+No dependencies and no `package.json`, so this folder is not part of the pnpm workspace.
+
+```sh
+bun test                                     # no database needed
+DATABASE_URL=postgresql://… bun src/main.ts
+docker build -t plane-realtime apps/realtime # from the repository root
+```

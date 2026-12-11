@@ -1,0 +1,55 @@
+-- Read-only access for apps/realtime: IDs, times and the activity field name, never content.
+-- Idempotent. Run as the owner of the Plane tables, for example:
+--   psql -v ON_ERROR_STOP=1 -U <plane db user> -d <plane db> -f grants.sql
+--
+-- The role must exist. On a fresh (local) database create it first, with your own password:
+--   CREATE ROLE plane_realtime LOGIN PASSWORD '${REALTIME_DB_PASSWORD}';
+-- Run this file after Plane's migrations, which create the tables.
+
+BEGIN;
+
+GRANT SELECT (id, issue_id, project_id, workspace_id, actor_id, field, verb, issue_comment_id,
+              old_identifier, new_identifier, created_at)
+  ON issue_activities TO plane_realtime;
+
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issues TO plane_realtime;
+
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON cycle_issues TO plane_realtime;
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON module_issues TO plane_realtime;
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issue_assignees TO plane_realtime;
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issue_labels TO plane_realtime;
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issue_comments TO plane_realtime;
+
+GRANT SELECT (id, receiver_id, workspace_id, created_at, updated_at, deleted_at, read_at)
+  ON notifications TO plane_realtime;
+
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON states TO plane_realtime;
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON labels TO plane_realtime;
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON cycles TO plane_realtime;
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON modules TO plane_realtime;
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON issue_views TO plane_realtime;
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON estimates TO plane_realtime;
+GRANT SELECT (id, estimate_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON estimate_points TO plane_realtime;
+GRANT SELECT (id, page_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON project_pages TO plane_realtime;
+GRANT SELECT (id, member_id, is_active, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON project_members TO plane_realtime;
+GRANT SELECT (id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON projects TO plane_realtime;
+GRANT SELECT (workspace_id, member_id, is_active, updated_at, deleted_at)
+  ON workspace_members TO plane_realtime;
+
+COMMIT;

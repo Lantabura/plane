@@ -1,0 +1,115 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+// All SQL of the service. Every column read here is granted in sql/grants.sql.
+import { SQL } from "bun";
+import type { ChangeReader } from "./change-source";
+import type { Access } from "./membership";
+import type { ChangeRow, SourceTable } from "./types";
+
+const SINCE = "to_timestamp($1::double precision / 1000000)";
+
+type Columns = {
+  from?: string;
+  id?: string;
+  workspace?: string;
+  project?: string;
+  actor?: string;
+  issue?: string;
+  field?: string;
+  oldIdentifier?: string;
+  newIdentifier?: string;
+  user?: string;
+  entity?: string;
+  /** Columns whose change counts. Bulk soft deletes set deleted_at without bumping updated_at. */
+  times?: string[];
+};
+
+const text = (expression = "NULL") => `(${expression})::text`;
+
+function select(table: SourceTable, columns: Columns): string {
+  const times = columns.times ?? ["updated_at", "deleted_at"];
+  const time = times.length > 1 ? `GREATEST(${times.join(", ")})` : times[0];
+  return `SELECT '${table}' AS "table", ${text(columns.id ?? "id")} AS id,
+    ${text(columns.workspace ?? "workspace_id")} AS "workspaceId",
+    ${text(columns.project)} AS "projectId",
+    ${text(columns.actor)} AS "actorId",
+    ${text(columns.issue)} AS "issueId",
+    ${text(columns.field)} AS field,
+    ${text(columns.oldIdentifier)} AS "oldIdentifier",
+    ${text(columns.newIdentifier)} AS "newIdentifier",
+    ${text(columns.user)} AS "userId",
+    ${text(columns.entity)} AS "entityId",
+    ((extract(epoch FROM ${time}) * 1000000)::bigint)::text AS ts
+  FROM ${columns.from ?? table}
+  WHERE ${times.map((column) => `${column} > ${SINCE}`).join(" OR ")}`;
+}
+
+const audited = { project: "project_id", actor: "updated_by_id" };
+
+export const CHANGES_QUERY = [
+  // The activity of a relation to another project carries the other side's project, so the
+  // project and workspace come from the issue itself.
+  select("issue_activities", {
+    from: "issue_activities a LEFT JOIN issues i ON i.id = a.issue_id",
+    id: "a.id",
+    workspace: "COALESCE(i.workspace_id, a.workspace_id)",
+    project: "COALESCE(i.project_id, a.project_id)",
+    actor: "a.actor_id",
+    issue: "a.issue_id",
+    field: "a.field",
+    oldIdentifier: "a.old_identifier",
+    newIdentifier: "a.new_identifier",
+    times: ["a.created_at"],
+  }),
+  select("issues", audited),
+  ...(["cycle_issues", "module_issues", "issue_assignees", "issue_labels", "issue_comments"] as const).map((table) =>
+    select(table, { ...audited, issue: "issue_id" })
+  ),
+  // "Mark all as read" sets read_at with bulk_update, which leaves updated_at alone.
+  select("notifications", { user: "receiver_id", times: ["updated_at", "deleted_at", "read_at"] }),
+  ...(["states", "labels", "cycles", "modules", "issue_views", "estimates"] as const).map((table) =>
+    select(table, audited)
+  ),
+  select("estimate_points", { ...audited, entity: "estimate_id" }),
+  select("project_pages", { ...audited, entity: "page_id" }),
+  select("project_members", { ...audited, user: "member_id" }),
+  select("projects", { actor: "updated_by_id", project: "id" }),
+  select("workspace_members", {
+    id: "workspace_id::text || ':' || member_id::text",
+    user: "member_id",
+  }),
+].join("\nUNION ALL\n");
+
+export type Database = ChangeReader & { accessFor(userId: string): Promise<Access> };
+
+export function createDatabase(url: string): Database {
+  const sql = new SQL(url, { max: 3, connectionTimeout: 10 });
+
+  return {
+    async now() {
+      const [row] = await sql`SELECT ((extract(epoch FROM now()) * 1000000)::bigint)::text AS us`;
+      return BigInt(row.us);
+    },
+
+    async changesSince(sinceUs) {
+      const rows: (Omit<ChangeRow, "ts"> & { ts: string })[] = await sql.unsafe(CHANGES_QUERY, [sinceUs.toString()]);
+      return rows.map(({ ts, ...row }) => Object.assign(row, { ts: BigInt(ts) }));
+    },
+
+    async accessFor(userId) {
+      const rows: { kind: "project" | "workspace"; id: string }[] = await sql`
+        SELECT 'project' AS kind, project_id::text AS id FROM project_members
+         WHERE member_id = ${userId}::uuid AND is_active AND deleted_at IS NULL
+        UNION ALL
+        SELECT 'workspace', workspace_id::text FROM workspace_members
+         WHERE member_id = ${userId}::uuid AND is_active AND deleted_at IS NULL`;
+      const access: Access = { projects: new Set(), workspaces: new Set() };
+      for (const row of rows) access[row.kind === "project" ? "projects" : "workspaces"].add(row.id);
+      return access;
+    },
+  };
+}
