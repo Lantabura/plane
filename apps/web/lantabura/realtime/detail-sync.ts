@@ -231,6 +231,8 @@ export const syncDetail = async (context: TDetailContext, items: TSyncItem[], me
 
   // the progress of a parent's sub work item list follows the children
   const parents = new Set(items.flatMap((item) => (item.topics.has("props") ? (related.get(item.issueId) ?? []) : [])));
+  // already fetched above, with the parent's own `sub_issues` topic
+  for (const item of items) if (item.topics.has("sub_issues")) parents.delete(item.issueId);
   await Promise.allSettled(
     Array.from(parents, (parentId) =>
       rootStore.issue.issueDetail.subIssues.fetchSubIssues(workspaceSlug, open.get(parentId) as string, parentId)

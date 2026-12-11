@@ -129,7 +129,10 @@ export const startRealtime = (rootStore: RootStore) => {
     if (!workspaceSlug || items.length === 0) return;
 
     const board = getBoard();
-    const boardItems = items.filter((item) => item.projectId === board?.projectId && item.topics.has("props"));
+    // `sub_issues` alone still changes a card: its count of sub work items
+    const boardItems = items.filter(
+      (item) => item.projectId === board?.projectId && (item.topics.has("props") || item.topics.has("sub_issues"))
+    );
     let merged = new Set<string>();
     if (boardItems.length > MAX_PATCHED_ISSUES) boardRefetch.request(0);
     else if (boardItems.length > 0) {
