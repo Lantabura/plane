@@ -10,6 +10,7 @@
 import os
 from datetime import date, timedelta
 
+from django.core.cache import cache
 from rest_framework.test import APIClient
 
 from plane.db.models import Issue, Profile, Project, User, Workspace, WorkspaceMember
@@ -56,6 +57,8 @@ if instance is None:
 instance.is_setup_done = True
 instance.is_signup_screen_visited = True
 instance.save()
+# The api healthcheck has already cached "setup not done" for two hours.
+cache.delete("/api/instances/")
 InstanceAdmin.objects.get_or_create(instance=instance, user=a, defaults={"role": ADMIN, "is_verified": True})
 
 workspace = Workspace.objects.filter(slug=SLUG).first()
