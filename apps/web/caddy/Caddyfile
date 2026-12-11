@@ -10,13 +10,25 @@
 	root * /usr/share/caddy/html
 
 	# Per-client-IP rate limiting for static asset requests
-	rate_limit {
+	# lantabura: /assets/* is exempt. One Plane page load fetches ~300 content-hashed JS/CSS
+	# files, which alone exceeded the 300/min limit.
+	@not_assets not path /assets/*
+	rate_limit @not_assets {
 		zone static {
 			key {client_ip}
 			events 300
 			window 1m
 		}
 	}
+
+	# lantabura: /assets/* filenames contain a content hash, so they never change in place and
+	# browsers and Cloudflare may cache them for a year. Only for files that exist, so the
+	# index.html SPA fallback for a missing asset is never cached.
+	@hashed_assets {
+		path /assets/*
+		file
+	}
+	header @hashed_assets Cache-Control "public, max-age=31536000, immutable"
 
 	# Security headers (HSTS is set at the TLS terminator)
 	header {

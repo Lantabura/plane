@@ -1,4 +1,9 @@
 (plane_proxy) {
+	# lantabura: Cloudflare Tunnel does not send X-Forwarded-For, only Cf-Connecting-Ip.
+	# Put the real visitor IP into X-Forwarded-For so web (rate limit) and api see it.
+	@cf header Cf-Connecting-Ip *
+	request_header @cf X-Forwarded-For {http.request.header.Cf-Connecting-Ip}
+
 	request_body {
 		max_size {$FILE_SIZE_LIMIT}
 	}
@@ -19,6 +24,11 @@
 
 	reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000
 	reverse_proxy /{$BUCKET_NAME} plane-minio:9000
+
+	# lantabura: realtime change events (SSE). flush_interval -1 sends each event at once.
+	reverse_proxy /realtime/* realtime:3000 {
+		flush_interval -1
+	}
 
 	reverse_proxy /* web:3000
 }
