@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Odběratel"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "Popis byl změněn. Autor: {name}.",
+      "load_latest": "Načíst nejnovější verzi",
+      "someone": "jiný uživatel"
+    }
   }
 }

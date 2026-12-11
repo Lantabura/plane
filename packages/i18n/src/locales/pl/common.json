@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Subskrybent"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "Opis został zmieniony. Autor: {name}.",
+      "load_latest": "Wczytaj najnowszą wersję",
+      "someone": "inny użytkownik"
+    }
   }
 }

@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "გამომწერი"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "აღწერა შეიცვალა. ავტორი: {name}.",
+      "load_latest": "უახლესი ვერსიის ჩატვირთვა",
+      "someone": "სხვა მომხმარებელი"
+    }
   }
 }

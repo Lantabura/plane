@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Người đăng ký"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name} đã thay đổi mô tả.",
+      "load_latest": "Tải phiên bản mới nhất",
+      "someone": "Một người dùng"
+    }
   }
 }
