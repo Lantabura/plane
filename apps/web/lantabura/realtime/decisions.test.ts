@@ -8,6 +8,8 @@ import { describe, expect, it } from "vitest";
 import {
   belongsToLaterPage,
   buildTargetPaths,
+  chunk,
+  collectIds,
   decideDescription,
   diffPaths,
   findPaths,
@@ -147,5 +149,18 @@ describe("staleNotificationIds", () => {
 
   it("drops nothing when the listing is partial", () => {
     expect(staleNotificationIds({ ...input, isComplete: false })).toEqual([]);
+  });
+});
+
+describe("board catch-up", () => {
+  it("collects the loaded ids of any grouping once", () => {
+    expect(collectIds({ todo: ["a", "b"], done: ["b", "c"] })).toEqual(["a", "b", "c"]);
+    expect(collectIds({ todo: { high: ["a"], low: ["b"] }, done: {} })).toEqual(["a", "b"]);
+    expect(collectIds(undefined)).toEqual([]);
+  });
+
+  it("splits ids into requests", () => {
+    expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(chunk([], 2)).toEqual([]);
   });
 });

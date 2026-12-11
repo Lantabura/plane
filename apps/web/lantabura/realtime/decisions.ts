@@ -52,6 +52,19 @@ export const findPaths = (grouped: object | undefined, issueId: string): TPath[]
   return paths;
 };
 
+/** Every work item on the board, whatever its grouping. */
+export const collectIds = (grouped: object | undefined): string[] => {
+  const ids = new Set<string>();
+  for (const value of Object.values(grouped ?? {})) {
+    const lists = Array.isArray(value) ? [value] : Object.values((value ?? {}) as Record<string, unknown>);
+    for (const list of lists) if (Array.isArray(list)) for (const id of list as string[]) ids.add(id);
+  }
+  return [...ids];
+};
+
+export const chunk = <T>(items: readonly T[], size: number): T[][] =>
+  Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
+
 export const buildTargetPaths = (
   allIssuesKey: string,
   groupValues: string[] | undefined,

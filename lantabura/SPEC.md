@@ -177,6 +177,8 @@ No live DB needed (inject rows).
 
 ### 3.2 Behaviour
 
+- Catch-up and large batches patch the board in place (loaded ids plus `v2/issues/?updated_at__gt=`),
+  because the fallback refetch clears the board and loses scroll position and loaded pages.
 - One `EventSource('/realtime/events')` per tab, created in a provider mounted once at the
   workspace level (so notifications work on every page). Reconnect: native retry, plus own
   backoff 5 s → 10 s → 30 s → 60 s max when the server answers 204/error. On every (re)connect

@@ -14,6 +14,7 @@ import { applyBoardResults } from "./board-sync";
 import { RealtimeConnection } from "./connection";
 import { ISSUE_TOPICS } from "./contract";
 import type { TIssueEvent } from "./contract";
+import { chunk, collectIds } from "./decisions";
 import { getOpenIssues, getRelatedIssues, syncDetail } from "./detail-sync";
 import { watchDrag, watchTitleInput } from "./dom-guards";
 import { highlightIssue } from "./highlight";
@@ -23,14 +24,24 @@ import { parseRoute } from "./route";
 import { createCoalescer, LOCAL_WRITE_HOLD_MS, SyncScheduler } from "./scheduler";
 import type { TSyncItem } from "./scheduler";
 
-// above this a full refetch of the board is cheaper than patching it
-const MAX_PATCHED_ISSUES = 50;
+// ids per request, which keeps the query string short
+const IDS_PER_REQUEST = 50;
+// overlap for the catch-up query, so that a small clock difference between services loses nothing
+const CATCH_UP_MARGIN_MS = 60_000;
 const MAX_ATTEMPTS = 3;
 const RETRY_MS = 1_000;
 const TITLE_RETRY_MS = 2_000;
 
 export const startRealtime = (rootStore: RootStore) => {
   let me: string | undefined;
+  // server time up to which this tab is known to have had the stream
+  let seenAt = Date.now();
+  let seenBeforeHello = seenAt;
+  let clockOffset = 0;
+  let missedSince: number | undefined;
+  const sawStream = () => {
+    seenAt = Date.now() + clockOffset;
+  };
 
   const currentRoute = () => parseRoute(window.location.pathname);
 
@@ -133,14 +144,14 @@ export const startRealtime = (rootStore: RootStore) => {
     const boardItems = items.filter(
       (item) => item.projectId === board?.projectId && (item.topics.has("props") || item.topics.has("sub_issues"))
     );
-    let merged = new Set<string>();
-    if (boardItems.length > MAX_PATCHED_ISSUES) boardRefetch.request(0);
-    else if (boardItems.length > 0) {
+    const merged = new Set<string>();
+    for (const part of chunk(boardItems, IDS_PER_REQUEST)) {
       try {
-        merged = await syncBoard(workspaceSlug, boardItems);
+        // oxlint-disable-next-line no-await-in-loop -- one request at a time
+        for (const issueId of await syncBoard(workspaceSlug, part)) merged.add(issueId);
       } catch (error) {
         console.debug("[realtime] board sync failed", error);
-        boardItems.forEach(retry);
+        part.forEach(retry);
       }
     }
 
@@ -149,18 +160,8 @@ export const startRealtime = (rootStore: RootStore) => {
     await syncDetail({ rootStore, workspaceSlug, me, open, related, retry, isFresh, protectTitle }, items, merged);
   };
 
-  /** Fallback that reloads the first page of the board, for catch-ups and large batches. */
-  const refetchBoard = async () => {
-    const workspaceSlug = rootStore.router.workspaceSlug;
-    const board = getBoard();
-    if (!workspaceSlug || !board) return;
-
-    const writtenAt = localWrites.latestWriteAt();
-    if (drag.isAnyDragging() || (writtenAt !== undefined && Date.now() - writtenAt < LOCAL_WRITE_HOLD_MS)) {
-      boardRefetch.request(RETRY_MS);
-      return;
-    }
-
+  /** Only for a board that shows nothing yet: it clears the list, and with it scroll position and loaded pages. */
+  const loadBoard = async (workspaceSlug: string, board: NonNullable<ReturnType<typeof getBoard>>) => {
     const { projectIssues, cycleIssues, moduleIssues, projectViewIssues } = rootStore.issue;
     const { projectId, scopeId = "" } = board;
     if (board.scope === "project") {
@@ -174,7 +175,71 @@ export const startRealtime = (rootStore: RootStore) => {
     }
   };
 
+  /**
+   * After missed events: reads the loaded cards again (a missing one is gone) plus everything changed
+   * meanwhile, and patches the board in place like a live event does.
+   */
+  const catchUpBoard = async () => {
+    const workspaceSlug = rootStore.router.workspaceSlug;
+    const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
+    const board = getBoard();
+    const since = missedSince;
+    if (!workspaceSlug || !workspaceId || !board || since === undefined) {
+      missedSince = undefined;
+      return;
+    }
+
+    const writtenAt = localWrites.latestWriteAt();
+    const loader = board.store.getIssueLoader();
+    if (
+      drag.isAnyDragging() ||
+      loader === "init-loader" ||
+      loader === "mutation" ||
+      (writtenAt !== undefined && Date.now() - writtenAt < LOCAL_WRITE_HOLD_MS)
+    ) {
+      boardRefetch.request(RETRY_MS);
+      return;
+    }
+
+    try {
+      if (!board.store.groupedIssueIds) await loadBoard(workspaceSlug, board);
+      else {
+        const changed = await realtimeIssueService.changedSince(
+          workspaceSlug,
+          board.projectId,
+          new Date(since - CATCH_UP_MARGIN_MS)
+        );
+        const ids = new Set([...collectIds(board.store.groupedIssueIds), ...changed]);
+        const items = Array.from(
+          ids,
+          (issueId): TSyncItem => ({
+            issueId,
+            workspaceId,
+            projectId: board.projectId,
+            topics: new Set(["props"]),
+            // nobody to name: catching up highlights nothing
+            actors: new Set(),
+            deferred: false,
+            attempts: 0,
+            queuedAt: 0,
+            notBefore: 0,
+          })
+        );
+        for (const part of chunk(items, IDS_PER_REQUEST)) {
+          // oxlint-disable-next-line no-await-in-loop -- one request at a time
+          await syncBoard(workspaceSlug, part);
+        }
+      }
+      // unless events were missed again while loading
+      if (missedSince === since) missedSince = undefined;
+    } catch (error) {
+      console.debug("[realtime] board catch-up failed", error);
+      boardRefetch.request(RETRY_MS * 5);
+    }
+  };
+
   const handleIssueEvent = (event: TIssueEvent) => {
+    sawStream();
     if (event.w !== rootStore.workspaceRoot.currentWorkspace?.id) return;
     const route = currentRoute();
     const open = getOpenIssues(rootStore, route);
@@ -187,7 +252,10 @@ export const startRealtime = (rootStore: RootStore) => {
     }
   };
 
-  const catchUp = () => {
+  const catchUp = (reason: string) => {
+    // on a reconnect the new `hello` has already moved `seenAt` on
+    const from = reason === "reconnect" ? seenBeforeHello : seenAt;
+    missedSince = Math.min(missedSince ?? from, from);
     boardRefetch.request();
     notifications.request();
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
@@ -200,14 +268,18 @@ export const startRealtime = (rootStore: RootStore) => {
   const titleInput = watchTitleInput();
   const drag = watchDrag(() => scheduler.poke());
   const scheduler = new SyncScheduler({ run, lastLocalWriteAt: localWrites.lastWriteAt, isDragging: drag.isDragging });
-  const boardRefetch = createCoalescer(refetchBoard);
+  const boardRefetch = createCoalescer(catchUpBoard);
   const notifications = createNotificationSync(rootStore);
   const connection = new RealtimeConnection({
     onHello: (event) => {
       me = event.me;
+      seenBeforeHello = seenAt;
+      clockOffset = Date.parse(event.server_time) - Date.now() || 0;
+      sawStream();
     },
     onIssue: handleIssueEvent,
     onNotification: (event) => {
+      sawStream();
       if (event.w === rootStore.workspaceRoot.currentWorkspace?.id) notifications.request();
     },
     // project entities are handled in a later phase
