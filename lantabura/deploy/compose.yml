@@ -50,7 +50,7 @@ x-app-env:
 services:
   proxy:
     # lantabura: official proxy plus apps/proxy/Caddyfile.ce (lantabura/docker/proxy.Dockerfile).
-    image: 'ghcr.io/lantabura/plane-proxy:v1.5.1-lb.1'
+    image: 'ghcr.io/lantabura/plane-proxy:v1.5.1-lb.2'
     environment:
       - SERVICE_URL_PLANE
       - 'APP_DOMAIN=${SERVICE_URL_PLANE}'
@@ -77,7 +77,7 @@ services:
       retries: 15
   web:
     # lantabura: web built from this fork; its Caddyfile is inside the image.
-    image: 'ghcr.io/lantabura/plane-web:v1.5.1-lb.1'
+    image: 'ghcr.io/lantabura/plane-web:v1.5.1-lb.2'
     depends_on:
       - api
       - worker
@@ -88,7 +88,7 @@ services:
       retries: 15
   # lantabura: pushes change events to open tabs (apps/realtime). Reads Postgres as plane_realtime.
   realtime:
-    image: 'ghcr.io/lantabura/plane-realtime:v1.5.1-lb.1'
+    image: 'ghcr.io/lantabura/plane-realtime:v1.5.1-lb.2'
     environment:
       DATABASE_URL: 'postgresql://plane_realtime:${REALTIME_DB_PASSWORD:?}@plane-db:5432/plane'
       PLANE_API_URL: 'http://api:8000'

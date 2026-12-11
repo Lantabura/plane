@@ -8,7 +8,6 @@ import { cloneDeep, set } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
 import { setLanguage } from "@plane/i18n";
-import type { TLanguage } from "@plane/i18n";
 // types
 import type { IUserTheme, TUserProfile } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
@@ -16,9 +15,8 @@ import { EStartOfTheWeek } from "@plane/types";
 import { UserService } from "@/services/user.service";
 // store
 import type { CoreRootStore } from "../root.store";
-
-// lantabura: "en" is the untouched backend default, so display Indonesian for it
-const toDisplayLanguage = (language: string) => (language === "en" ? "id" : language) as TLanguage;
+// lantabura: show the backend default "en" as Indonesian
+import { toDisplayLanguage } from "@/lantabura/language";
 
 type TError = {
   status: string;

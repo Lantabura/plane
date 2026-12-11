@@ -20,8 +20,8 @@ i18nInstance
   .use(initReactI18next)
   .use(resourcesToBackend((language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`)));
 
-const initialLng =
-  typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) || FALLBACK_LANGUAGE : FALLBACK_LANGUAGE;
+// lantabura: signed-out pages (no stored language yet) start in Indonesian
+const initialLng = typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) || "id" : "id";
 
 export const initPromise = i18nInstance
   .init({

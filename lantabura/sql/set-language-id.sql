@@ -18,11 +18,8 @@ UPDATE profiles SET language = 'id' WHERE language = 'en';
 --   UPDATE profiles SET language = 'en' WHERE language = 'id';
 --
 -- This also resets anyone who had chosen Indonesian themselves. For an exact
--- revert, save the affected rows BEFORE running the update above:
---
---   \copy (SELECT id FROM profiles WHERE language = 'en') TO 'profiles-language-en.csv' CSV
---
--- and restore only those ids.
+-- revert, save the affected ids BEFORE running the update above and restore only
+-- those: see "Deploying the SQL" in lantabura/R-ID.md.
 --
 -- The forked web image shows "en" as Indonesian, so reverting only changes what
 -- users see when the upstream web image is running.

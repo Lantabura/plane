@@ -3,21 +3,40 @@
 ## What changed
 
 - `packages/i18n/src/locales/id/*.json`: values only. Glossary from `SPEC.md` section 6, "kamu" register.
-- `apps/web/store/user/profile.store.ts`: a profile language of `en` is displayed as `id`.
+- `apps/web/lantabura/language.ts` (`toDisplayLanguage`): a profile language of `en` is displayed as `id`.
+  Used by `apps/web/store/user/profile.store.ts` and by the language dropdown in
+  `apps/web/components/settings/profile/content/pages/preferences/language-and-timezone-list.tsx`.
+- `packages/i18n/src/core/instance.ts`: with no stored language (first visit, signed-out pages), start in `id`.
+  `FALLBACK_LANGUAGE` (fallback for missing keys) stays `en`.
 - `lantabura/sql/set-language-id.sql`: one-off update of existing `en` profiles to `id`.
 
 ## Accepted trade-off
 
 `en` is the backend default, so the web app cannot tell "never chose" apart from "chose English".
-A user who explicitly picks English is shown Indonesian. The language dropdown still reads
-"English" for a profile stored as `en`. After the SQL has run, existing users read "Indonesian";
-new users read "English" until they pick Indonesian.
+A user who explicitly picks English is shown Indonesian, and the dropdown also reads "Indonesian".
 
 ## Not covered
 
-- Signed-out pages use the browser's stored language, or English on a first visit and after sign-out.
 - `apps/space` and `apps/admin` are unchanged.
 - Hardcoded strings in upstream components (not passed through `t()`) stay in English.
+
+## Deploying the SQL (exact revert)
+
+On the server, save the affected profile ids first, then update. The saved list allows an exact revert:
+
+```bash
+P=rq9vi9ymq7vqo6yl7iq2qv2g; B=$HOME/plane-backups; ST=$(date +%Y%m%d-%H%M%S)
+docker exec plane-db-$P sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d plane -At -c "SELECT id FROM profiles WHERE language = '"'"'en'"'"'"' > $B/profiles-language-en-$ST.txt
+wc -l $B/profiles-language-en-$ST.txt
+docker exec -i plane-db-$P sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d plane' < lantabura/sql/set-language-id.sql
+```
+
+Revert only those profiles:
+
+```bash
+ids=$(paste -sd, $B/profiles-language-en-$ST.txt | sed "s/[^,]*/'&'/g")
+docker exec plane-db-$P sh -c "PGPASSWORD=\"\$POSTGRES_PASSWORD\" psql -U \"\$POSTGRES_USER\" -d plane -c \"UPDATE profiles SET language='en' WHERE id IN ($ids)\""
+```
 
 ## Writing new Indonesian strings
 

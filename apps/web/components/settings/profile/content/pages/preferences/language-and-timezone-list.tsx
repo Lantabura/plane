@@ -15,6 +15,8 @@ import { StartOfWeekPreference } from "@/components/profile/start-of-week-prefer
 import { SettingsControlItem } from "@/components/settings/control-item";
 // hooks
 import { useUser, useUserProfile } from "@/hooks/store/user";
+// lantabura: show the backend default "en" as Indonesian
+import { toDisplayLanguage } from "@/lantabura/language";
 
 export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
   function ProfileSettingsLanguageAndTimezonePreferencesList() {
@@ -87,7 +89,9 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
               size="md"
               width="fit"
               options={SUPPORTED_LANGUAGES}
-              value={profile?.language ?? null}
+              value={
+                /* lantabura: match the shown language */ profile?.language ? toDisplayLanguage(profile.language) : null
+              }
               onValueChange={(value) => {
                 if (value !== null) void handleLanguageChange(value);
               }}
