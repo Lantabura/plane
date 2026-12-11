@@ -8,6 +8,7 @@
 import { SQL } from "bun";
 import type { ChangeReader } from "./change-source";
 import type { Access } from "./membership";
+import type { LoadParents } from "./parents";
 import type { ChangeRow, SourceTable } from "./types";
 
 const SINCE = "to_timestamp($1::double precision / 1000000)";
@@ -24,6 +25,7 @@ type Columns = {
   newIdentifier?: string;
   user?: string;
   entity?: string;
+  parent?: string;
   /** Columns whose change counts. Bulk soft deletes set deleted_at without bumping updated_at. */
   times?: string[];
 };
@@ -43,6 +45,7 @@ function select(table: SourceTable, columns: Columns): string {
     ${text(columns.newIdentifier)} AS "newIdentifier",
     ${text(columns.user)} AS "userId",
     ${text(columns.entity)} AS "entityId",
+    ${text(columns.parent)} AS "parentId",
     ((extract(epoch FROM ${time}) * 1000000)::bigint)::text AS ts
   FROM ${columns.from ?? table}
   WHERE ${times.map((column) => `${column} > ${SINCE}`).join(" OR ")}`;
@@ -65,7 +68,7 @@ export const CHANGES_QUERY = [
     newIdentifier: "a.new_identifier",
     times: ["a.created_at"],
   }),
-  select("issues", audited),
+  select("issues", { ...audited, parent: "parent_id" }),
   ...(["cycle_issues", "module_issues", "issue_assignees", "issue_labels", "issue_comments"] as const).map((table) =>
     select(table, { ...audited, issue: "issue_id" })
   ),
@@ -84,7 +87,10 @@ export const CHANGES_QUERY = [
   }),
 ].join("\nUNION ALL\n");
 
-export type Database = ChangeReader & { accessFor(userId: string): Promise<Access> };
+export type Database = ChangeReader & {
+  accessFor(userId: string): Promise<Access>;
+  parents: LoadParents;
+};
 
 export function createDatabase(url: string): Database {
   const sql = new SQL(url, { max: 3, connectionTimeout: 10 });
@@ -98,6 +104,12 @@ export function createDatabase(url: string): Database {
     async changesSince(sinceUs) {
       const rows: (Omit<ChangeRow, "ts"> & { ts: string })[] = await sql.unsafe(CHANGES_QUERY, [sinceUs.toString()]);
       return rows.map(({ ts, ...row }) => Object.assign(row, { ts: BigInt(ts) }));
+    },
+
+    async parents() {
+      const rows: { id: string; parent: string }[] = await sql`
+        SELECT id::text AS id, parent_id::text AS parent FROM issues WHERE parent_id IS NOT NULL`;
+      return rows.map(({ id, parent }): [string, string] => [id, parent]);
     },
 
     async accessFor(userId) {

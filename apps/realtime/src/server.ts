@@ -16,7 +16,7 @@ export type ServerDependencies = {
   authenticate: Authenticate;
   membership: MembershipCache;
   hub: Hub;
-  status: { lastPollOk: number; lastPollError: string };
+  status: { lastPollOk: number };
   pingMs?: number;
 };
 
@@ -27,12 +27,10 @@ export function startServer(deps: ServerDependencies): Server<undefined> {
   const pingMs = deps.pingMs ?? 20_000;
   const staleAfterMs = Math.max(deps.pollMs * 10, 10_000);
 
+  // Public through the proxy, so it never carries error texts. Those go to the log.
   function health(): Response {
     const ok = Date.now() - status.lastPollOk < staleAfterMs;
-    return Response.json(
-      { ok, clients: hub.size, lastPollOk: status.lastPollOk, lastPollError: status.lastPollError },
-      { status: ok ? 200 : 503 }
-    );
+    return Response.json({ ok, clients: hub.size, lastPollOk: status.lastPollOk }, { status: ok ? 200 : 503 });
   }
 
   async function events(request: Request, server: Server<undefined>): Promise<Response> {

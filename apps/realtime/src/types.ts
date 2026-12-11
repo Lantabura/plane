@@ -77,6 +77,10 @@ export type ChangeRow = {
   userId: string | null;
   /** The id to report in an entity event when it is not the row's own id. */
   entityId: string | null;
+  /** issues.parent_id */
+  parentId: string | null;
+  /** The parent an `issues` row had before, when it differs. Set by ParentIndex, not by the source. */
+  previousParentId?: string | null;
 };
 
 export type Audience = { project: string } | { workspace: string } | { user: string };

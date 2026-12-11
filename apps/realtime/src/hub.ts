@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable no-await-in-loop -- one client at a time keeps each client's events in order */
+
 import { groupRows } from "./grouping";
 import { canReceive, type MembershipCache } from "./membership";
 import type { ChangeRow, ResyncData } from "./types";

@@ -12,7 +12,7 @@ GRANT SELECT (id, issue_id, project_id, workspace_id, actor_id, field, verb, iss
               old_identifier, new_identifier, created_at)
   ON issue_activities TO plane_realtime;
 
-GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+GRANT SELECT (id, parent_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON issues TO plane_realtime;
 
 GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)

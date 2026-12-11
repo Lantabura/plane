@@ -12,6 +12,7 @@ within **1–3 s**. Open peek views, typing in editors, scroll position and pagi
 disturbed. The old full-page auto-reload (`/realtime/client.js` injected by Caddy) is removed.
 
 Non-negotiable constraints:
+
 - Only `web` (frontend) and `proxy` (Caddyfile only) are forked. `api`, `worker`, `beat-worker`,
   `live`, `space`, `admin`, the DB schema: official `v1.5.1` images, untouched.
 - No DB schema changes, no triggers, no `wal_level` change. The only DB writes are read-only
@@ -20,8 +21,8 @@ Non-negotiable constraints:
   - `apps/realtime/` (new service),
   - `apps/web/lantabura/` (frontend module),
   - `lantabura/` (infra: scripts, SQL, deploy, local stack, docs).
-  Every edit to an upstream file is as small as possible and carries a `// lantabura:` (or
-  `# lantabura:`) comment so it can be found with `git grep -n lantabura:` during upgrades.
+    Every edit to an upstream file is as small as possible and carries a `// lantabura:` (or
+    `# lantabura:`) comment so it can be found with `git grep -n lantabura:` during upgrades.
 - New `.ts`/`.tsx`/`.py` files start with the header from `COPYRIGHT.txt`, in a `/** ... */` block
   like the existing files.
 - User-facing strings go through `t()`; new keys exist in **all** locales under
@@ -63,16 +64,16 @@ as non-root, `HEALTHCHECK` on `/health`.
 
 ### 2.1 Sources to poll (v1.5.1 schema, verify column names against `apps/api/plane/db/models`)
 
-| Source | Why | Columns needed |
-|---|---|---|
-| `issue_activities` | Main source: Plane writes one row per issue change (fields, comments, reactions, links, attachments, relations, cycles, modules, archive, delete, intake), via celery in `bgtasks/issue_activities_task.py` | `id, issue_id, project_id, workspace_id, actor_id, field, verb, issue_comment_id, created_at` |
-| `issues` | `sort_order` (drag reorder) and anything without an activity row | `id, project_id, workspace_id, updated_by_id, updated_at, deleted_at` |
-| `cycle_issues`, `module_issues`, `issue_assignees`, `issue_labels` | Safety net; bulk soft-delete (`QuerySet.delete()` = `update(deleted_at=now())`) does **not** bump `updated_at` | `id, issue_id, project_id, updated_by_id, updated_at, deleted_at` |
-| `issue_comments` | Comment edit/delete safety net | `id, issue_id, project_id, updated_by_id, updated_at, deleted_at` |
-| `notifications` | In-app notifications per receiver, incl. read/archived/snoozed state | `id, receiver_id, workspace_id, created_at, updated_at, deleted_at` |
-| R2 entities: `states`, `labels`, `cycles`, `modules`, `issue_views`, `estimates`, `estimate_points`, `project_members`, `projects`, `project_pages` | Emit `entity` events now; frontend handles them in R2 | `id, project_id, workspace_id (if present), updated_by_id, updated_at, deleted_at` (`projects`: `id, workspace_id, ...`) |
-| `workspace_members` | Recipients of workspace events (R3) and auth | `workspace_id, member_id, is_active, deleted_at, updated_at` |
-| `project_members` | Recipients of project events | `project_id, member_id, is_active, deleted_at` (already granted) |
+| Source                                                                                                                                              | Why                                                                                                                                                                                                         | Columns needed                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `issue_activities`                                                                                                                                  | Main source: Plane writes one row per issue change (fields, comments, reactions, links, attachments, relations, cycles, modules, archive, delete, intake), via celery in `bgtasks/issue_activities_task.py` | `id, issue_id, project_id, workspace_id, actor_id, field, verb, issue_comment_id, created_at`                            |
+| `issues`                                                                                                                                            | `sort_order` (drag reorder) and anything without an activity row; `parent_id` for `sub_issues` of the current and previous parent                                                                           | `id, parent_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at`                                         |
+| `cycle_issues`, `module_issues`, `issue_assignees`, `issue_labels`                                                                                  | Safety net; bulk soft-delete (`QuerySet.delete()` = `update(deleted_at=now())`) does **not** bump `updated_at`                                                                                              | `id, issue_id, project_id, updated_by_id, updated_at, deleted_at`                                                        |
+| `issue_comments`                                                                                                                                    | Comment edit/delete safety net                                                                                                                                                                              | `id, issue_id, project_id, updated_by_id, updated_at, deleted_at`                                                        |
+| `notifications`                                                                                                                                     | In-app notifications per receiver, incl. read/archived/snoozed state                                                                                                                                        | `id, receiver_id, workspace_id, created_at, updated_at, deleted_at`                                                      |
+| R2 entities: `states`, `labels`, `cycles`, `modules`, `issue_views`, `estimates`, `estimate_points`, `project_members`, `projects`, `project_pages` | Emit `entity` events now; frontend handles them in R2                                                                                                                                                       | `id, project_id, workspace_id (if present), updated_by_id, updated_at, deleted_at` (`projects`: `id, workspace_id, ...`) |
+| `workspace_members`                                                                                                                                 | Recipients of workspace events (R3) and auth                                                                                                                                                                | `workspace_id, member_id, is_active, deleted_at, updated_at`                                                             |
+| `project_members`                                                                                                                                   | Recipients of project events                                                                                                                                                                                | `project_id, member_id, is_active, deleted_at` (already granted)                                                         |
 
 A row counts as changed when `updated_at > since` **or** `deleted_at > since` (or `created_at`
 for append-only `issue_activities`). Use the overlap window plus a de-dup set as in the reference.
@@ -131,12 +132,12 @@ data: {"v":1,"reason":"<text>"}
     `sub_issues` (a child's parent changed: emit `sub_issues` for the **parent** issue id(s) too,
     old and new, using `old_identifier`/`new_identifier` when the activity has them, else just the child).
   - `activity`: always present when an `issue_activities` row contributed (the activity list must refresh).
-  Map every `field`/`verb` combination written by `issue_activities_task.py` in v1.5.1 to topics.
-  Put the mapping in one table-driven module with unit tests. Unknown fields → `props` + `activity`.
+    Map every `field`/`verb` combination written by `issue_activities_task.py` in v1.5.1 to topics.
+    Put the mapping in one table-driven module with unit tests. Unknown fields → `props` + `activity`.
 - `resync` is sent when the server cannot guarantee completeness (watermark gap after a DB error
   longer than the overlap window, or after startup if needed). The client then does a full catch-up.
 - Keep sending `: ping` comments every 20 s (Cloudflare idle limit 100 s), `retry: 5000`.
-- `/realtime/health` → `{ok, clients, lastPollOk, lastPollError}`, 200/503.
+- `/realtime/health` → `{ok, clients, lastPollOk}`, 200/503. It is public, so error texts are only logged.
 - `/realtime/client.js` is **not** served anymore (return 404). The old injection is removed.
 
 ### 2.5 Tests
@@ -227,7 +228,7 @@ No live DB needed (inject rows).
 
 - `apps/web/caddy/Caddyfile`: upstream file plus Lantabura changes (from the live server):
   rate limit 300/min per `{client_ip}` for everything **except** `/assets/*`; `Cache-Control:
-  public, max-age=31536000, immutable` on existing files under `/assets/*`. No SPA-shell injection.
+public, max-age=31536000, immutable` on existing files under `/assets/*`. No SPA-shell injection.
   Keep `trusted_proxies static private_ranges`.
 - `apps/proxy/Caddyfile.ce`: upstream plus `Cf-Connecting-Ip` → `X-Forwarded-For` (when present),
   and `reverse_proxy /realtime/* realtime:3000 { flush_interval -1 }` before the `/*` web route.
@@ -281,7 +282,7 @@ No live DB needed (inject rows).
     Start date → Tanggal mulai, Archive → Arsip, Comment → Komentar, Activity → Aktivitas,
     Notification → Notifikasi, State → **Status**.
   - Example: "Work item ini di-assign ke kamu" → "Kamu menjadi penanggung jawab work item ini".
-  Keep placeholders, ICU plurals and tags intact; `pnpm --filter=@plane/i18n sync:check` must pass.
+    Keep placeholders, ICU plurals and tags intact; `pnpm --filter=@plane/i18n sync:check` must pass.
 - Default language Indonesian:
   - `lantabura/sql/set-language-id.sql` (`UPDATE profiles SET language='id' WHERE language='en'` +
     a revert statement; verify table/column names);

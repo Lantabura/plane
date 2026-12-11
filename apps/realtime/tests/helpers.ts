@@ -20,6 +20,7 @@ export function row(table: SourceTable, values: Partial<ChangeRow> = {}): Change
     newIdentifier: null,
     userId: null,
     entityId: null,
+    parentId: null,
     ...values,
   };
 }

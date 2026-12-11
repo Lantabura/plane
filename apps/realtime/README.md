@@ -27,7 +27,7 @@ psql -f sql/verify.sql
 ```
 
 Run `grants.sql` again after an upgrade of this service: a missing column grant stops every poll
-(`/health` answers 503 with the Postgres error).
+(`/health` answers 503; the Postgres error is in the container log).
 
 ## Endpoints
 
@@ -36,13 +36,14 @@ Each path works with and without the `/realtime` prefix.
 | Path               | Answer                                                                                                                              |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `/realtime/events` | SSE stream: `hello`, then `issue`, `notification`, `entity`, `resync`; `: ping` every 20 s. `204` not logged in, `503` unavailable. |
-| `/realtime/health` | `{ok, clients, lastPollOk, lastPollError}`; `200`, or `503` when polling has stopped.                                               |
+| `/realtime/health` | `{ok, clients, lastPollOk}`; `200`, or `503` when polling has stopped. Public, so errors are only logged.                           |
 
 A reverse proxy must not buffer the stream (Caddy: `flush_interval -1`).
 
 ## Behaviour to know about
 
 - The service keeps no history. A client catches up by itself after every reconnect.
+- It remembers each sub work item's parent (loaded at startup), so the previous parent also refreshes.
 - `resync` follows a database outage longer than the 5 s overlap window.
 - Membership is cached for 60 s and reloaded at once when a membership row changes. Plane changes
   some memberships without touching `updated_at`; those take up to 60 s.
@@ -57,6 +58,7 @@ A reverse proxy must not buffer the stream (Caddy: `flush_interval -1`).
 | `src/db.ts`            | All SQL                                                 |
 | `src/topics.ts`        | Activity field to topics                                |
 | `src/grouping.ts`      | Changed rows to events and audiences                    |
+| `src/parents.ts`       | Current and previous parent of sub work items           |
 | `src/membership.ts`    | Membership cache                                        |
 | `src/hub.ts`           | Connected clients and delivery                          |
 | `src/auth.ts`          | Session cookie to user                                  |

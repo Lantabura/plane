@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable no-await-in-loop -- polls run one after another */
+
 import type { ChangeRow } from "./types";
 
 /** Where changes come from. Replace the implementation (for example with CDC) without touching events. */
@@ -117,7 +119,7 @@ export class PollingChangeSource implements ChangeSource {
     } catch (error) {
       const message = String(error);
       // Log once per distinct failure, not every poll of an outage.
-      if (message !== this.lastPollError) console.error("poll failed:", error);
+      if (message !== this.lastPollError) console.log("poll failed:", error);
       this.lastPollError = message;
       return;
     }

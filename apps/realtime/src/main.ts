@@ -9,6 +9,7 @@ import { PollingChangeSource } from "./change-source";
 import { createDatabase } from "./db";
 import { Hub } from "./hub";
 import { MembershipCache } from "./membership";
+import { ParentIndex } from "./parents";
 import { startServer } from "./server";
 
 function positiveInteger(name: string, fallback: number): number {
@@ -24,7 +25,8 @@ const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("DATABASE_URL is required");
 
 const database = createDatabase(databaseUrl);
-const source = new PollingChangeSource(database, { pollMs });
+const parents = new ParentIndex();
+const source = new PollingChangeSource(parents.preload(database, database.parents), { pollMs });
 const membership = new MembershipCache((userId) => database.accessFor(userId));
 const hub = new Hub(membership);
 
@@ -37,7 +39,7 @@ const server = startServer({
   status: source,
 });
 source.start(
-  (rows) => hub.publish(rows),
+  (rows) => hub.publish(parents.annotate(rows)),
   (reason) => hub.resync(reason)
 );
 

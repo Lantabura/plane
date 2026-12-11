@@ -75,6 +75,12 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
     if (issueTopics) {
       const issueId = row.table === "issues" ? row.id : row.issueId;
       if (issueId) addIssue(row, issueId, issueTopics);
+      // A parent lists its sub work items, so any change of one (create, delete, archive, move) shows there.
+      if (row.table === "issues") {
+        for (const parent of [row.parentId, row.previousParentId]) {
+          if (parent && parent !== row.id) addIssue(row, parent, ["sub_issues"]);
+        }
+      }
       continue;
     }
 

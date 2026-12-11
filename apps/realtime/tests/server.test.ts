@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable no-await-in-loop -- a stream is read chunk by chunk */
+
 import { afterAll, describe, expect, test } from "bun:test";
 import { createAuthenticator } from "../src/auth";
 import { Hub } from "../src/hub";
@@ -60,7 +62,7 @@ describe("HTTP", () => {
     workspaces: new Set(["w1"]),
   }));
   const hub = new Hub(membership);
-  const status = { lastPollOk: Date.now(), lastPollError: "" };
+  const status = { lastPollOk: Date.now() };
   const server = startServer({
     port: 0,
     pollMs: 1500,
@@ -76,12 +78,8 @@ describe("HTTP", () => {
   test("health answers 200 while polling works and 503 when it stops", async () => {
     const healthy = await fetch(url("/realtime/health"));
     expect(healthy.status).toBe(200);
-    expect(await healthy.json()).toEqual({
-      ok: true,
-      clients: 0,
-      lastPollOk: status.lastPollOk,
-      lastPollError: "",
-    });
+    // no error text: the endpoint is public
+    expect(await healthy.json()).toEqual({ ok: true, clients: 0, lastPollOk: status.lastPollOk });
     status.lastPollOk = 0;
     expect((await fetch(url("/health"))).status).toBe(503);
   });
