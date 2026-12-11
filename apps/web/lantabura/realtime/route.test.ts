@@ -1,0 +1,39 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { describe, expect, it } from "vitest";
+import { parseRoute } from "./route";
+
+describe("parseRoute", () => {
+  it("recognises the board pages", () => {
+    expect(parseRoute("/acme/projects/p1/issues/")).toEqual({ kind: "board", scope: "project", projectId: "p1" });
+    expect(parseRoute("/acme/projects/p1/cycles/c1")).toEqual({
+      kind: "board",
+      scope: "cycle",
+      projectId: "p1",
+      scopeId: "c1",
+    });
+    expect(parseRoute("/acme/projects/p1/modules/m1/")).toMatchObject({ scope: "module", scopeId: "m1" });
+    expect(parseRoute("/base/acme/projects/p1/views/v1/")).toMatchObject({ scope: "view", scopeId: "v1" });
+  });
+
+  it("does not take other project pages for a board", () => {
+    for (const path of [
+      "/acme/projects/p1/cycles/",
+      "/acme/projects/p1/pages/",
+      "/acme/projects/p1/archives/issues/",
+      "/acme/settings/projects/p1/",
+      "/acme/workspace-views/all-issues/",
+    ]) {
+      expect(parseRoute(path)).toEqual({ kind: "other" });
+    }
+  });
+
+  it("recognises the work item and notification pages", () => {
+    expect(parseRoute("/acme/browse/PROJ-12/")).toEqual({ kind: "browse", workItem: "PROJ-12" });
+    expect(parseRoute("/acme/notifications/")).toEqual({ kind: "notifications" });
+  });
+});
