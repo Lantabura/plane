@@ -1,51 +1,51 @@
 {
   "project_settings": {
     "general": {
-      "enter_project_id": "Masukkan ID proyek",
+      "enter_project_id": "Masukkan ID project",
       "please_select_a_timezone": "Silakan pilih zona waktu",
       "archive_project": {
-        "title": "Arsipkan proyek",
-        "description": "Mengarsipkan proyek akan menghapus proyek Anda dari navigasi samping meskipun Anda masih dapat mengaksesnya dari halaman proyek Anda. Anda dapat memulihkan proyek tersebut atau menghapusnya kapan saja.",
-        "button": "Arsipkan proyek"
+        "title": "Arsipkan project",
+        "description": "Project yang diarsipkan tidak lagi muncul di navigasi samping, tapi masih bisa kamu akses dari halaman project. Kamu bisa memulihkan atau menghapusnya kapan saja.",
+        "button": "Arsipkan project"
       },
       "delete_project": {
-        "title": "Hapus proyek",
-        "description": "Ketika menghapus proyek, semua data dan sumber daya di dalam proyek tersebut akan dihapus secara permanen dan tidak dapat dipulihkan.",
-        "button": "Hapus proyek saya",
-        "confirm_description": "Apakah Anda yakin ingin menghapus proyek {projectName}? Semua data dalam proyek ini akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
-        "success_message": "Proyek berhasil dihapus."
+        "title": "Hapus project",
+        "description": "Kalau project dihapus, semua data dan sumber daya di dalamnya akan hilang permanen dan tidak bisa dipulihkan.",
+        "button": "Hapus project saya",
+        "confirm_description": "Yakin ingin menghapus project {projectName}? Semua data di project ini akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.",
+        "success_message": "Project berhasil dihapus."
       },
       "toast": {
-        "success": "Proyek berhasil diperbarui",
-        "error": "Proyek tidak dapat diperbarui. Silakan coba lagi."
+        "success": "Project berhasil diperbarui",
+        "error": "Project tidak bisa diperbarui. Coba lagi."
       },
-      "confirm_project_name_label": "Ketik nama proyek untuk melanjutkan.",
+      "confirm_project_name_label": "Ketik nama project untuk melanjutkan.",
       "leave_project": {
-        "confirm_description": "Apakah Anda yakin ingin meninggalkan proyek {projectName}? Item kerja yang terkait dengan Anda tidak akan dapat diakses lagi."
+        "confirm_description": "Yakin ingin keluar dari project {projectName}? Work item yang terkait denganmu tidak akan bisa kamu akses lagi."
       }
     },
     "members": {
       "label": "Anggota",
-      "project_lead": "Pemimpin proyek",
-      "project_lead_description": "Pilih pimpinan proyek untuk proyek ini.",
-      "default_assignee": "Penugas default",
-      "default_assignee_description": "Pilih penerima tugas default untuk proyek ini.",
-      "project_subscribers": "Pelanggan proyek",
-      "project_subscribers_description": "Pilih anggota yang akan menerima notifikasi untuk proyek ini.",
+      "project_lead": "Lead project",
+      "project_lead_description": "Pilih lead untuk project ini.",
+      "default_assignee": "Penanggung jawab default",
+      "default_assignee_description": "Pilih penanggung jawab default untuk project ini.",
+      "project_subscribers": "Pengikut project",
+      "project_subscribers_description": "Pilih anggota yang akan menerima notifikasi project ini.",
       "guest_super_permissions": {
-        "title": "Beri akses tampilan untuk semua item kerja untuk pengguna tamu:",
-        "sub_heading": "Ini akan memungkinkan tamu untuk memiliki akses tampilan ke semua item kerja proyek."
+        "title": "Beri tamu akses lihat ke semua work item:",
+        "sub_heading": "Tamu akan bisa melihat semua work item di project ini."
       },
       "invite_members": {
         "title": "Undang anggota",
-        "sub_heading": "Undang anggota untuk bekerja di proyek Anda.",
+        "sub_heading": "Undang anggota untuk bekerja di project kamu.",
         "select_co_worker": "Pilih rekan kerja"
       }
     },
     "states": {
       "heading": "Status",
-      "description": "Tentukan dan sesuaikan status alur kerja untuk melacak kemajuan item kerja Anda.",
-      "describe_this_state_for_your_members": "Jelaskan status ini untuk anggota Anda.",
+      "description": "Tentukan dan sesuaikan status alur kerja untuk melacak progres work item kamu.",
+      "describe_this_state_for_your_members": "Jelaskan status ini untuk anggota tim.",
       "empty_state": {
         "title": "Tidak ada status yang tersedia untuk grup {groupKey}",
         "description": "Silakan buat status baru"
@@ -53,81 +53,81 @@
     },
     "labels": {
       "heading": "Label",
-      "description": "Buat label kustom untuk mengkategorikan dan mengatur item kerja Anda",
+      "description": "Buat label kustom untuk mengelompokkan dan merapikan work item kamu",
       "label_title": "Judul label",
-      "label_title_is_required": "Judul label diperlukan",
+      "label_title_is_required": "Judul label wajib diisi",
       "label_max_char": "Nama label tidak boleh lebih dari 255 karakter",
       "toast": {
         "error": "Kesalahan saat memperbarui label"
       }
     },
     "estimates": {
-      "heading": "Perkiraan",
-      "description": "Ini membantu Anda dalam mengkomunikasikan kompleksitas dan beban kerja tim.",
-      "label": "Perkiraan",
-      "title": "Aktifkan perkiraan untuk proyek saya",
-      "enable_description": "Ini membantu Anda dalam mengkomunikasikan kompleksitas dan beban kerja tim.",
-      "no_estimate": "Tidak ada perkiraan",
-      "new": "Sistem perkiraan baru",
+      "heading": "Estimate",
+      "description": "Siapkan sistem estimate untuk melacak dan mengomunikasikan effort tiap work item.",
+      "label": "Estimate",
+      "title": "Aktifkan estimate untuk project saya",
+      "enable_description": "Estimate membantu kamu mengomunikasikan kompleksitas dan beban kerja tim.",
+      "no_estimate": "Tanpa estimate",
+      "new": "Sistem estimate baru",
       "create": {
         "custom": "Kustom",
         "start_from_scratch": "Mulai dari awal",
         "choose_template": "Pilih template",
-        "choose_estimate_system": "Pilih sistem perkiraan",
-        "enter_estimate_point": "Masukkan perkiraan",
+        "choose_estimate_system": "Pilih sistem estimate",
+        "enter_estimate_point": "Masukkan estimate",
         "step": "Langkah {step} dari {total}",
-        "label": "Buat perkiraan"
+        "label": "Buat estimate"
       },
       "toasts": {
         "created": {
           "success": {
-            "title": "Perkiraan dibuat",
-            "message": "Perkiraan telah berhasil dibuat"
+            "title": "Estimate dibuat",
+            "message": "Estimate berhasil dibuat"
           },
           "error": {
-            "title": "Pembuatan perkiraan gagal",
-            "message": "Kami tidak dapat membuat perkiraan baru, silakan coba lagi."
+            "title": "Gagal membuat estimate",
+            "message": "Estimate baru tidak bisa dibuat, coba lagi."
           }
         },
         "updated": {
           "success": {
-            "title": "Perkiraan dimodifikasi",
-            "message": "Perkiraan telah diperbarui dalam proyek Anda."
+            "title": "Estimate diubah",
+            "message": "Estimate di project kamu sudah diperbarui."
           },
           "error": {
-            "title": "Modifikasi perkiraan gagal",
-            "message": "Kami tidak dapat memodifikasi perkiraan, silakan coba lagi"
+            "title": "Gagal mengubah estimate",
+            "message": "Estimate tidak bisa diubah, coba lagi"
           }
         },
         "enabled": {
           "success": {
             "title": "Berhasil!",
-            "message": "Perkiraan telah diaktifkan."
+            "message": "Estimate diaktifkan."
           }
         },
         "disabled": {
           "success": {
             "title": "Berhasil!",
-            "message": "Perkiraan telah dinonaktifkan."
+            "message": "Estimate dinonaktifkan."
           },
           "error": {
-            "title": "Kesalahan!",
-            "message": "Perkiraan tidak dapat dinonaktifkan. Silakan coba lagi"
+            "title": "Gagal!",
+            "message": "Estimate tidak bisa dinonaktifkan. Coba lagi"
           }
         },
         "reorder": {
           "success": {
-            "title": "Estimasi diurutkan ulang",
-            "message": "Estimasi telah diurutkan ulang dalam proyek Anda."
+            "title": "Urutan estimate diubah",
+            "message": "Urutan estimate di project kamu sudah diubah."
           },
           "error": {
-            "title": "Pengurutan ulang estimasi gagal",
-            "message": "Kami tidak dapat mengurutkan ulang estimasi, silakan coba lagi"
+            "title": "Gagal mengubah urutan estimate",
+            "message": "Urutan estimate tidak bisa diubah, coba lagi"
           }
         },
         "switch": {
           "success": {
-            "title": "Sistem estimasi dibuat",
+            "title": "Sistem estimate dibuat",
             "message": "Berhasil dibuat dan diaktifkan"
           },
           "error": {
@@ -137,16 +137,16 @@
         }
       },
       "validation": {
-        "min_length": "Perkiraan harus lebih besar dari 0.",
-        "unable_to_process": "Kami tidak dapat memproses permintaan Anda, silakan coba lagi.",
-        "numeric": "Perkiraan harus berupa nilai numerik.",
-        "character": "Perkiraan harus berupa nilai karakter.",
-        "empty": "Nilai perkiraan tidak boleh kosong.",
-        "already_exists": "Nilai perkiraan sudah ada.",
-        "unsaved_changes": "Anda memiliki beberapa perubahan yang belum disimpan, Harap simpan sebelum mengklik selesai",
-        "remove_empty": "Perkiraan tidak boleh kosong. Masukkan nilai di setiap bidang atau hapus yang tidak memiliki nilai.",
-        "fill": "Harap isi bidang estimasi ini",
-        "repeat": "Nilai estimasi tidak boleh diulang"
+        "min_length": "Estimate harus lebih besar dari 0.",
+        "unable_to_process": "Permintaan kamu tidak bisa diproses, coba lagi.",
+        "numeric": "Estimate harus berupa angka.",
+        "character": "Estimate harus berupa karakter.",
+        "empty": "Nilai estimate tidak boleh kosong.",
+        "already_exists": "Nilai estimate sudah ada.",
+        "unsaved_changes": "Ada perubahan yang belum disimpan. Simpan dulu sebelum klik selesai",
+        "remove_empty": "Estimate tidak boleh kosong. Isi setiap kolom atau hapus kolom yang tidak ada nilainya.",
+        "fill": "Isi kolom estimate ini",
+        "repeat": "Nilai estimate tidak boleh sama"
       },
       "systems": {
         "points": {
@@ -168,63 +168,63 @@
         }
       },
       "edit": {
-        "title": "Edit sistem estimasi",
+        "title": "Edit sistem estimate",
         "add_or_update": {
-          "title": "Tambah, perbarui atau hapus estimasi",
+          "title": "Tambah, perbarui, atau hapus estimate",
           "description": "Kelola sistem saat ini dengan menambah, memperbarui atau menghapus poin atau kategori."
         },
         "switch": {
-          "title": "Ubah tipe estimasi",
-          "description": "Konversi sistem poin Anda ke sistem kategori dan sebaliknya."
+          "title": "Ubah jenis estimate",
+          "description": "Ubah sistem poin menjadi sistem kategori, atau sebaliknya."
         }
       },
-      "switch": "Alihkan sistem estimasi",
-      "current": "Sistem estimasi saat ini",
-      "select": "Pilih sistem estimasi"
+      "switch": "Ganti sistem estimate",
+      "current": "Sistem estimate saat ini",
+      "select": "Pilih sistem estimate"
     },
     "automations": {
       "label": "Otomatisasi",
       "heading": "Otomatisasi",
-      "description": "Konfigurasikan aksi otomatis untuk menyederhanakan alur kerja manajemen proyek Anda dan mengurangi tugas manual.",
+      "description": "Atur aksi otomatis untuk menyederhanakan alur kerja project dan mengurangi tugas manual.",
       "auto-archive": {
-        "title": "Arsip otomatis item kerja yang ditutup",
-        "description": "Plane akan mengarsipkan secara otomatis item kerja yang telah selesai atau dibatalkan.",
-        "duration": "Arsip otomatis item kerja yang ditutup selama"
+        "title": "Arsipkan otomatis work item yang ditutup",
+        "description": "Plane akan otomatis mengarsipkan work item yang sudah selesai atau dibatalkan.",
+        "duration": "Arsipkan otomatis work item yang sudah ditutup selama"
       },
       "auto-close": {
-        "title": "Tutup otomatis item kerja",
-        "description": "Plane akan menutup secara otomatis item kerja yang belum selesai atau dibatalkan.",
-        "duration": "Tutup otomatis item kerja yang tidak aktif selama",
+        "title": "Tutup otomatis work item",
+        "description": "Plane akan otomatis menutup work item yang belum selesai atau dibatalkan.",
+        "duration": "Tutup otomatis work item yang tidak aktif selama",
         "auto_close_status": "Status penutupan otomatis"
       },
       "auto-remind": {
         "title": "Pengingat otomatis",
-        "description": "Plane akan mengirim pengingat otomatis via email dan notifikasi dalam aplikasi untuk memantau kemajuan proyek Anda.",
+        "description": "Plane akan otomatis mengirim pengingat lewat email dan notifikasi dalam aplikasi agar tim tetap sesuai tenggat.",
         "duration": "Kirim pengingat sebelum"
       }
     },
     "empty_state": {
       "labels": {
         "title": "Belum ada label",
-        "description": "Buat label untuk membantu mengatur dan memfilter item kerja dalam proyek Anda."
+        "description": "Buat label untuk membantu merapikan dan memfilter work item di project kamu."
       },
       "estimates": {
-        "title": "Belum ada sistem perkiraan",
-        "description": "Buat serangkaian perkiraan untuk mengkomunikasikan jumlah pekerjaan per item kerja.",
-        "primary_button": "Tambah sistem perkiraan"
+        "title": "Belum ada sistem estimate",
+        "description": "Buat daftar estimate untuk mengomunikasikan jumlah pekerjaan tiap work item.",
+        "primary_button": "Tambah sistem estimate"
       },
       "integrations": {
-        "title": "Tidak ada integrasi yang dikonfigurasi",
-        "description": "Konfigurasikan GitHub dan integrasi lainnya untuk menyinkronkan item kerja proyek Anda."
+        "title": "Belum ada integrasi yang diatur",
+        "description": "Atur GitHub dan integrasi lain untuk menyinkronkan work item project kamu."
       }
     },
     "workflows": {
       "toggle": {
         "title": "Aktifkan alur kerja",
-        "description": "Atur alur kerja untuk mengontrol pergerakan item kerja",
-        "no_states_tooltip": "Tidak ada status yang ditambahkan ke alur kerja.",
-        "no_work_item_types_tooltip": "Tidak ada tipe item kerja yang ditambahkan ke alur kerja.",
-        "no_states_or_work_item_types_tooltip": "Tidak ada status atau tipe item kerja yang ditambahkan ke alur kerja.",
+        "description": "Atur alur kerja untuk mengontrol pergerakan work item",
+        "no_states_tooltip": "Belum ada status di alur kerja ini.",
+        "no_work_item_types_tooltip": "Belum ada jenis work item di alur kerja ini.",
+        "no_states_or_work_item_types_tooltip": "Belum ada status atau jenis work item di alur kerja ini.",
         "toast": {
           "loading": {
             "enabling": "Mengaktifkan alur kerja",
@@ -236,33 +236,33 @@
           },
           "error": {
             "title": "Error!",
-            "message": "Gagal mengaktifkan alur kerja. Silakan coba lagi."
+            "message": "Gagal mengaktifkan alur kerja. Coba lagi."
           }
         }
       },
       "heading": "Alur Kerja",
-      "description": "Otomatisasi transisi item kerja dan tetapkan aturan untuk mengontrol bagaimana tugas berpindah melalui pipeline proyek Anda.",
+      "description": "Otomatiskan perpindahan work item dan buat aturan tentang cara tugas bergerak di pipeline project kamu.",
       "add_button": "Tambah alur kerja baru",
       "search": "Cari alur kerja",
       "detail": {
         "define": "Tentukan alur kerja",
         "add_states": "Tambah status",
         "unmapped_states": {
-          "title": "Status tak terpetakan terdeteksi",
-          "description": "Beberapa item kerja untuk tipe yang dipilih saat ini berada dalam status yang tidak ada dalam alur kerja ini.",
-          "note": "Jika Anda mengaktifkan alur kerja ini, item ini akan otomatis dipindahkan ke status awal untuk alur kerja ini.",
+          "title": "Ada status yang belum dipetakan",
+          "description": "Sebagian work item dari jenis yang dipilih saat ini berada di status yang tidak ada di alur kerja ini.",
+          "note": "Kalau alur kerja ini diaktifkan, work item tersebut otomatis pindah ke status awal alur kerja.",
           "label": "Status hilang",
-          "tooltip": "Beberapa item kerja berada dalam status yang tidak dipetakan ke alur kerja ini. Buka alur kerja untuk meninjau."
+          "tooltip": "Sebagian work item berada di status yang tidak dipetakan ke alur kerja ini. Buka alur kerja untuk meninjau."
         }
       },
       "select_states": {
         "empty_state": {
           "title": "Semua status sedang digunakan",
-          "description": "Semua status yang ditentukan untuk proyek ini sudah ada dalam alur kerja Anda saat ini."
+          "description": "Semua status project ini sudah ada di alur kerja saat ini."
         }
       },
       "default_footer": {
-        "fallback_message": "Alur kerja ini berlaku untuk tipe item kerja apa pun yang tidak ditetapkan ke alur kerja."
+        "fallback_message": "Alur kerja ini berlaku untuk jenis work item yang tidak punya alur kerja sendiri."
       },
       "create": {
         "heading": "Buat alur kerja baru",
@@ -270,7 +270,7 @@
           "placeholder": "Tambah nama unik",
           "validation": {
             "max_length": "Nama harus kurang dari 255 karakter",
-            "required": "Nama diperlukan",
+            "required": "Nama wajib diisi",
             "invalid": "Nama hanya boleh berisi huruf, angka, spasi, tanda hubung, dan apostrof"
           }
         },
@@ -281,7 +281,7 @@
           }
         },
         "work_item_type": {
-          "label": "Tipe item kerja"
+          "label": "Jenis work item"
         },
         "success": {
           "title": "Berhasil!",
@@ -289,7 +289,7 @@
         },
         "error": {
           "title": "Error!",
-          "message": "Gagal membuat alur kerja. Silakan coba lagi."
+          "message": "Gagal membuat alur kerja. Coba lagi."
         }
       },
       "update": {
@@ -299,7 +299,7 @@
         },
         "error": {
           "title": "Error!",
-          "message": "Gagal memperbarui alur kerja. Silakan coba lagi."
+          "message": "Gagal memperbarui alur kerja. Coba lagi."
         }
       },
       "delete": {
@@ -310,7 +310,7 @@
         },
         "error": {
           "title": "Error!",
-          "message": "Gagal menghapus alur kerja. Silakan coba lagi."
+          "message": "Gagal menghapus alur kerja. Coba lagi."
         }
       },
       "add_states": {
@@ -320,98 +320,98 @@
         },
         "error": {
           "title": "Error!",
-          "message": "Gagal menambahkan status. Silakan coba lagi."
+          "message": "Gagal menambahkan status. Coba lagi."
         }
       }
     },
     "work_item_types": {
-      "heading": "Tipe item kerja",
-      "description": "Buat dan sesuaikan berbagai tipe item kerja dengan properti unik"
+      "heading": "Jenis work item",
+      "description": "Buat dan sesuaikan berbagai jenis work item dengan properti masing-masing"
     },
     "features": {
       "cycles": {
-        "title": "Siklus",
-        "short_title": "Siklus",
-        "description": "Jadwalkan pekerjaan dalam periode fleksibel yang menyesuaikan dengan ritme dan tempo unik proyek ini.",
-        "toggle_title": "Aktifkan siklus",
+        "title": "Cycle",
+        "short_title": "Cycle",
+        "description": "Jadwalkan pekerjaan dalam periode fleksibel yang mengikuti ritme project ini.",
+        "toggle_title": "Aktifkan cycle",
         "toggle_description": "Rencanakan pekerjaan dalam jangka waktu yang terfokus."
       },
       "modules": {
-        "title": "Modul",
-        "short_title": "Modul",
-        "description": "Atur pekerjaan menjadi sub-proyek dengan pemimpin dan penerima tugas khusus.",
-        "toggle_title": "Aktifkan modul",
-        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul."
+        "title": "Module",
+        "short_title": "Module",
+        "description": "Atur pekerjaan ke dalam sub-project dengan lead dan penanggung jawab sendiri.",
+        "toggle_title": "Aktifkan module",
+        "toggle_description": "Anggota project bisa membuat dan mengedit module."
       },
       "views": {
-        "title": "Tampilan",
-        "short_title": "Tampilan",
-        "description": "Simpan pengurutan, filter, dan opsi tampilan kustom atau bagikan dengan tim Anda.",
-        "toggle_title": "Aktifkan tampilan",
-        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit tampilan."
+        "title": "Views",
+        "short_title": "Views",
+        "description": "Simpan urutan, filter, dan opsi tampilan kustom atau bagikan ke tim.",
+        "toggle_title": "Aktifkan Views",
+        "toggle_description": "Anggota project bisa membuat dan mengedit view."
       },
       "pages": {
-        "title": "Halaman",
-        "short_title": "Halaman",
+        "title": "Pages",
+        "short_title": "Pages",
         "description": "Buat dan edit konten bebas: catatan, dokumen, apa saja.",
-        "toggle_title": "Aktifkan halaman",
-        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit halaman."
+        "toggle_title": "Aktifkan Pages",
+        "toggle_description": "Anggota project bisa membuat dan mengedit page."
       },
       "intake": {
-        "intake_responsibility": "Tanggung jawab penerimaan",
-        "intake_sources": "Sumber penerimaan",
-        "title": "Penerimaan",
-        "short_title": "Penerimaan",
-        "description": "Biarkan non-anggota berbagi bug, umpan balik, dan saran; tanpa mengganggu alur kerja Anda.",
-        "toggle_title": "Aktifkan penerimaan",
-        "toggle_description": "Izinkan anggota proyek membuat permintaan penerimaan dalam aplikasi.",
-        "toggle_tooltip_on": "Minta Admin Proyek untuk mengaktifkan ini.",
-        "toggle_tooltip_off": "Minta Admin Proyek untuk menonaktifkan ini.",
+        "intake_responsibility": "Penanggung jawab Intake",
+        "intake_sources": "Sumber Intake",
+        "title": "Intake",
+        "short_title": "Intake",
+        "description": "Biarkan non-anggota mengirim bug, masukan, dan saran tanpa mengganggu alur kerja kamu.",
+        "toggle_title": "Aktifkan Intake",
+        "toggle_description": "Izinkan anggota project membuat permintaan Intake di dalam aplikasi.",
+        "toggle_tooltip_on": "Minta Admin Project untuk mengaktifkan ini.",
+        "toggle_tooltip_off": "Minta Admin Project untuk menonaktifkan ini.",
         "notify_assignee": {
-          "title": "Beritahu yang ditugaskan",
-          "description": "Untuk permintaan penerimaan baru, yang ditugaskan secara default akan diberi peringatan melalui notifikasi"
+          "title": "Beri tahu penanggung jawab",
+          "description": "Saat ada permintaan Intake baru, penanggung jawab default akan diberi tahu lewat notifikasi"
         },
         "in_app": {
           "title": "Dalam aplikasi",
-          "description": "Dapatkan item kerja baru dari Anggota dan Tamu di ruang kerja Anda tanpa mengganggu item kerja yang ada."
+          "description": "Terima work item baru dari Anggota dan Tamu di workspace kamu tanpa mengganggu work item yang sudah ada."
         },
         "email": {
           "title": "Email",
-          "description": "Kumpulkan item kerja baru dari siapa saja yang mengirim email ke alamat email Plane.",
+          "description": "Kumpulkan work item baru dari siapa saja yang mengirim email ke alamat email Plane.",
           "fieldName": "ID Email"
         },
         "form": {
           "title": "Formulir",
-          "description": "Izinkan orang di luar ruang kerja Anda membuat item kerja baru potensial melalui formulir khusus dan aman.",
+          "description": "Biarkan orang di luar workspace mengusulkan work item baru lewat formulir khusus yang aman.",
           "fieldName": "URL formulir default",
-          "create_forms": "Buat Formulir menggunakan jenis item kerja",
+          "create_forms": "Buat formulir dengan jenis work item",
           "manage_forms": "Kelola formulir",
-          "manage_forms_tooltip": "Minta Admin Ruang Kerja untuk mengelola ini.",
+          "manage_forms_tooltip": "Minta Admin Workspace untuk mengelola ini.",
           "create_form": "Buat formulir",
           "edit_form": "Edit detail formulir",
           "form_title": "Judul formulir",
           "form_title_required": "Judul formulir wajib diisi",
-          "work_item_type": "Jenis item kerja",
+          "work_item_type": "Jenis work item",
           "remove_property": "Hapus properti",
           "select_properties": "Pilih properti",
           "search_placeholder": "Cari properti",
           "toasts": {
-            "success_create": "Formulir penerimaan berhasil dibuat",
-            "success_update": "Formulir penerimaan berhasil diperbarui",
-            "error_create": "Gagal membuat formulir penerimaan",
-            "error_update": "Gagal memperbarui formulir penerimaan"
+            "success_create": "Formulir Intake berhasil dibuat",
+            "success_update": "Formulir Intake berhasil diperbarui",
+            "error_create": "Gagal membuat formulir Intake",
+            "error_update": "Gagal memperbarui formulir Intake"
           }
         },
         "toasts": {
           "set": {
-            "loading": "Mengatur yang ditugaskan...",
+            "loading": "Mengatur penanggung jawab...",
             "success": {
               "title": "Berhasil!",
-              "message": "Yang ditugaskan berhasil diatur."
+              "message": "Penanggung jawab berhasil diatur."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Terjadi kesalahan saat mengatur yang ditugaskan. Silakan coba lagi."
+              "title": "Gagal!",
+              "message": "Terjadi kesalahan saat mengatur penanggung jawab. Coba lagi."
             }
           }
         }
@@ -419,110 +419,110 @@
       "time_tracking": {
         "title": "Pelacakan waktu",
         "short_title": "Pelacakan waktu",
-        "description": "Catat waktu yang dihabiskan untuk item kerja dan proyek.",
+        "description": "Catat waktu yang dihabiskan untuk work item dan project.",
         "toggle_title": "Aktifkan pelacakan waktu",
-        "toggle_description": "Anggota proyek akan dapat mencatat waktu yang dikerjakan."
+        "toggle_description": "Anggota project bisa mencatat waktu kerja."
       },
       "milestones": {
-        "title": "Tonggak",
-        "short_title": "Tonggak",
-        "description": "Tonggak menyediakan lapisan untuk menyelaraskan item kerja menuju tanggal penyelesaian bersama.",
-        "toggle_title": "Aktifkan tonggak",
-        "toggle_description": "Organisir item kerja berdasarkan tenggat tonggak."
+        "title": "Milestone",
+        "short_title": "Milestone",
+        "description": "Milestone membantu menyelaraskan work item menuju target penyelesaian bersama.",
+        "toggle_title": "Aktifkan milestone",
+        "toggle_description": "Susun work item berdasarkan tenggat milestone."
       },
       "toasts": {
-        "loading": "Memperbarui fitur proyek...",
-        "success": "Fitur proyek berhasil diperbarui.",
-        "error": "Terjadi kesalahan saat memperbarui fitur proyek. Silakan coba lagi."
+        "loading": "Memperbarui fitur project...",
+        "success": "Fitur project berhasil diperbarui.",
+        "error": "Terjadi kesalahan saat memperbarui fitur project. Coba lagi."
       }
     },
     "project_updates": {
-      "heading": "Pembaruan Proyek",
-      "description": "Pelacakan terpadu dan pemantauan kemajuan untuk proyek ini"
+      "heading": "Update project",
+      "description": "Pelacakan terpadu dan pemantauan progres project ini"
     },
     "templates": {
-      "heading": "Templat",
-      "description": "Hemat 80% waktu yang dihabiskan untuk membuat proyek, item kerja, dan halaman saat Anda menggunakan templat."
+      "heading": "Template",
+      "description": "Hemat 80% waktu membuat project, work item, dan page dengan template."
     },
     "cycles": {
       "auto_schedule": {
-        "heading": "Penjadwalan otomatis siklus",
-        "description": "Jaga agar siklus tetap berjalan tanpa pengaturan manual.",
-        "tooltip": "Buat siklus baru secara otomatis berdasarkan jadwal yang Anda pilih.",
+        "heading": "Jadwalkan cycle otomatis",
+        "description": "Biarkan cycle terus berjalan tanpa pengaturan manual.",
+        "tooltip": "Buat cycle baru otomatis sesuai jadwal yang kamu pilih.",
         "edit_button": "Edit",
         "form": {
           "cycle_title": {
-            "label": "Judul siklus",
+            "label": "Judul cycle",
             "placeholder": "Judul",
-            "tooltip": "Judul akan ditambahkan dengan nomor untuk siklus berikutnya. Misalnya: Desain - 1/2/3",
+            "tooltip": "Cycle berikutnya akan diberi nomor di belakang judul. Misalnya: Desain - 1/2/3",
             "validation": {
-              "required": "Judul siklus wajib diisi",
+              "required": "Judul cycle wajib diisi",
               "max_length": "Judul tidak boleh melebihi 255 karakter"
             }
           },
           "cycle_duration": {
-            "label": "Durasi siklus",
+            "label": "Durasi cycle",
             "unit": "Minggu",
             "validation": {
-              "required": "Durasi siklus wajib diisi",
-              "min": "Durasi siklus harus minimal 1 minggu",
-              "max": "Durasi siklus tidak boleh melebihi 30 minggu",
-              "positive": "Durasi siklus harus positif"
+              "required": "Durasi cycle wajib diisi",
+              "min": "Durasi cycle minimal 1 minggu",
+              "max": "Durasi cycle maksimal 30 minggu",
+              "positive": "Durasi cycle harus lebih dari nol"
             }
           },
           "cooldown_period": {
             "label": "Periode pendinginan",
             "unit": "hari",
-            "tooltip": "Jeda antara siklus sebelum siklus berikutnya dimulai.",
+            "tooltip": "Jeda sebelum cycle berikutnya dimulai.",
             "validation": {
               "required": "Periode pendinginan wajib diisi",
               "negative": "Periode pendinginan tidak boleh negatif"
             }
           },
           "start_date": {
-            "label": "Hari mulai siklus",
+            "label": "Hari mulai cycle",
             "validation": {
               "required": "Tanggal mulai wajib diisi",
               "past": "Tanggal mulai tidak boleh di masa lalu"
             }
           },
           "number_of_cycles": {
-            "label": "Jumlah siklus mendatang",
+            "label": "Jumlah cycle mendatang",
             "validation": {
-              "required": "Jumlah siklus wajib diisi",
-              "min": "Setidaknya 1 siklus diperlukan",
-              "max": "Tidak dapat menjadwalkan lebih dari 3 siklus"
+              "required": "Jumlah cycle wajib diisi",
+              "min": "Minimal 1 cycle",
+              "max": "Maksimal 3 cycle yang bisa dijadwalkan"
             }
           },
           "auto_rollover": {
-            "label": "Pemindahan otomatis item pekerjaan",
-            "tooltip": "Pada hari siklus selesai, pindahkan semua item pekerjaan yang belum selesai ke siklus berikutnya."
+            "label": "Pindahkan work item otomatis",
+            "tooltip": "Pada hari cycle selesai, pindahkan semua work item yang belum selesai ke cycle berikutnya."
           }
         },
         "toast": {
           "toggle": {
-            "loading_enable": "Mengaktifkan penjadwalan otomatis siklus",
-            "loading_disable": "Menonaktifkan penjadwalan otomatis siklus",
+            "loading_enable": "Mengaktifkan jadwal cycle otomatis",
+            "loading_disable": "Menonaktifkan jadwal cycle otomatis",
             "success": {
               "title": "Berhasil!",
-              "message": "Penjadwalan otomatis siklus berhasil diaktifkan."
+              "message": "Pengaturan jadwal cycle otomatis berhasil diubah."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message": "Gagal mengaktifkan penjadwalan otomatis siklus."
+              "title": "Gagal!",
+              "message": "Gagal mengubah pengaturan jadwal cycle otomatis."
             }
           },
           "save": {
-            "loading": "Menyimpan konfigurasi penjadwalan otomatis siklus",
+            "loading": "Menyimpan konfigurasi jadwal cycle otomatis",
             "success": {
               "title": "Berhasil!",
-              "message_create": "Konfigurasi penjadwalan otomatis siklus berhasil disimpan.",
-              "message_update": "Konfigurasi penjadwalan otomatis siklus berhasil diperbarui."
+              "message_create": "Konfigurasi jadwal cycle otomatis berhasil disimpan.",
+              "message_update": "Konfigurasi jadwal cycle otomatis berhasil diperbarui."
             },
             "error": {
-              "title": "Kesalahan!",
-              "message_create": "Gagal menyimpan konfigurasi penjadwalan otomatis siklus.",
-              "message_update": "Gagal memperbarui konfigurasi penjadwalan otomatis siklus."
+              "title": "Gagal!",
+              "message_create": "Gagal menyimpan konfigurasi jadwal cycle otomatis.",
+              "message_update": "Gagal memperbarui konfigurasi jadwal cycle otomatis."
             }
           }
         }

@@ -2,268 +2,268 @@
   "common_empty_state": {
     "progress": {
       "title": "Belum ada metrik progres untuk ditampilkan.",
-      "description": "Mulai mengatur nilai properti dalam item kerja untuk melihat metrik progres di sini."
+      "description": "Mulai isi nilai properti di work item untuk melihat metrik progres di sini."
     },
     "updates": {
       "title": "Belum ada pembaruan.",
-      "description": "Setelah anggota proyek menambahkan pembaruan, itu akan muncul di sini"
+      "description": "Pembaruan dari anggota project akan muncul di sini"
     },
     "search": {
       "title": "Tidak ada hasil yang cocok.",
-      "description": "Tidak ada hasil yang ditemukan. Coba sesuaikan istilah pencarian Anda."
+      "description": "Tidak ada hasil. Coba ubah kata kunci pencarian kamu."
     },
     "not_found": {
       "title": "Ups! Ada yang salah",
-      "description": "Kami tidak dapat mengambil akun Plane Anda saat ini. Ini mungkin kesalahan jaringan.",
+      "description": "Saat ini kami tidak bisa mengambil akun Plane kamu. Mungkin ada masalah jaringan.",
       "cta_primary": "Coba muat ulang"
     },
     "server_error": {
       "title": "Kesalahan server",
-      "description": "Kami tidak dapat terhubung dan mengambil data dari server kami. Jangan khawatir, kami sedang menanganinya.",
+      "description": "Kami tidak bisa terhubung dan mengambil data dari server. Tenang, kami sedang menanganinya.",
       "cta_primary": "Coba muat ulang"
     }
   },
   "project_empty_state": {
     "no_access": {
-      "title": "Sepertinya Anda tidak memiliki akses ke Proyek ini",
-      "restricted_description": "Hubungi admin untuk meminta akses agar Anda dapat melanjutkan di sini.",
+      "title": "Sepertinya kamu tidak punya akses ke project ini",
+      "restricted_description": "Hubungi admin untuk minta akses, lalu kamu bisa lanjut di sini.",
       "join_description": "Klik tombol di bawah ini untuk bergabung.",
-      "cta_primary": "Bergabung dengan proyek",
-      "cta_loading": "Sedang bergabung dengan proyek"
+      "cta_primary": "Gabung ke project",
+      "cta_loading": "Sedang bergabung ke project"
     },
     "invalid_project": {
-      "title": "Proyek tidak ditemukan",
-      "description": "Proyek yang Anda cari tidak ada."
+      "title": "Project tidak ditemukan",
+      "description": "Project yang kamu cari tidak ada."
     },
     "work_items": {
-      "title": "Mulai dengan item kerja pertama Anda.",
-      "description": "Item kerja adalah blok bangunan proyek Anda — tetapkan pemilik, atur prioritas, dan lacak kemajuan dengan mudah.",
-      "cta_primary": "Buat item kerja pertama Anda"
+      "title": "Mulai dengan work item pertama kamu.",
+      "description": "Work item adalah bagian-bagian penyusun project kamu — tentukan penanggung jawab, atur prioritas, dan lacak progres dengan mudah.",
+      "cta_primary": "Buat work item pertama kamu"
     },
     "cycles": {
-      "title": "Kelompokkan dan batasi waktu pekerjaan Anda dalam Siklus.",
-      "description": "Pecah pekerjaan menjadi potongan dengan batas waktu, bekerja mundur dari tenggat proyek Anda untuk menetapkan tanggal, dan buat kemajuan nyata sebagai tim.",
-      "cta_primary": "Atur siklus pertama Anda"
+      "title": "Kelompokkan dan batasi waktu pekerjaan dengan Cycle.",
+      "description": "Pecah pekerjaan ke dalam periode berbatas waktu, hitung mundur dari tenggat project untuk menentukan tanggal, dan raih progres nyata sebagai tim.",
+      "cta_primary": "Buat cycle pertama kamu"
     },
     "cycle_work_items": {
-      "title": "Tidak ada item kerja untuk ditampilkan dalam siklus ini",
-      "description": "Buat item kerja untuk mulai memantau kemajuan tim Anda dalam siklus ini dan capai tujuan Anda tepat waktu.",
-      "cta_primary": "Buat item kerja",
-      "cta_secondary": "Tambahkan item kerja yang ada"
+      "title": "Belum ada work item di cycle ini",
+      "description": "Buat work item untuk mulai memantau progres tim di cycle ini dan capai target tepat waktu.",
+      "cta_primary": "Buat work item",
+      "cta_secondary": "Tambah work item yang sudah ada"
     },
     "modules": {
-      "title": "Petakan tujuan proyek Anda ke Modul dan lacak dengan mudah.",
-      "description": "Modul terdiri dari item kerja yang saling berhubungan. Mereka membantu dalam memantau kemajuan melalui fase proyek, masing-masing dengan tenggat waktu dan analitik khusus untuk menunjukkan seberapa dekat Anda dengan mencapai fase tersebut.",
-      "cta_primary": "Atur modul pertama Anda"
+      "title": "Petakan target project ke Module dan lacak dengan mudah.",
+      "description": "Module berisi work item yang saling terkait. Module membantu memantau progres per fase project, masing-masing dengan tenggat dan analitik yang menunjukkan seberapa dekat kamu dengan penyelesaiannya.",
+      "cta_primary": "Buat module pertama kamu"
     },
     "module_work_items": {
-      "title": "Tidak ada item kerja untuk ditampilkan dalam Modul ini",
-      "description": "Buat item kerja untuk mulai memantau modul ini.",
-      "cta_primary": "Buat item kerja",
-      "cta_secondary": "Tambahkan item kerja yang ada"
+      "title": "Belum ada work item di module ini",
+      "description": "Buat work item untuk mulai memantau module ini.",
+      "cta_primary": "Buat work item",
+      "cta_secondary": "Tambah work item yang sudah ada"
     },
     "views": {
-      "title": "Simpan tampilan kustom untuk proyek Anda",
-      "description": "Tampilan adalah filter yang disimpan yang membantu Anda mengakses informasi yang paling sering Anda gunakan dengan cepat. Berkolaborasi dengan mudah saat rekan tim berbagi dan menyesuaikan tampilan dengan kebutuhan spesifik mereka.",
-      "cta_primary": "Buat tampilan"
+      "title": "Simpan view kustom untuk project kamu",
+      "description": "Views adalah filter tersimpan yang membantu kamu mengakses informasi yang paling sering dipakai dengan cepat. Kolaborasi jadi mudah karena rekan tim bisa berbagi dan menyesuaikan view sesuai kebutuhan.",
+      "cta_primary": "Buat view"
     },
     "no_work_items_in_project": {
-      "title": "Belum ada item kerja dalam proyek",
-      "description": "Tambahkan item kerja ke proyek Anda dan potong pekerjaan Anda menjadi bagian yang dapat dilacak dengan tampilan.",
-      "cta_primary": "Tambahkan item kerja"
+      "title": "Belum ada work item di project ini",
+      "description": "Tambahkan work item ke project dan pecah pekerjaan menjadi bagian yang bisa dilacak dengan view.",
+      "cta_primary": "Tambah work item"
     },
     "work_item_filter": {
-      "title": "Tidak ada item kerja yang ditemukan",
-      "description": "Filter Anda saat ini tidak mengembalikan hasil apapun. Coba ubah filter.",
-      "cta_primary": "Tambahkan item kerja"
+      "title": "Work item tidak ditemukan",
+      "description": "Filter kamu saat ini tidak menghasilkan apa pun. Coba ubah filternya.",
+      "cta_primary": "Tambah work item"
     },
     "pages": {
-      "title": "Dokumentasikan segalanya — dari catatan hingga PRD",
-      "description": "Halaman memungkinkan Anda menangkap dan mengorganisir informasi di satu tempat. Tulis catatan rapat, dokumentasi proyek, dan PRD, sematkan item kerja, dan strukturkan dengan komponen siap pakai.",
-      "cta_primary": "Buat Halaman pertama Anda"
+      "title": "Dokumentasikan semuanya — dari catatan sampai PRD",
+      "description": "Pages membantu kamu mencatat dan merapikan informasi di satu tempat. Tulis notulen rapat, dokumentasi project, dan PRD, sematkan work item, lalu susun dengan komponen siap pakai.",
+      "cta_primary": "Buat page pertama kamu"
     },
     "archive_pages": {
-      "title": "Belum ada halaman yang diarsipkan",
-      "description": "Arsipkan halaman yang tidak ada dalam radar Anda. Akses di sini saat dibutuhkan."
+      "title": "Belum ada page yang diarsipkan",
+      "description": "Arsipkan page yang sudah tidak kamu pantau. Akses di sini kapan pun dibutuhkan."
     },
     "intake_sidebar": {
-      "title": "Catat permintaan Masuk",
-      "description": "Kirim permintaan baru untuk ditinjau, diprioritaskan, dan dilacak dalam alur kerja proyek Anda.",
-      "cta_primary": "Buat permintaan Masuk"
+      "title": "Catat permintaan Intake",
+      "description": "Kirim permintaan baru untuk ditinjau, diprioritaskan, dan dilacak dalam alur kerja project kamu.",
+      "cta_primary": "Buat permintaan Intake"
     },
     "intake_main": {
-      "title": "Pilih item kerja Masuk untuk melihat detailnya"
+      "title": "Pilih work item Intake untuk melihat detailnya"
     },
     "epics": {
-      "title": "Ubah proyek kompleks menjadi epik terstruktur.",
-      "description": "Epik membantu Anda mengorganisir tujuan besar menjadi tugas yang lebih kecil dan dapat dilacak.",
-      "cta_primary": "Buat Epik",
+      "title": "Ubah project yang rumit menjadi epic yang terstruktur.",
+      "description": "Epic membantu kamu memecah target besar menjadi tugas-tugas kecil yang bisa dilacak.",
+      "cta_primary": "Buat Epic",
       "cta_secondary": "Dokumentasi"
     },
     "epic_work_items": {
-      "title": "Anda belum menambahkan item kerja ke epik ini.",
-      "description": "Mulai dengan menambahkan beberapa item kerja ke epik ini dan lacak di sini.",
-      "cta_secondary": "Tambahkan item kerja"
+      "title": "Kamu belum menambahkan work item ke epic ini.",
+      "description": "Tambahkan beberapa work item ke epic ini dan lacak di sini.",
+      "cta_secondary": "Tambah work item"
     }
   },
   "workspace_empty_state": {
     "archive_epics": {
-      "title": "Belum ada epik yang diarsipkan",
-      "description": "Anda dapat mengarsipkan epik yang selesai atau dibatalkan. Temukan di sini setelah diarsipkan."
+      "title": "Belum ada epic yang diarsipkan",
+      "description": "Kamu bisa mengarsipkan epic yang sudah selesai atau dibatalkan. Setelah diarsipkan, epic muncul di sini."
     },
     "archive_work_items": {
-      "title": "Belum ada item kerja yang diarsipkan",
-      "description": "Secara manual atau melalui otomasi, Anda dapat mengarsipkan item kerja yang selesai atau dibatalkan. Temukan di sini setelah diarsipkan.",
-      "cta_primary": "Atur otomasi"
+      "title": "Belum ada work item yang diarsipkan",
+      "description": "Secara manual atau lewat otomatisasi, kamu bisa mengarsipkan work item yang sudah selesai atau dibatalkan. Setelah diarsipkan, work item muncul di sini.",
+      "cta_primary": "Atur otomatisasi"
     },
     "archive_cycles": {
-      "title": "Belum ada siklus yang diarsipkan",
-      "description": "Untuk merapikan proyek Anda, arsipkan siklus yang telah selesai. Temukan di sini setelah diarsipkan."
+      "title": "Belum ada cycle yang diarsipkan",
+      "description": "Rapikan project dengan mengarsipkan cycle yang sudah selesai. Setelah diarsipkan, cycle muncul di sini."
     },
     "archive_modules": {
-      "title": "Belum ada Modul yang diarsipkan",
-      "description": "Untuk merapikan proyek Anda, arsipkan modul yang selesai atau dibatalkan. Temukan di sini setelah diarsipkan."
+      "title": "Belum ada module yang diarsipkan",
+      "description": "Rapikan project dengan mengarsipkan module yang sudah selesai atau dibatalkan. Setelah diarsipkan, module muncul di sini."
     },
     "home_widget_quick_links": {
-      "title": "Simpan referensi penting, sumber daya, atau dokumen untuk pekerjaan Anda"
+      "title": "Simpan referensi, sumber daya, atau dokumen penting agar mudah dijangkau saat bekerja"
     },
     "inbox_sidebar_all": {
-      "title": "Pembaruan untuk item kerja yang Anda langgani akan muncul di sini"
+      "title": "Pembaruan work item yang kamu ikuti akan muncul di sini"
     },
     "inbox_sidebar_mentions": {
-      "title": "Penyebutan untuk item kerja Anda akan muncul di sini"
+      "title": "Sebutan di work item kamu akan muncul di sini"
     },
     "your_work_by_priority": {
-      "title": "Belum ada item kerja yang ditugaskan"
+      "title": "Belum ada work item yang ditugaskan"
     },
     "your_work_by_state": {
-      "title": "Belum ada item kerja yang ditugaskan"
+      "title": "Belum ada work item yang ditugaskan"
     },
     "views": {
-      "title": "Belum ada Tampilan",
-      "description": "Tambahkan item kerja ke proyek Anda dan gunakan tampilan untuk memfilter, mengurutkan, dan memantau kemajuan dengan mudah.",
-      "cta_primary": "Tambahkan item kerja"
+      "title": "Belum ada Views",
+      "description": "Tambahkan work item ke project, lalu gunakan view untuk memfilter, mengurutkan, dan memantau progres dengan mudah.",
+      "cta_primary": "Tambah work item"
     },
     "drafts": {
-      "title": "Item kerja setengah jadi",
-      "description": "Untuk mencoba ini, mulai menambahkan item kerja dan tinggalkan di tengah jalan atau buat draf pertama Anda di bawah ini. 😉",
-      "cta_primary": "Buat item kerja draf"
+      "title": "Work item setengah jadi",
+      "description": "Untuk mencobanya, mulai buat work item lalu tinggalkan di tengah jalan, atau buat draf pertama kamu di bawah ini. 😉",
+      "cta_primary": "Buat draf work item"
     },
     "projects_archived": {
-      "title": "Tidak ada proyek yang diarsipkan",
-      "description": "Sepertinya semua proyek Anda masih aktif—kerja bagus!"
+      "title": "Tidak ada project yang diarsipkan",
+      "description": "Sepertinya semua project kamu masih aktif — mantap!"
     },
     "analytics_projects": {
-      "title": "Buat proyek untuk memvisualisasikan metrik proyek di sini."
+      "title": "Buat project untuk melihat visualisasi metrik project di sini."
     },
     "analytics_work_items": {
-      "title": "Buat proyek dengan item kerja dan penerima tugas untuk mulai melacak kinerja, kemajuan, dan dampak tim di sini."
+      "title": "Buat project dengan work item dan penanggung jawab untuk mulai melacak kinerja, progres, dan dampak tim di sini."
     },
     "analytics_no_cycle": {
-      "title": "Buat siklus untuk mengorganisir pekerjaan ke dalam fase berbatas waktu dan melacak kemajuan di seluruh sprint."
+      "title": "Buat cycle untuk membagi pekerjaan ke fase berbatas waktu dan melacak progres antar sprint."
     },
     "analytics_no_module": {
-      "title": "Buat modul untuk mengorganisir pekerjaan Anda dan melacak kemajuan di berbagai tahap."
+      "title": "Buat module untuk merapikan pekerjaan dan melacak progres di setiap tahap."
     },
     "analytics_no_intake": {
-      "title": "Siapkan masukan untuk mengelola permintaan masuk dan melacak bagaimana mereka diterima dan ditolak"
+      "title": "Siapkan Intake untuk mengelola permintaan yang masuk dan melacak mana yang diterima atau ditolak"
     },
     "home_widget_stickies": {
-      "title": "Catat ide, tangkap inspirasi, atau rekam pemikiran. Tambahkan catatan untuk memulai."
+      "title": "Catat ide, momen aha, atau gagasan yang melintas. Tambahkan Sticky untuk memulai."
     },
     "stickies": {
-      "title": "Tangkap ide secara instan",
-      "description": "Buat catatan untuk catatan cepat dan daftar tugas, dan bawa bersama Anda ke mana pun Anda pergi.",
-      "cta_primary": "Buat catatan pertama",
+      "title": "Tangkap ide seketika",
+      "description": "Buat Sticky untuk catatan cepat dan daftar tugas, dan bawa ke mana pun kamu pergi.",
+      "cta_primary": "Buat Sticky pertama",
       "cta_secondary": "Dokumentasi"
     },
     "active_cycles": {
-      "title": "Tidak ada siklus aktif",
-      "description": "Anda tidak memiliki siklus yang sedang berjalan saat ini. Siklus aktif muncul di sini ketika mereka mencakup tanggal hari ini."
+      "title": "Tidak ada cycle aktif",
+      "description": "Saat ini tidak ada cycle yang berjalan. Cycle aktif muncul di sini kalau periodenya mencakup hari ini."
     },
     "dashboard": {
-      "title": "Visualisasikan kemajuan Anda dengan dasbor",
-      "description": "Bangun dasbor yang dapat disesuaikan untuk melacak metrik, mengukur hasil, dan menyajikan wawasan secara efektif.",
-      "cta_primary": "Buat dasbor baru"
+      "title": "Visualisasikan progres kamu dengan dashboard",
+      "description": "Buat dashboard kustom untuk melacak metrik, mengukur hasil, dan menyajikan insight dengan efektif.",
+      "cta_primary": "Buat dashboard baru"
     },
     "wiki": {
       "title": "Tulis catatan, dokumen, atau basis pengetahuan lengkap.",
-      "description": "Halaman adalah ruang penangkapan pemikiran di Plane. Catat catatan rapat, format dengan mudah, sematkan item kerja, tata menggunakan perpustakaan komponen, dan simpan semuanya dalam konteks proyek Anda.",
-      "cta_primary": "Buat halaman Anda"
+      "description": "Pages adalah tempat menuangkan pikiran di Plane. Tulis notulen rapat, format dengan mudah, sematkan work item, susun dengan pustaka komponen, dan simpan semuanya dalam konteks project kamu.",
+      "cta_primary": "Buat page kamu"
     },
     "project_overview_state_sidebar": {
-      "title": "Aktifkan status proyek",
-      "description": "Aktifkan Status Proyek untuk melihat dan mengelola properti seperti status, prioritas, tanggal jatuh tempo, dan lainnya."
+      "title": "Aktifkan status project",
+      "description": "Aktifkan Status Project untuk melihat dan mengelola properti seperti status, prioritas, tenggat, dan lainnya."
     }
   },
   "settings_empty_state": {
     "estimates": {
-      "title": "Belum ada estimasi",
-      "description": "Tentukan bagaimana tim Anda mengukur upaya dan lacak secara konsisten di semua item kerja.",
-      "cta_primary": "Tambahkan sistem estimasi"
+      "title": "Belum ada estimate",
+      "description": "Tentukan cara tim kamu mengukur effort dan lacak secara konsisten di semua work item.",
+      "cta_primary": "Tambah sistem estimate"
     },
     "labels": {
       "title": "Belum ada label",
-      "description": "Buat label yang dipersonalisasi untuk mengkategorikan dan mengelola item kerja Anda secara efektif.",
-      "cta_primary": "Buat label pertama Anda"
+      "description": "Buat label sendiri untuk mengelompokkan dan mengelola work item dengan efektif.",
+      "cta_primary": "Buat label pertama kamu"
     },
     "exports": {
       "title": "Belum ada ekspor",
-      "description": "Anda tidak memiliki catatan ekspor saat ini. Setelah Anda mengekspor data, semua catatan akan muncul di sini."
+      "description": "Belum ada riwayat ekspor. Setelah kamu mengekspor data, semua riwayatnya muncul di sini."
     },
     "tokens": {
-      "title": "Belum ada token Pribadi",
-      "description": "Hasilkan token API yang aman untuk menghubungkan ruang kerja Anda dengan sistem dan aplikasi eksternal.",
-      "cta_primary": "Tambahkan token API"
+      "title": "Belum ada token pribadi",
+      "description": "Buat token API yang aman untuk menghubungkan workspace kamu dengan sistem dan aplikasi eksternal.",
+      "cta_primary": "Tambah token akses"
     },
     "workspace_tokens": {
-      "title": "Belum ada token API",
-      "description": "Hasilkan token API yang aman untuk menghubungkan ruang kerja Anda dengan sistem dan aplikasi eksternal.",
-      "cta_primary": "Tambahkan token API"
+      "title": "Belum ada token akses",
+      "description": "Buat token API yang aman untuk menghubungkan workspace kamu dengan sistem dan aplikasi eksternal.",
+      "cta_primary": "Tambah token akses"
     },
     "webhooks": {
       "title": "Belum ada Webhook yang ditambahkan",
-      "description": "Otomatisasi notifikasi ke layanan eksternal ketika peristiwa proyek terjadi.",
+      "description": "Kirim notifikasi otomatis ke layanan eksternal saat ada aktivitas di project.",
       "cta_primary": "Tambahkan webhook"
     },
     "work_item_types": {
-      "title": "Buat dan sesuaikan jenis item kerja",
-      "description": "Tentukan jenis item kerja unik untuk proyek Anda. Setiap jenis dapat memiliki properti, alur kerja, dan bidangnya sendiri - disesuaikan dengan kebutuhan proyek dan tim Anda.",
+      "title": "Buat dan sesuaikan jenis work item",
+      "description": "Tentukan jenis work item khusus untuk project kamu. Tiap jenis bisa punya properti, alur kerja, dan kolom sendiri sesuai kebutuhan project dan tim.",
       "cta_primary": "Aktifkan"
     },
     "work_item_type_properties": {
-      "title": "Tentukan properti dan detail yang ingin Anda tangkap untuk jenis item kerja ini. Sesuaikan agar sesuai dengan alur kerja proyek Anda.",
+      "title": "Tentukan properti dan detail yang ingin dicatat untuk jenis work item ini. Sesuaikan dengan alur kerja project kamu.",
       "cta_secondary": "Tambahkan properti"
     },
     "templates": {
-      "title": "Belum ada templat",
-      "description": "Kurangi waktu pengaturan dengan membuat templat untuk item kerja, dan halaman — dan mulai pekerjaan baru dalam hitungan detik.",
-      "cta_primary": "Buat templat pertama Anda"
+      "title": "Belum ada template",
+      "description": "Hemat waktu penyiapan dengan membuat template work item dan page, lalu mulai pekerjaan baru dalam hitungan detik.",
+      "cta_primary": "Buat template pertama kamu"
     },
     "recurring_work_items": {
-      "title": "Belum ada item kerja berulang",
-      "description": "Siapkan item kerja berulang untuk mengotomatisasi tugas yang berulang dan tetap sesuai jadwal dengan mudah.",
-      "cta_primary": "Buat item kerja berulang"
+      "title": "Belum ada work item berulang",
+      "description": "Siapkan work item berulang untuk mengotomatiskan tugas rutin dan tetap sesuai jadwal dengan mudah.",
+      "cta_primary": "Buat work item berulang"
     },
     "worklogs": {
-      "title": "Lacak lembar waktu untuk semua anggota",
-      "description": "Catat waktu pada item kerja untuk melihat lembar waktu terperinci untuk anggota tim mana pun di seluruh proyek."
+      "title": "Lacak timesheet semua anggota",
+      "description": "Catat waktu di work item untuk melihat timesheet rinci setiap anggota tim di semua project."
     },
     "group_syncing": {
       "title": "Belum ada pemetaan grup"
     },
     "template_setting": {
-      "title": "Belum ada templat",
-      "description": "Kurangi waktu pengaturan dengan membuat templat untuk proyek, item kerja, dan halaman — dan mulai pekerjaan baru dalam hitungan detik.",
-      "cta_primary": "Buat templat"
+      "title": "Belum ada template",
+      "description": "Hemat waktu penyiapan dengan membuat template project, work item, dan page, lalu mulai pekerjaan baru dalam hitungan detik.",
+      "cta_primary": "Buat template"
     },
     "workflows": {
       "title": "Belum ada alur kerja",
-      "description": "Buat alur kerja untuk mengelola kemajuan item kerja Anda.",
+      "description": "Buat alur kerja untuk mengatur pergerakan work item kamu.",
       "cta_primary": "Tambah alur kerja baru",
       "states": {
         "title": "Tambah status",
-        "description": "Pilih status yang dilalui item kerja."
+        "description": "Pilih status yang akan dilalui work item."
       }
     }
   }

@@ -2,32 +2,32 @@
   "templates": {
     "settings": {
       "title": "Template",
-      "description": "Hemat 80% waktu yang dihabiskan untuk membuat proyek, item kerja, dan halaman ketika Anda menggunakan template.",
-      "new_project_template": "Template proyek baru",
-      "new_work_item_template": "Template item kerja baru",
-      "new_page_template": "Template halaman baru",
+      "description": "Hemat 80% waktu membuat project, work item, dan page dengan template.",
+      "new_project_template": "Template project baru",
+      "new_work_item_template": "Template work item baru",
+      "new_page_template": "Template page baru",
       "options": {
         "project": {
-          "label": "Template proyek"
+          "label": "Template project"
         },
         "work_item": {
-          "label": "Template item kerja"
+          "label": "Template work item"
         },
         "page": {
-          "label": "Template halaman"
+          "label": "Template page"
         }
       },
       "create_template": {
         "label": "Buat template",
         "no_permission": {
-          "project": "Hubungi admin proyek Anda untuk membuat template",
-          "workspace": "Hubungi admin workspace Anda untuk membuat template"
+          "project": "Hubungi admin project kamu untuk membuat template",
+          "workspace": "Hubungi admin workspace kamu untuk membuat template"
         }
       },
       "use_template": {
         "button": {
           "default": "Gunakan template",
-          "loading": "Menggunakan"
+          "loading": "Menerapkan"
         }
       },
       "template_source": {
@@ -35,16 +35,16 @@
           "info": "Berasal dari workspace"
         },
         "project": {
-          "info": "Berasal dari proyek"
+          "info": "Berasal dari project"
         }
       },
       "form": {
         "project": {
           "template": {
             "name": {
-              "placeholder": "Beri nama template proyek Anda.",
+              "placeholder": "Beri nama template project kamu.",
               "validation": {
-                "required": "Nama template diperlukan",
+                "required": "Nama template wajib diisi",
                 "maxLength": "Nama template harus kurang dari 255 karakter"
               }
             },
@@ -53,26 +53,26 @@
             }
           },
           "name": {
-            "placeholder": "Beri nama proyek Anda.",
+            "placeholder": "Beri nama project kamu.",
             "validation": {
-              "required": "Judul proyek diperlukan",
-              "maxLength": "Judul proyek harus kurang dari 255 karakter"
+              "required": "Judul project wajib diisi",
+              "maxLength": "Judul project harus kurang dari 255 karakter"
             }
           },
           "description": {
-            "placeholder": "Jelaskan tujuan dan sasaran proyek ini."
+            "placeholder": "Jelaskan tujuan dan sasaran project ini."
           },
           "button": {
-            "create": "Buat template proyek",
-            "update": "Perbarui template proyek"
+            "create": "Buat template project",
+            "update": "Perbarui template project"
           }
         },
         "work_item": {
           "template": {
             "name": {
-              "placeholder": "Beri nama template item kerja Anda.",
+              "placeholder": "Beri nama template work item kamu.",
               "validation": {
-                "required": "Nama template diperlukan",
+                "required": "Nama template wajib diisi",
                 "maxLength": "Nama template harus kurang dari 255 karakter"
               }
             },
@@ -81,26 +81,26 @@
             }
           },
           "name": {
-            "placeholder": "Beri judul untuk item kerja ini.",
+            "placeholder": "Beri judul work item ini.",
             "validation": {
-              "required": "Judul item kerja diperlukan",
-              "maxLength": "Judul item kerja harus kurang dari 255 karakter"
+              "required": "Judul work item wajib diisi",
+              "maxLength": "Judul work item harus kurang dari 255 karakter"
             }
           },
           "description": {
-            "placeholder": "Jelaskan item kerja ini sehingga jelas apa yang akan Anda capai ketika Anda menyelesaikannya."
+            "placeholder": "Jelaskan work item ini supaya jelas apa yang akan kamu capai saat menyelesaikannya."
           },
           "button": {
-            "create": "Buat template item kerja",
-            "update": "Perbarui template item kerja"
+            "create": "Buat template work item",
+            "update": "Perbarui template work item"
           }
         },
         "page": {
           "template": {
             "name": {
-              "placeholder": "Beri nama template halaman Anda.",
+              "placeholder": "Beri nama template page kamu.",
               "validation": {
-                "required": "Nama template diperlukan",
+                "required": "Nama template wajib diisi",
                 "maxLength": "Nama template harus kurang dari 255 karakter"
               }
             },
@@ -109,55 +109,55 @@
             }
           },
           "name": {
-            "placeholder": "Halaman tidak berjudul",
+            "placeholder": "Page tanpa judul",
             "validation": {
-              "maxLength": "Nama halaman harus kurang dari 255 karakter"
+              "maxLength": "Nama page harus kurang dari 255 karakter"
             }
           },
           "button": {
-            "create": "Buat template halaman",
-            "update": "Perbarui template halaman"
+            "create": "Buat template page",
+            "update": "Perbarui template page"
           }
         },
         "publish": {
           "action": "{isPublished, select, true {Pengaturan publikasi} other {Publikasikan ke Marketplace}}",
           "unpublish_action": "Hapus dari Marketplace",
-          "title": "Buat template Anda dapat dikenali dan ditemukan.",
+          "title": "Buat template kamu mudah ditemukan dan dikenali.",
           "name": {
             "label": "Nama template",
-            "placeholder": "Beri nama template Anda",
+            "placeholder": "Beri nama template kamu",
             "validation": {
-              "required": "Nama template diperlukan",
+              "required": "Nama template wajib diisi",
               "maxLength": "Nama template harus kurang dari 255 karakter"
             }
           },
           "short_description": {
             "label": "Deskripsi singkat",
-            "placeholder": "Template ini cocok untuk Manajer Proyek yang mengelola beberapa proyek sekaligus.",
+            "placeholder": "Template ini cocok untuk Project Manager yang mengelola beberapa project sekaligus.",
             "validation": {
-              "required": "Deskripsi singkat diperlukan"
+              "required": "Deskripsi singkat wajib diisi"
             }
           },
           "description": {
             "label": "Deskripsi",
-            "placeholder": "Perbaiki produktivitas dan sederhanakan komunikasi dengan integrasi Speech-To-Text kami.\n• Transkripsi real-time: Konversi kata yang diucapkan menjadi teks yang akurat secara instan.\n• Membuat tugas dan komentar: Tambahkan tugas, deskripsi, dan komentar melalui perintah suara.",
+            "placeholder": "Tingkatkan produktivitas dan sederhanakan komunikasi dengan integrasi Speech-To-Text kami.\n• Transkripsi real-time: Ubah ucapan menjadi teks yang akurat secara instan.\n• Buat tugas dan komentar: Tambahkan tugas, deskripsi, dan komentar lewat perintah suara.",
             "validation": {
-              "required": "Deskripsi diperlukan"
+              "required": "Deskripsi wajib diisi"
             }
           },
           "category": {
             "label": "Kategori",
-            "placeholder": "Pilih di mana Anda pikir ini cocok paling baik. Anda dapat memilih lebih dari satu.",
+            "placeholder": "Pilih kategori yang paling cocok. Kamu bisa memilih lebih dari satu.",
             "validation": {
-              "required": "Setidaknya satu kategori diperlukan"
+              "required": "Minimal satu kategori"
             }
           },
           "keywords": {
             "label": "Kata kunci",
-            "placeholder": "Gunakan istilah yang Anda pikir pengguna akan cari ketika mencari template ini.",
-            "helperText": "Masukkan kata kunci yang dipisahkan dengan koma yang akan membantu orang menemukan ini dari pencarian.",
+            "placeholder": "Pakai istilah yang kira-kira akan dicari pengguna saat mencari template ini.",
+            "helperText": "Masukkan kata kunci, dipisahkan koma, agar template ini mudah ditemukan lewat pencarian.",
             "validation": {
-              "required": "Setidaknya satu kata kunci diperlukan"
+              "required": "Minimal satu kata kunci"
             }
           },
           "website": {
@@ -172,20 +172,20 @@
             "label": "Nama perusahaan",
             "placeholder": "Plane",
             "validation": {
-              "required": "Nama perusahaan diperlukan",
+              "required": "Nama perusahaan wajib diisi",
               "maxLength": "Nama perusahaan harus kurang dari 255 karakter"
             }
           },
           "contact_email": {
-            "label": "Email dukungan",
+            "label": "Email kontak",
             "placeholder": "help@plane.so",
             "validation": {
               "invalid": "Alamat email tidak valid",
-              "maxLength": "Email dukungan harus kurang dari 255 karakter"
+              "maxLength": "Email kontak harus kurang dari 255 karakter"
             }
           },
           "privacy_policy_url": {
-            "label": "Tautan ke kebijakan privasi Anda",
+            "label": "Tautan ke kebijakan privasi kamu",
             "placeholder": "https://plane.so/privacy-policy",
             "validation": {
               "invalid": "URL tidak valid",
@@ -193,7 +193,7 @@
             }
           },
           "terms_of_service_url": {
-            "label": "Tautan ke kebijakan penggunaan Anda",
+            "label": "Tautan ke ketentuan penggunaan kamu",
             "placeholder": "https://plane.so/terms-of-use",
             "validation": {
               "invalid": "URL tidak valid",
@@ -201,24 +201,24 @@
             }
           },
           "cover_image": {
-            "label": "Tambahkan gambar cover yang akan ditampilkan di marketplace",
-            "upload_title": "Unggah gambar cover",
-            "upload_placeholder": "Klik untuk mengunggah atau seret dan lepas untuk mengunggah gambar cover",
+            "label": "Tambahkan gambar sampul yang akan tampil di Marketplace",
+            "upload_title": "Unggah gambar sampul",
+            "upload_placeholder": "Klik atau seret dan lepas untuk mengunggah gambar sampul",
             "drop_here": "Letakkan di sini",
             "click_to_upload": "Klik untuk mengunggah",
-            "invalid_file_or_exceeds_size_limit": "File tidak valid atau melebihi batas ukuran. Silakan coba lagi.",
+            "invalid_file_or_exceeds_size_limit": "File tidak valid atau melebihi batas ukuran. Coba lagi.",
             "upload_and_save": "Unggah dan simpan",
             "uploading": "Mengunggah",
             "remove": "Hapus",
             "removing": "Menghapus",
             "validation": {
-              "required": "Gambar cover diperlukan"
+              "required": "Gambar sampul wajib diisi"
             }
           },
           "attach_screenshots": {
-            "label": "Sertakan dokumen dan gambar yang Anda pikir akan membuat pengguna template.",
+            "label": "Sertakan gambar yang bisa menarik orang untuk memakai template ini.",
             "validation": {
-              "required": "Setidaknya satu screenshot diperlukan"
+              "required": "Minimal satu screenshot"
             }
           }
         }
@@ -227,31 +227,31 @@
     "empty_state": {
       "upgrade": {
         "title": "Template",
-        "description": "Dengan template proyek, item kerja, dan halaman di Plane, Anda tidak perlu membuat proyek dari awal atau mengatur properti item kerja secara manual.",
-        "sub_description": "Dapatkan kembali 80% waktu administrasi Anda saat menggunakan Template."
+        "description": "Dengan template project, work item, dan page di Plane, kamu tidak perlu membuat project dari nol atau mengisi properti work item secara manual.",
+        "sub_description": "Hemat 80% waktu administrasi kamu dengan Template."
       },
       "no_templates": {
-        "button": "Buat template pertama Anda"
+        "button": "Buat template pertama kamu"
       },
       "no_labels": {
-        "description": " Belum ada label. Buat label untuk membantu mengatur dan memfilter item kerja dalam proyek Anda."
+        "description": "Belum ada label. Buat label untuk membantu merapikan dan memfilter work item di project kamu."
       },
       "no_modules": {
-        "description": "Belum ada modul. Atur pekerjaan ke dalam sub-proyek dengan pemimpin dan penanggung jawab khusus."
+        "description": "Belum ada module. Atur pekerjaan ke dalam sub-project dengan lead dan penanggung jawab sendiri."
       },
       "no_work_items": {
-        "description": "Belum ada item kerja. Tambahkan satu untuk membantu mengatur pekerjaan Anda lebih baik."
+        "description": "Belum ada work item. Tambahkan satu supaya pekerjaan lebih tertata."
       },
       "no_sub_work_items": {
-        "description": "Belum ada sub-item kerja. Tambahkan satu untuk membantu mengatur pekerjaan Anda lebih baik."
+        "description": "Belum ada sub-work item. Tambahkan satu supaya pekerjaan lebih tertata."
       },
       "page": {
         "no_templates": {
-          "title": "Tidak ada template yang dapat Anda akses.",
+          "title": "Tidak ada template yang bisa kamu akses.",
           "description": "Silakan buat template"
         },
         "no_results": {
-          "title": "Itu tidak cocok dengan template.",
+          "title": "Tidak ada template yang cocok.",
           "description": "Coba cari dengan istilah lain."
         }
       }
@@ -260,11 +260,11 @@
       "create": {
         "success": {
           "title": "Template dibuat",
-          "message": "{templateName}, template {templateType}, sekarang tersedia untuk workspace Anda."
+          "message": "{templateName}, template {templateType}, sekarang tersedia di workspace kamu."
         },
         "error": {
-          "title": "Kami tidak dapat membuat template itu kali ini.",
-          "message": "Coba simpan detail Anda lagi atau salin ke template baru, sebaiknya di tab lain."
+          "title": "Kali ini template tersebut tidak bisa dibuat.",
+          "message": "Coba simpan lagi atau salin ke template baru, sebaiknya di tab lain."
         }
       },
       "update": {
@@ -273,43 +273,43 @@
           "message": "{templateName}, template {templateType}, telah diubah."
         },
         "error": {
-          "title": "Kami tidak dapat menyimpan perubahan ke template ini.",
-          "message": "Coba simpan detail Anda lagi atau kembali ke template ini nanti. Jika masih ada masalah, hubungi kami."
+          "title": "Perubahan template tidak bisa disimpan.",
+          "message": "Coba simpan lagi atau buka template ini nanti. Kalau masih bermasalah, hubungi kami."
         }
       },
       "delete": {
         "success": {
           "title": "Template dihapus",
-          "message": "{templateName}, template {templateType}, sekarang telah dihapus dari workspace Anda."
+          "message": "{templateName}, template {templateType}, sudah dihapus dari workspace kamu."
         },
         "error": {
-          "title": "Kami tidak dapat menghapus template itu.",
-          "message": "Coba hapus lagi atau kembali nanti. Jika Anda tidak dapat menghapusnya, hubungi kami."
+          "title": "Template tersebut tidak bisa dihapus.",
+          "message": "Coba hapus lagi atau kembali nanti. Kalau masih tidak bisa, hubungi kami."
         }
       },
       "unpublish": {
         "success": {
-          "title": "Template dihapus dari publikasi",
-          "message": "{templateName}, template {templateType}, telah dihapus dari publikasi."
+          "title": "Publikasi template dibatalkan",
+          "message": "Publikasi {templateName}, template {templateType}, sudah dibatalkan."
         },
         "error": {
-          "title": "Kami tidak dapat menghapus template itu dari publikasi.",
-          "message": "Coba hapus dari publikasi lagi atau kembali nanti. Jika Anda tidak dapat menghapusnya dari publikasi, hubungi kami."
+          "title": "Publikasi template tersebut tidak bisa dibatalkan.",
+          "message": "Coba batalkan publikasinya lagi atau kembali nanti. Kalau masih tidak bisa, hubungi kami."
         }
       }
     },
     "delete_confirmation": {
       "title": "Hapus template",
       "description": {
-        "prefix": "Apakah Anda yakin ingin menghapus template-",
-        "suffix": "? Semua data terkait template akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+        "prefix": "Yakin ingin menghapus template-",
+        "suffix": "? Semua data terkait template ini akan dihapus permanen. Tindakan ini tidak bisa dibatalkan."
       }
     },
     "unpublish_confirmation": {
-      "title": "Hapus template dari publikasi",
+      "title": "Batalkan publikasi template",
       "description": {
-        "prefix": "Apakah Anda yakin ingin menghapus template-",
-        "suffix": " dari publikasi? Template ini tidak akan lagi tersedia untuk pengguna di marketplace."
+        "prefix": "Yakin ingin membatalkan publikasi template-",
+        "suffix": "? Template ini tidak lagi tersedia bagi pengguna di Marketplace."
       }
     },
     "dropdown": {
@@ -318,11 +318,11 @@
         "project": "Tambah template baru"
       },
       "label": {
-        "project": "Pilih template proyek",
+        "project": "Pilih template project",
         "page": "Pilih template"
       },
       "tooltip": {
-        "work_item": "Pilih template item kerja"
+        "work_item": "Pilih template work item"
       },
       "no_results": {
         "work_item": "Tidak ada template ditemukan.",

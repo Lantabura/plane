@@ -6,23 +6,23 @@
         "description": "Masukkan alamat email baru untuk menerima tautan verifikasi.",
         "toasts": {
           "success_title": "Berhasil!",
-          "success_message": "Email berhasil diperbarui. Silakan masuk kembali."
+          "success_message": "Email berhasil diperbarui. Silakan masuk lagi."
         },
         "form": {
           "email": {
             "label": "Email baru",
-            "placeholder": "Masukkan email Anda",
+            "placeholder": "Masukkan email kamu",
             "errors": {
               "required": "Email wajib diisi",
               "invalid": "Email tidak valid",
-              "exists": "Email sudah ada. Gunakan yang lain.",
+              "exists": "Email sudah dipakai. Gunakan email lain.",
               "validation_failed": "Validasi email gagal. Coba lagi."
             }
           },
           "code": {
             "label": "Kode unik",
             "placeholder": "123456",
-            "helper_text": "Kode verifikasi dikirim ke email baru Anda.",
+            "helper_text": "Kode verifikasi sudah dikirim ke email baru kamu.",
             "errors": {
               "required": "Kode unik wajib diisi",
               "invalid": "Kode verifikasi tidak valid. Coba lagi."
@@ -41,12 +41,12 @@
     },
     "preferences": {
       "heading": "Preferensi",
-      "description": "Sesuaikan pengalaman aplikasi Anda dengan cara kerja Anda"
+      "description": "Sesuaikan aplikasi dengan cara kerja kamu"
     },
     "notifications": {
       "heading": "Notifikasi email",
-      "description": "Tetap terupdate tentang item kerja yang Anda langgani. Aktifkan ini untuk mendapatkan notifikasi.",
-      "select_default_view": "Pilih tampilan default",
+      "description": "Ikuti terus perkembangan work item yang kamu ikuti. Aktifkan ini untuk mendapatkan notifikasi.",
+      "select_default_view": "Pilih view default",
       "compact": "Ringkas",
       "full": "Layar penuh"
     },
@@ -54,22 +54,22 @@
       "heading": "Keamanan"
     },
     "api_tokens": {
-      "title": "Token Akses Personal",
-      "description": "Hasilkan token API yang aman untuk mengintegrasikan data Anda dengan sistem dan aplikasi eksternal."
+      "title": "Token akses pribadi",
+      "description": "Buat token API yang aman untuk mengintegrasikan data kamu dengan sistem dan aplikasi eksternal."
     },
     "activity": {
       "heading": "Aktivitas",
-      "description": "Lacak tindakan dan perubahan terkini Anda di semua proyek dan item kerja."
+      "description": "Lacak tindakan dan perubahan terbaru kamu di semua project dan work item."
     },
     "connections": {
       "title": "Koneksi",
       "heading": "Koneksi",
-      "description": "Kelola pengaturan koneksi ruang kerja Anda."
+      "description": "Kelola pengaturan koneksi workspace kamu."
     }
   },
   "profile": {
     "label": "Profil",
-    "page_label": "Pekerjaan Anda",
+    "page_label": "Pekerjaan kamu",
     "work": "Pekerjaan",
     "details": {
       "joined_on": "Bergabung pada",
@@ -78,20 +78,20 @@
     "stats": {
       "workload": "Beban kerja",
       "overview": "Ikhtisar",
-      "created": "Item kerja yang dibuat",
-      "assigned": "Item kerja yang ditugaskan",
-      "subscribed": "Item kerja yang disubscribe",
+      "created": "Work item yang dibuat",
+      "assigned": "Work item yang ditugaskan",
+      "subscribed": "Work item yang diikuti",
       "state_distribution": {
-        "title": "Item kerja berdasarkan status",
-        "empty": "Buat item kerja untuk melihatnya berdasarkan status dalam grafik untuk analisis yang lebih baik."
+        "title": "Work item per status",
+        "empty": "Buat work item untuk melihat grafiknya per status dan menganalisis lebih baik."
       },
       "priority_distribution": {
-        "title": "Item kerja berdasarkan Prioritas",
-        "empty": "Buat item kerja untuk melihatnya berdasarkan prioritas dalam grafik untuk analisis yang lebih baik."
+        "title": "Work item per prioritas",
+        "empty": "Buat work item untuk melihat grafiknya per prioritas dan menganalisis lebih baik."
       },
       "recent_activity": {
-        "title": "Aktivitas terkini",
-        "empty": "Kami tidak dapat menemukan data. Silakan lihat input Anda",
+        "title": "Aktivitas terbaru",
+        "empty": "Data tidak ditemukan. Cek lagi input kamu",
         "button": "Unduh aktivitas hari ini",
         "button_loading": "Mengunduh"
       }
@@ -102,32 +102,32 @@
       "activity": "Aktivitas",
       "preferences": "Preferensi",
       "notifications": "Notifikasi",
-      "api-tokens": "Token Akses Personal",
+      "api-tokens": "Token akses pribadi",
       "connections": "Koneksi"
     },
     "tabs": {
       "summary": "Ringkasan",
       "assigned": "Ditugaskan",
       "created": "Dibuat",
-      "subscribed": "Disubscribe",
+      "subscribed": "Diikuti",
       "activity": "Aktivitas"
     },
     "empty_state": {
       "activity": {
         "title": "Belum ada aktivitas",
-        "description": "Mulai dengan membuat item kerja baru! Tambahkan detail dan properti. Jelajahi lebih lanjut di Plane untuk melihat aktivitas Anda."
+        "description": "Mulai dengan membuat work item baru! Tambahkan detail dan properti. Jelajahi Plane lebih jauh untuk melihat aktivitas kamu."
       },
       "assigned": {
-        "title": "Tidak ada item kerja yang ditugaskan kepada Anda",
-        "description": "Item kerja yang ditugaskan kepada Anda dapat dilacak dari sini."
+        "title": "Belum ada work item yang ditugaskan ke kamu",
+        "description": "Work item yang ditugaskan ke kamu bisa dilacak dari sini."
       },
       "created": {
-        "title": "Belum ada item kerja",
-        "description": "Semua item kerja yang dibuat oleh Anda hadir di sini, dan lacak langsung di sini."
+        "title": "Belum ada work item",
+        "description": "Semua work item yang kamu buat muncul di sini, dan bisa langsung dilacak."
       },
       "subscribed": {
-        "title": "Belum ada item kerja",
-        "description": "Langganan item kerja yang Anda minati, lacak semuanya di sini."
+        "title": "Belum ada work item",
+        "description": "Ikuti work item yang menarik buat kamu, lalu lacak semuanya di sini."
       }
     }
   },
@@ -137,16 +137,16 @@
         "label": "Preferensi sistem"
       },
       "light": {
-        "label": "Cerah"
+        "label": "Terang"
       },
       "dark": {
         "label": "Gelap"
       },
       "light_contrast": {
-        "label": "Cerah kontras tinggi"
+        "label": "Kontras tinggi terang"
       },
       "dark_contrast": {
-        "label": "Gelap kontras tinggi"
+        "label": "Kontras tinggi gelap"
       },
       "custom": {
         "label": "Tema kustom"

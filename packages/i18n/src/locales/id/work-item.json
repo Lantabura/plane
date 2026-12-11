@@ -1,54 +1,54 @@
 {
   "issue": {
-    "label": "{count, plural, one {Item Kerja} other {Item Kerja}}",
-    "all": "Semua Item Kerja",
-    "edit": "Edit item kerja",
+    "label": "{count, plural, one {Work item} other {Work item}}",
+    "all": "Semua work item",
+    "edit": "Edit work item",
     "properties_overflow": {
       "trigger_aria_label": "{count, plural, one {# properti lainnya} other {# properti lainnya}}",
       "label_overflow_indicator": "{count, plural, one {+# label} other {+# label}}"
     },
     "title": {
-      "label": "Judul item kerja",
-      "required": "Judul item kerja diperlukan."
+      "label": "Judul work item",
+      "required": "Judul work item wajib diisi."
     },
     "add": {
-      "press_enter": "Tekan 'Enter' untuk menambahkan item kerja lainnya",
-      "label": "Tambah item kerja",
+      "press_enter": "Tekan 'Enter' untuk menambahkan work item lagi",
+      "label": "Tambah work item",
       "cycle": {
-        "failed": "Item kerja tidak dapat ditambahkan ke siklus. Silakan coba lagi.",
-        "success": "{count, plural, one {Item Kerja} other {Item Kerja}} berhasil ditambahkan ke siklus.",
-        "loading": "Menambahkan {count, plural, one {item kerja} other {item kerja}} ke siklus"
+        "failed": "Work item tidak bisa ditambahkan ke cycle. Coba lagi.",
+        "success": "{count, plural, one {Work item} other {Work item}} berhasil ditambahkan ke cycle.",
+        "loading": "Menambahkan {count, plural, one {work item} other {work item}} ke cycle"
       },
-      "assignee": "Tambah penugasan",
+      "assignee": "Tambah penanggung jawab",
       "start_date": "Tambah tanggal mulai",
-      "due_date": "Tambah tanggal jatuh tempo",
-      "parent": "Tambah item kerja induk",
-      "sub_issue": "Tambah sub-item kerja",
+      "due_date": "Tambah tenggat",
+      "parent": "Tambah work item induk",
+      "sub_issue": "Tambah sub-work item",
       "dependency": "Tambah ketergantungan",
-      "relation": "Tambah hubungan",
+      "relation": "Tambah relasi",
       "link": "Tambah tautan",
-      "existing": "Tambah item kerja yang ada"
+      "existing": "Tambah work item yang sudah ada"
     },
     "remove": {
-      "label": "Hapus item kerja",
+      "label": "Hapus work item",
       "cycle": {
-        "loading": "Menghapus item kerja dari siklus",
-        "success": "Item kerja berhasil dihapus dari siklus.",
-        "failed": "Item kerja tidak dapat dihapus dari siklus. Silakan coba lagi."
+        "loading": "Menghapus work item dari cycle",
+        "success": "Work item berhasil dihapus dari cycle.",
+        "failed": "Work item tidak bisa dihapus dari cycle. Coba lagi."
       },
       "module": {
-        "loading": "Menghapus item kerja dari modul",
-        "success": "Item kerja berhasil dihapus dari modul.",
-        "failed": "Item kerja tidak dapat dihapus dari modul. Silakan coba lagi."
+        "loading": "Menghapus work item dari module",
+        "success": "Work item berhasil dihapus dari module.",
+        "failed": "Work item tidak bisa dihapus dari module. Coba lagi."
       },
       "parent": {
-        "label": "Hapus item kerja induk"
+        "label": "Hapus work item induk"
       }
     },
-    "new": "Item Kerja Baru",
-    "adding": "Menambahkan item kerja",
+    "new": "Work item baru",
+    "adding": "Menambahkan work item",
     "create": {
-      "success": "Item kerja berhasil dibuat"
+      "success": "Work item berhasil dibuat"
     },
     "priority": {
       "urgent": "Mendesak",
@@ -58,17 +58,17 @@
     },
     "display": {
       "properties": {
-        "label": "Tampilkan Properti",
+        "label": "Properti yang ditampilkan",
         "id": "ID",
-        "issue_type": "Tipe item kerja",
-        "sub_issue_count": "Jumlah sub-item kerja",
+        "issue_type": "Jenis work item",
+        "sub_issue_count": "Jumlah sub-work item",
         "attachment_count": "Jumlah lampiran",
         "created_on": "Dibuat pada",
-        "sub_issue": "Sub-item kerja",
-        "work_item_count": "Jumlah item kerja"
+        "sub_issue": "Sub-work item",
+        "work_item_count": "Jumlah work item"
       },
       "extra": {
-        "show_sub_issues": "Tampilkan sub-item kerja",
+        "show_sub_issues": "Tampilkan sub-work item",
         "show_empty_groups": "Tampilkan grup kosong"
       }
     },
@@ -78,13 +78,13 @@
       "kanban": "Papan",
       "calendar": "Kalender",
       "spreadsheet": "Tabel",
-      "gantt": "Garis Waktu",
+      "gantt": "Linimasa",
       "title": {
         "list": "Tata Letak Daftar",
         "kanban": "Tata Letak Papan",
         "calendar": "Tata Letak Kalender",
         "spreadsheet": "Tata Letak Tabel",
-        "gantt": "Tata Letak Garis Waktu"
+        "gantt": "Tata letak linimasa"
       }
     },
     "states": {
@@ -99,22 +99,22 @@
       },
       "create": {
         "success": "Komentar berhasil dibuat",
-        "error": "Gagal membuat komentar. Silakan coba lagi nanti."
+        "error": "Gagal membuat komentar. Coba lagi nanti."
       },
       "update": {
         "success": "Komentar berhasil diperbarui",
-        "error": "Gagal memperbarui komentar. Silakan coba lagi nanti."
+        "error": "Gagal memperbarui komentar. Coba lagi nanti."
       },
       "remove": {
         "success": "Komentar berhasil dihapus",
-        "error": "Gagal menghapus komentar. Silakan coba lagi nanti."
+        "error": "Gagal menghapus komentar. Coba lagi nanti."
       },
       "upload": {
-        "error": "Gagal mengunggah aset. Silakan coba lagi nanti."
+        "error": "Gagal mengunggah aset. Coba lagi nanti."
       },
       "copy_link": {
         "success": "Tautan komentar berhasil disalin ke clipboard",
-        "error": "Gagal menyalin tautan komentar. Silakan coba lagi nanti."
+        "error": "Gagal menyalin tautan komentar. Coba lagi nanti."
       },
       "replies": {
         "create": {
@@ -156,49 +156,49 @@
     },
     "empty_state": {
       "issue_detail": {
-        "title": "Item kerja tidak ada",
-        "description": "Item kerja yang Anda cari tidak ada, telah diarsipkan, atau telah dihapus.",
+        "title": "Work item tidak ada",
+        "description": "Work item yang kamu cari tidak ada, sudah diarsipkan, atau sudah dihapus.",
         "primary_button": {
-          "text": "Lihat item kerja lainnya"
+          "text": "Lihat work item lainnya"
         }
       },
       "no_access": {
-        "title": "Anda tidak memiliki akses ke item kerja ini",
-        "description": "Hubungi admin proyek untuk meminta akses."
+        "title": "Kamu tidak punya akses ke work item ini",
+        "description": "Hubungi admin project untuk minta akses."
       }
     },
     "sibling": {
-      "label": "Item kerja sejawat"
+      "label": "Work item selevel"
     },
     "archive": {
-      "description": "Hanya item kerja yang selesai atau dibatalkan\n yang dapat diarsipkan",
-      "label": "Arsip Item kerja",
-      "confirm_message": "Apakah Anda yakin ingin mengarsipkan item kerja ini? Semua item kerja yang diarsipkan dapat dipulihkan nanti.",
+      "description": "Hanya work item yang selesai atau dibatalkan yang bisa diarsipkan",
+      "label": "Arsipkan work item",
+      "confirm_message": "Yakin ingin mengarsipkan work item ini? Semua work item yang diarsipkan bisa dipulihkan nanti.",
       "success": {
-        "label": "Sukses mengarsipkan",
-        "message": "Arsip Anda dapat ditemukan di arsip proyek."
+        "label": "Berhasil diarsipkan",
+        "message": "Arsip kamu ada di arsip project."
       },
       "failed": {
-        "message": "Item kerja tidak dapat diarsipkan. Silakan coba lagi."
+        "message": "Work item tidak bisa diarsipkan. Coba lagi."
       },
-      "banner_message": "Item kerja ini telah diarsipkan. Kunjungi bagian Arsip untuk memulihkannya.",
+      "banner_message": "Work item ini sudah diarsipkan. Buka bagian Arsip untuk memulihkannya.",
       "go_to_archives": "Buka arsip"
     },
     "restore": {
       "success": {
-        "title": "Sukses memulihkan",
-        "message": "Item kerja Anda dapat ditemukan di item kerja proyek."
+        "title": "Berhasil dipulihkan",
+        "message": "Work item kamu ada di daftar work item project."
       },
       "failed": {
-        "message": "Item kerja tidak dapat dipulihkan. Silakan coba lagi."
+        "message": "Work item tidak bisa dipulihkan. Coba lagi."
       }
     },
-    "archived_banner": "Item kerja ini diarsipkan. Pulihkan untuk melakukan perubahan.",
+    "archived_banner": "Work item ini diarsipkan. Pulihkan untuk mengubahnya.",
     "updated_time_ago": "Diperbarui {time}",
-    "description_load_failed": "Tidak dapat memuat deskripsi.",
-    "assignee_count": "{count, plural, one {# penugas} other {# penugas}}",
+    "description_load_failed": "Tidak bisa memuat deskripsi.",
+    "assignee_count": "{count, plural, one {# penanggung jawab} other {# penanggung jawab}}",
     "relation": {
-      "relates_to": "Berhubungan dengan",
+      "relates_to": "Terkait dengan",
       "duplicate": "Duplikat dari",
       "blocked_by": "Diblokir oleh",
       "blocking": "Memblokir",
@@ -209,68 +209,68 @@
       "implements": "Menerapkan",
       "implemented_by": "Diterapkan oleh"
     },
-    "copy_link": "Salin tautan item kerja",
+    "copy_link": "Salin tautan work item",
     "delete": {
-      "label": "Hapus item kerja",
-      "error": "Kesalahan saat menghapus item kerja"
+      "label": "Hapus work item",
+      "error": "Terjadi kesalahan saat menghapus work item"
     },
     "subscription": {
       "actions": {
-        "subscribed": "Item kerja telah berhasil disubscribe",
-        "unsubscribed": "Item kerja telah berhasil dibatalkan subscribe"
+        "subscribed": "Kamu sekarang mengikuti work item ini",
+        "unsubscribed": "Kamu berhenti mengikuti work item ini"
       }
     },
     "select": {
-      "error": "Silakan pilih setidaknya satu item kerja",
-      "empty": "Tidak ada item kerja yang dipilih",
-      "add_selected": "Tambah item kerja yang dipilih",
-      "select_all": "Pilih semua item kerja",
-      "deselect_all": "Batalkan pilihan semua item kerja"
+      "error": "Pilih minimal satu work item",
+      "empty": "Belum ada work item yang dipilih",
+      "add_selected": "Tambah work item yang dipilih",
+      "select_all": "Pilih semua",
+      "deselect_all": "Batalkan semua pilihan"
     },
-    "open_in_full_screen": "Buka item kerja dalam layar penuh",
+    "open_in_full_screen": "Buka work item dalam layar penuh",
     "duplicate": {
       "modal": {
-        "title": "Buat salinan ke proyek lain",
-        "description1": "Ini membuat salinan item kerja.",
-        "description2": "Semua data properti akan dihapus saat menduplikasi.",
-        "placeholder": "Pilih proyek"
+        "title": "Buat salinan ke project lain",
+        "description1": "Ini akan membuat salinan work item.",
+        "description2": "Semua data properti akan dihapus saat diduplikasi.",
+        "placeholder": "Pilih project"
       }
     },
     "toast": {
       "duplicate": {
         "success": {
-          "message": "Item kerja berhasil diduplikasi"
+          "message": "Work item berhasil diduplikasi"
         },
         "error": {
-          "message": "Gagal menduplikasi item kerja"
+          "message": "Gagal menduplikasi work item"
         }
       }
     },
     "pages": {
-      "link_pages": "Hubungkan halaman",
-      "show_wiki_pages": "Tampilkan halaman Wiki",
-      "link_pages_to": "Hubungkan halaman ke",
-      "linked_pages": "Halaman yang terhubung",
-      "no_description": "Ini adalah halaman kosong. Mengapa tidak menulis sesuatu di dalamnya dan melihatnya muncul di sini seperti placeholder ini",
+      "link_pages": "Tautkan Pages",
+      "show_wiki_pages": "Tampilkan page Wiki",
+      "link_pages_to": "Tautkan page ke",
+      "linked_pages": "Page yang ditautkan",
+      "no_description": "Page ini masih kosong. Coba tulis sesuatu di dalamnya, nanti muncul di sini menggantikan teks ini",
       "toasts": {
         "link": {
           "success": {
-            "title": "Halaman diperbarui",
-            "message": "Halaman berhasil diperbarui"
+            "title": "Pages diperbarui",
+            "message": "Pages berhasil diperbarui"
           },
           "error": {
-            "title": "Pembaruan halaman gagal",
-            "message": "Pembaruan halaman gagal"
+            "title": "Gagal memperbarui Pages",
+            "message": "Gagal memperbarui Pages"
           }
         },
         "remove": {
           "success": {
-            "title": "Halaman dihapus",
-            "message": "Halaman berhasil dihapus"
+            "title": "Page dihapus",
+            "message": "Page berhasil dihapus"
           },
           "error": {
-            "title": "Penghapusan halaman gagal",
-            "message": "Penghapusan halaman gagal"
+            "title": "Gagal menghapus page",
+            "message": "Gagal menghapus page"
           }
         }
       }
@@ -289,22 +289,22 @@
   },
   "sub_work_item": {
     "update": {
-      "success": "Sub-item kerja berhasil diperbarui",
-      "error": "Kesalahan saat memperbarui sub-item kerja"
+      "success": "Sub-work item berhasil diperbarui",
+      "error": "Terjadi kesalahan saat memperbarui sub-work item"
     },
     "remove": {
-      "success": "Sub-item kerja berhasil dihapus",
-      "error": "Kesalahan saat menghapus sub-item kerja"
+      "success": "Sub-work item berhasil dihapus",
+      "error": "Terjadi kesalahan saat menghapus sub-work item"
     },
     "empty_state": {
       "sub_list_filters": {
-        "title": "Anda tidak memiliki sub-item kerja yang cocok dengan filter yang Anda terapkan.",
-        "description": "Untuk melihat semua sub-item kerja, hapus semua filter yang diterapkan.",
+        "title": "Tidak ada sub-work item yang cocok dengan filter kamu.",
+        "description": "Untuk melihat semua sub-work item, hapus semua filter.",
         "action": "Hapus filter"
       },
       "list_filters": {
-        "title": "Anda tidak memiliki item kerja yang cocok dengan filter yang Anda terapkan.",
-        "description": "Untuk melihat semua item kerja, hapus semua filter yang diterapkan.",
+        "title": "Tidak ada work item yang cocok dengan filter kamu.",
+        "description": "Untuk melihat semua work item, hapus semua filter.",
         "action": "Hapus filter"
       }
     }
@@ -312,10 +312,10 @@
   "issue_relation": {
     "empty_state": {
       "search": {
-        "title": "Tidak ada item kerja yang cocok ditemukan"
+        "title": "Tidak ada work item yang cocok"
       },
       "no_issues": {
-        "title": "Tidak ada item kerja ditemukan"
+        "title": "Work item tidak ditemukan"
       }
     }
   },
@@ -323,40 +323,40 @@
     "empty_state": {
       "general": {
         "title": "Belum ada komentar",
-        "description": "Komentar dapat digunakan sebagai ruang diskusi dan tindak lanjut untuk item kerja"
+        "description": "Komentar bisa dipakai sebagai ruang diskusi dan tindak lanjut untuk work item"
       }
     }
   },
   "bulk_operations": {
     "error_details": {
       "invalid_archive_state_group": {
-        "title": "Tidak dapat mengarsipkan item kerja",
-        "message": "Hanya item kerja yang termasuk dalam kelompok status Selesai atau Dibatalkan yang dapat diarsipkan."
+        "title": "Tidak bisa mengarsipkan work item",
+        "message": "Hanya work item di grup status Selesai atau Dibatalkan yang bisa diarsipkan."
       },
       "invalid_issue_start_date": {
-        "title": "Tidak dapat memperbarui item kerja",
-        "message": "Tanggal mulai yang dipilih melebihi tanggal jatuh tempo untuk beberapa item kerja. Pastikan tanggal mulai sebelum tanggal jatuh tempo."
+        "title": "Tidak bisa memperbarui work item",
+        "message": "Tanggal mulai yang dipilih melewati tenggat di beberapa work item. Pastikan tanggal mulai sebelum tenggat."
       },
       "invalid_issue_target_date": {
-        "title": "Tidak dapat memperbarui item kerja",
-        "message": "Tanggal jatuh tempo yang dipilih mendahului tanggal mulai untuk beberapa item kerja. Pastikan tanggal jatuh tempo setelah tanggal mulai."
+        "title": "Tidak bisa memperbarui work item",
+        "message": "Tenggat yang dipilih lebih awal dari tanggal mulai di beberapa work item. Pastikan tenggat setelah tanggal mulai."
       },
       "invalid_state_transition": {
-        "title": "Tidak dapat memperbarui item kerja",
-        "message": "Perubahan status tidak diizinkan untuk beberapa item kerja. Pastikan perubahan status diizinkan."
+        "title": "Tidak bisa memperbarui work item",
+        "message": "Perubahan status tidak diizinkan untuk beberapa work item. Pastikan perubahan statusnya diizinkan."
       }
     },
     "upgrade_banner": {
-      "message": "Ubah status, prioritas, dan lainnya untuk beberapa item kerja sekaligus. Hemat rata-rata tiga menit per operasi.",
-      "cta": "Tingkatkan ke One"
+      "message": "Ubah status, prioritas, dan lainnya untuk banyak work item sekaligus. Hemat rata-rata tiga menit per operasi.",
+      "cta": "Upgrade ke One"
     }
   },
   "recurring_work_items": {
     "settings": {
-      "heading": "Item kerja berulang",
-      "description": "Atur pekerjaan berulang sekali, dan kami akan mengurus ulangannya. Anda akan melihat semuanya di sini ketika waktunya tiba.",
-      "new_recurring_work_item": "Item kerja berulang baru",
-      "update_recurring_work_item": "Perbarui item kerja berulang",
+      "heading": "Work item berulang",
+      "description": "Atur pekerjaan rutin sekali saja, pengulangannya kami yang urus. Semuanya akan muncul di sini saat waktunya tiba.",
+      "new_recurring_work_item": "Work item berulang baru",
+      "update_recurring_work_item": "Perbarui work item berulang",
       "form": {
         "interval": {
           "title": "Jadwal",
@@ -372,78 +372,78 @@
           }
         },
         "button": {
-          "create": "Buat item kerja berulang",
-          "update": "Perbarui item kerja berulang"
+          "create": "Buat work item berulang",
+          "update": "Perbarui work item berulang"
         }
       },
       "create_button": {
-        "label": "Buat item kerja berulang",
-        "no_permission": "Hubungi admin proyek Anda untuk membuat item kerja berulang"
+        "label": "Buat work item berulang",
+        "no_permission": "Hubungi admin project kamu untuk membuat work item berulang"
       }
     },
     "empty_state": {
       "upgrade": {
-        "title": "Pekerjaan Anda, otomatis",
-        "description": "Atur sekali saja. Kami akan mengingatkannya saat waktunya tiba. Tingkatkan ke Bisnis untuk membuat pekerjaan berulang terasa mudah."
+        "title": "Pekerjaan kamu, jalan otomatis",
+        "description": "Atur sekali saja. Kami munculkan lagi saat waktunya. Upgrade ke Business biar pekerjaan rutin terasa ringan."
       },
       "no_templates": {
-        "button": "Buat item kerja berulang pertama Anda"
+        "button": "Buat work item berulang pertama kamu"
       }
     },
     "toasts": {
       "create": {
         "success": {
-          "title": "Item kerja berulang berhasil dibuat",
-          "message": "{name}, item kerja berulang, sekarang tersedia di ruang kerja Anda."
+          "title": "Work item berulang dibuat",
+          "message": "{name}, work item berulang, sekarang tersedia di workspace kamu."
         },
         "error": {
-          "title": "Kami tidak dapat membuat item kerja berulang kali ini.",
-          "message": "Coba simpan detail Anda lagi atau salin ke item kerja berulang baru, sebaiknya di tab lain."
+          "title": "Kali ini work item berulang tersebut tidak bisa dibuat.",
+          "message": "Coba simpan lagi atau salin ke work item berulang baru, sebaiknya di tab lain."
         }
       },
       "update": {
         "success": {
-          "title": "Item kerja berulang berhasil diubah",
-          "message": "{name}, item kerja berulang, telah diubah."
+          "title": "Work item berulang diubah",
+          "message": "{name}, work item berulang, sudah diubah."
         },
         "error": {
-          "title": "Kami tidak dapat menyimpan perubahan pada item kerja berulang ini.",
-          "message": "Coba simpan detail Anda lagi atau kembali ke item kerja berulang ini nanti. Jika masih ada masalah, hubungi kami."
+          "title": "Perubahan work item berulang ini tidak bisa disimpan.",
+          "message": "Coba simpan lagi atau buka work item berulang ini nanti. Kalau masih bermasalah, hubungi kami."
         }
       },
       "delete": {
         "success": {
-          "title": "Item kerja berulang berhasil dihapus",
-          "message": "{name}, item kerja berulang, telah dihapus dari ruang kerja Anda."
+          "title": "Work item berulang dihapus",
+          "message": "{name}, work item berulang, sudah dihapus dari workspace kamu."
         },
         "error": {
-          "title": "Kami tidak dapat menghapus item kerja berulang ini.",
-          "message": "Coba hapus lagi atau kembali nanti. Jika Anda masih tidak bisa menghapusnya, hubungi kami."
+          "title": "Work item berulang tersebut tidak bisa dihapus.",
+          "message": "Coba hapus lagi atau kembali nanti. Kalau masih tidak bisa dihapus, hubungi kami."
         }
       }
     },
     "delete_confirmation": {
-      "title": "Hapus item kerja berulang",
+      "title": "Hapus work item berulang",
       "description": {
-        "prefix": "Apakah Anda yakin ingin menghapus item kerja berulang-",
-        "suffix": "? Semua data terkait item kerja berulang akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+        "prefix": "Yakin ingin menghapus work item berulang-",
+        "suffix": "? Semua data terkait work item berulang ini akan dihapus permanen. Tindakan ini tidak bisa dibatalkan."
       }
     }
   },
   "epic": {
-    "new": "Epik Baru",
-    "label": "{count, plural, one {Epik} other {Epik}}",
-    "adding": "Menambahkan epik",
+    "new": "Epic baru",
+    "label": "{count, plural, one {Epic} other {Epic}}",
+    "adding": "Menambahkan epic",
     "create": {
-      "success": "Epik berhasil dibuat"
+      "success": "Epic berhasil dibuat"
     },
     "add": {
-      "label": "Tambahkan Epik",
-      "press_enter": "Tekan 'Enter' untuk menambahkan epik lain"
+      "label": "Tambah Epic",
+      "press_enter": "Tekan 'Enter' untuk menambahkan epic lagi"
     },
     "title": {
-      "label": "Judul Epik",
-      "required": "Judul epik wajib diisi."
+      "label": "Judul epic",
+      "required": "Judul epic wajib diisi."
     }
   }
 }

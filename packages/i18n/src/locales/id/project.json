@@ -7,42 +7,42 @@
     }
   },
   "project_cycles": {
-    "add_cycle": "Tambah siklus",
+    "add_cycle": "Tambah cycle",
     "more_details": "Detail lebih lanjut",
-    "cycle": "Siklus",
-    "update_cycle": "Perbarui siklus",
-    "create_cycle": "Buat siklus",
-    "no_matching_cycles": "Tidak ada siklus yang cocok",
-    "remove_filters_to_see_all_cycles": "Hapus filter untuk melihat semua siklus",
-    "remove_search_criteria_to_see_all_cycles": "Hapus kriteria pencarian untuk melihat semua siklus",
-    "only_completed_cycles_can_be_archived": "Hanya siklus yang diselesaikan yang dapat diarsipkan",
+    "cycle": "Cycle",
+    "update_cycle": "Perbarui cycle",
+    "create_cycle": "Buat cycle",
+    "no_matching_cycles": "Tidak ada cycle yang cocok",
+    "remove_filters_to_see_all_cycles": "Hapus filter untuk melihat semua cycle",
+    "remove_search_criteria_to_see_all_cycles": "Hapus kriteria pencarian untuk melihat semua cycle",
+    "only_completed_cycles_can_be_archived": "Hanya cycle yang sudah selesai yang bisa diarsipkan",
     "start_date": "Tanggal mulai",
     "end_date": "Tanggal akhir",
-    "in_your_timezone": "Di zona waktu Anda",
-    "transfer_work_items": "Transfer {count} item kerja",
+    "in_your_timezone": "Di zona waktu kamu",
+    "transfer_work_items": "Pindahkan {count} work item",
     "transfer": {
-      "no_cycles_available": "Tidak ada siklus lain yang tersedia untuk mentransfer item pekerjaan."
+      "no_cycles_available": "Tidak ada cycle lain untuk memindahkan work item."
     },
     "date_range": "Rentang tanggal",
     "add_date": "Tambah tanggal",
     "active_cycle": {
-      "label": "Siklus aktif",
-      "progress": "Kemajuan",
+      "label": "Cycle aktif",
+      "progress": "Progres",
       "chart": "Grafik burndown",
-      "priority_issue": "Item kerja prioritas",
-      "assignees": "Penugasan",
-      "issue_burndown": "Burndown item kerja",
+      "priority_issue": "Work item prioritas",
+      "assignees": "Penanggung jawab",
+      "issue_burndown": "Burndown work item",
       "ideal": "Ideal",
       "current": "Sekarang",
       "labels": "Label",
       "trailing": "Tertinggal",
-      "leading": "Memimpin"
+      "leading": "Lebih cepat"
     },
     "upcoming_cycle": {
-      "label": "Siklus mendatang"
+      "label": "Cycle mendatang"
     },
     "completed_cycle": {
-      "label": "Siklus selesai"
+      "label": "Cycle selesai"
     },
     "status": {
       "days_left": "Hari tersisa",
@@ -53,283 +53,283 @@
     },
     "action": {
       "restore": {
-        "title": "Pulihkan siklus",
+        "title": "Pulihkan cycle",
         "success": {
-          "title": "Siklus dipulihkan",
-          "description": "Siklus telah dipulihkan."
+          "title": "Cycle dipulihkan",
+          "description": "Cycle sudah dipulihkan."
         },
         "failed": {
-          "title": "Pemulihan siklus gagal",
-          "description": "Siklus tidak dapat dipulihkan. Silakan coba lagi."
+          "title": "Gagal memulihkan cycle",
+          "description": "Cycle tidak bisa dipulihkan. Coba lagi."
         }
       },
       "favorite": {
-        "loading": "Menambahkan siklus ke favorit",
+        "loading": "Menambahkan cycle ke favorit",
         "success": {
-          "description": "Siklus ditambahkan ke favorit.",
-          "title": "Sukses!"
+          "description": "Cycle ditambahkan ke favorit.",
+          "title": "Berhasil!"
         },
         "failed": {
-          "description": "Gagal menambahkan siklus ke favorit. Silakan coba lagi.",
-          "title": "Kesalahan!"
+          "description": "Gagal menambahkan cycle ke favorit. Coba lagi.",
+          "title": "Gagal!"
         }
       },
       "unfavorite": {
-        "loading": "Menghapus siklus dari favorit",
+        "loading": "Menghapus cycle dari favorit",
         "success": {
-          "description": "Siklus dihapus dari favorit.",
-          "title": "Sukses!"
+          "description": "Cycle dihapus dari favorit.",
+          "title": "Berhasil!"
         },
         "failed": {
-          "description": "Gagal menghapus siklus dari favorit. Silakan coba lagi.",
-          "title": "Kesalahan!"
+          "description": "Gagal menghapus cycle dari favorit. Coba lagi.",
+          "title": "Gagal!"
         }
       },
       "update": {
-        "loading": "Memperbarui siklus",
+        "loading": "Memperbarui cycle",
         "success": {
-          "description": "Siklus berhasil diperbarui.",
-          "title": "Sukses!"
+          "description": "Cycle berhasil diperbarui.",
+          "title": "Berhasil!"
         },
         "failed": {
-          "description": "Kesalahan saat memperbarui siklus. Silakan coba lagi.",
-          "title": "Kesalahan!"
+          "description": "Terjadi kesalahan saat memperbarui cycle. Coba lagi.",
+          "title": "Gagal!"
         },
         "error": {
-          "already_exists": "Anda sudah memiliki siklus pada tanggal yang diberikan, jika Anda ingin membuat siklus draf, Anda dapat melakukannya dengan menghapus kedua tanggal tersebut."
+          "already_exists": "Sudah ada cycle di tanggal tersebut. Kalau ingin membuat cycle draf, hapus kedua tanggalnya."
         }
       }
     },
     "empty_state": {
       "general": {
-        "title": "Kelompokkan dan bagi pekerjaan Anda dalam Siklus.",
-        "description": "Pecah pekerjaan menjadi bagian yang dibatasi waktu, kerjakan mundur dari tenggat waktu proyek Anda untuk menetapkan tanggal, dan buat kemajuan nyata sebagai tim.",
+        "title": "Kelompokkan dan batasi waktu pekerjaan dengan Cycle.",
+        "description": "Pecah pekerjaan ke dalam periode berbatas waktu, hitung mundur dari tenggat project untuk menentukan tanggal, dan raih progres nyata sebagai tim.",
         "primary_button": {
-          "text": "Tetapkan siklus pertama Anda",
+          "text": "Buat cycle pertama kamu",
           "comic": {
-            "title": "Siklus adalah batas waktu berulang.",
-            "description": "Sprint, iterasi, dan istilah lain apa pun yang Anda gunakan untuk pelacakan pekerjaan mingguan atau dua mingguan adalah siklus."
+            "title": "Cycle adalah periode kerja yang berulang.",
+            "description": "Sprint, iterasi, atau istilah apa pun yang kamu pakai untuk melacak pekerjaan mingguan atau dua mingguan, itulah cycle."
           }
         }
       },
       "no_issues": {
-        "title": "Tidak ada item kerja yang ditambahkan ke siklus",
-        "description": "Tambahkan atau buat item kerja yang ingin Anda batasi waktu dan kirim dalam siklus ini",
+        "title": "Belum ada work item di cycle ini",
+        "description": "Tambah atau buat work item yang ingin kamu selesaikan dalam cycle ini",
         "primary_button": {
-          "text": "Buat item kerja baru"
+          "text": "Buat work item baru"
         },
         "secondary_button": {
-          "text": "Tambah item kerja yang ada"
+          "text": "Tambah work item yang sudah ada"
         }
       },
       "completed_no_issues": {
-        "title": "Tidak ada item kerja dalam siklus",
-        "description": "Tidak ada item kerja dalam siklus. Item kerja baik ditransfer atau disembunyikan. Untuk melihat item kerja yang disembunyikan jika ada, perbarui properti tampilan Anda sesuai."
+        "title": "Tidak ada work item di cycle ini",
+        "description": "Tidak ada work item di cycle ini. Work item sudah dipindahkan atau disembunyikan. Untuk melihat yang tersembunyi, ubah properti tampilan kamu."
       },
       "active": {
-        "title": "Tidak ada siklus aktif",
-        "description": "Siklus aktif mencakup periode apa pun yang mencakup tanggal hari ini dalam rentangnya. Temukan kemajuan dan detail siklus aktif di sini."
+        "title": "Tidak ada cycle aktif",
+        "description": "Cycle aktif adalah periode yang mencakup tanggal hari ini. Lihat progres dan detailnya di sini."
       },
       "archived": {
-        "title": "Belum ada siklus yang diarsipkan",
-        "description": "Untuk membersihkan proyek Anda, arsipkan siklus yang telah diselesaikan. Temukan di sini setelah diarsipkan."
+        "title": "Belum ada cycle yang diarsipkan",
+        "description": "Rapikan project dengan mengarsipkan cycle yang sudah selesai. Setelah diarsipkan, cycle muncul di sini."
       }
     }
   },
   "project_views": {
     "empty_state": {
       "general": {
-        "title": "Simpan tampilan yang difilter untuk proyek Anda. Buat sebanyak yang Anda perlukan",
-        "description": "Tampilan adalah sekumpulan filter yang disimpan yang Anda gunakan secara sering atau ingin akses mudah. Semua rekan Anda dalam proyek dapat melihat tampilan semua orang dan memilih yang paling sesuai dengan kebutuhan mereka.",
+        "title": "Simpan view dengan filter untuk project kamu. Buat sebanyak yang kamu butuhkan",
+        "description": "Views adalah kumpulan filter tersimpan yang sering kamu pakai atau ingin mudah diakses. Semua rekan di project bisa melihat view siapa pun dan memilih yang paling cocok.",
         "primary_button": {
-          "text": "Buat tampilan pertama Anda",
+          "text": "Buat view pertama kamu",
           "comic": {
-            "title": "Tampilan bekerja berdasarkan properti item kerja.",
-            "description": "Anda dapat membuat tampilan dari sini dengan sebanyak mungkin properti sebagai filter yang Anda anggap sesuai."
+            "title": "Views bekerja berdasarkan properti work item.",
+            "description": "Dari sini kamu bisa membuat view dengan filter dari properti sebanyak yang kamu mau."
           }
         },
         "filter": {
-          "title": "Tidak ada tampilan yang cocok",
-          "description": "Tidak ada tampilan yang cocok dengan kriteria pencarian.\n Buat tampilan baru sebagai gantinya."
+          "title": "Tidak ada view yang cocok",
+          "description": "Tidak ada view yang cocok dengan pencarian.\n Buat view baru saja."
         }
       },
       "no_archived_issues": {
-        "title": "Belum ada item kerja yang diarsipkan",
-        "description": "Secara manual atau melalui otomatisasi, Anda dapat mengarsipkan item kerja yang selesai atau dibatalkan. Temukan di sini setelah diarsipkan.",
+        "title": "Belum ada work item yang diarsipkan",
+        "description": "Secara manual atau lewat otomatisasi, kamu bisa mengarsipkan work item yang sudah selesai atau dibatalkan. Setelah diarsipkan, work item muncul di sini.",
         "primary_button": {
           "text": "Atur otomatisasi"
         }
       },
       "issues_empty_filter": {
-        "title": "Tidak ada item kerja yang ditemukan cocok dengan filter yang diterapkan",
+        "title": "Tidak ada work item yang cocok dengan filter",
         "secondary_button": {
           "text": "Hapus semua filter"
         }
       },
       "public": {
-        "title": "Belum ada halaman publik",
-        "description": "Lihat halaman yang dibagikan dengan semua orang di proyek Anda tepat di sini.",
+        "title": "Belum ada page publik",
+        "description": "Page yang dibagikan ke semua orang di project kamu muncul di sini.",
         "primary_button": {
-          "text": "Buat halaman pertama Anda"
+          "text": "Buat page pertama kamu"
         }
       },
       "archived": {
-        "title": "Belum ada halaman yang diarsipkan",
-        "description": "Arsipkan halaman yang tidak ada dalam radar Anda. Akses di sini saat diperlukan."
+        "title": "Belum ada page yang diarsipkan",
+        "description": "Arsipkan page yang sudah tidak kamu pantau. Akses di sini kapan pun dibutuhkan."
       },
       "shared": {
-        "title": "Belum ada halaman yang dibagikan",
-        "description": "Halaman yang dibagikan orang lain kepada Anda akan muncul di sini."
+        "title": "Belum ada page yang dibagikan",
+        "description": "Page yang dibagikan orang lain ke kamu akan muncul di sini."
       }
     },
     "delete_view": {
-      "title": "Apakah Anda yakin ingin menghapus tampilan ini?",
-      "content": "Jika Anda mengonfirmasi, semua opsi pengurutan, filter, dan tampilan + tata letak yang telah Anda pilih untuk tampilan ini akan dihapus secara permanen tanpa cara untuk memulihkannya."
+      "title": "Yakin ingin menghapus view ini?",
+      "content": "Kalau kamu konfirmasi, semua opsi urutan, filter, tampilan, dan tata letak yang kamu pilih untuk view ini akan dihapus permanen dan tidak bisa dipulihkan."
     }
   },
   "project_issues": {
     "empty_state": {
       "no_issues": {
-        "title": "Buat item kerja dan tugaskan kepada seseorang, bahkan kepada diri Anda sendiri",
-        "description": "Anggap item kerja sebagai pekerjaan, tugas, atau JTBD. Yang kami suka. Item kerja dan sub-item kerjanya biasanya merupakan tindakan berbasis waktu yang ditugaskan kepada anggota tim Anda. Tim Anda membuat, menetapkan, dan menyelesaikan item kerja untuk memindahkan proyek Anda menuju tujuannya.",
+        "title": "Buat work item dan tugaskan ke seseorang, bahkan ke diri sendiri",
+        "description": "Anggap work item sebagai pekerjaan, tugas, atau JTBD. Work item dan sub-work item biasanya berupa tugas berbatas waktu yang diberikan ke anggota tim. Tim kamu membuat, membagikan, dan menyelesaikan work item untuk membawa project ke tujuannya.",
         "primary_button": {
-          "text": "Buat item kerja pertama Anda",
+          "text": "Buat work item pertama kamu",
           "comic": {
-            "title": "Item kerja adalah blok bangunan di Plane.",
-            "description": "Mendesain ulang UI Plane, Mengganti merek perusahaan, atau Meluncurkan sistem injeksi bahan bakar baru adalah contoh item kerja yang kemungkinan besar memiliki sub-item kerja."
+            "title": "Work item adalah bagian penyusun di Plane.",
+            "description": "Mendesain ulang UI Plane, rebranding perusahaan, atau meluncurkan sistem injeksi bahan bakar baru adalah contoh work item yang kemungkinan punya sub-work item."
           }
         }
       },
       "no_archived_issues": {
-        "title": "Belum ada item kerja yang diarsipkan",
-        "description": "Secara manual atau melalui otomatisasi, Anda dapat mengarsipkan item kerja yang telah selesai atau dibatalkan. Temukan di sini setelah diarsipkan.",
+        "title": "Belum ada work item yang diarsipkan",
+        "description": "Secara manual atau lewat otomatisasi, kamu bisa mengarsipkan work item yang sudah selesai atau dibatalkan. Setelah diarsipkan, work item muncul di sini.",
         "primary_button": {
-          "text": "Tetapkan otomatisasi"
+          "text": "Atur otomatisasi"
         }
       },
       "issues_empty_filter": {
-        "title": "Tidak ada item kerja ditemukan yang cocok dengan filter yang diterapkan",
+        "title": "Tidak ada work item yang cocok dengan filter",
         "secondary_button": {
-          "text": "Bersihkan semua filter"
+          "text": "Hapus semua filter"
         }
       }
     }
   },
   "project_module": {
-    "add_module": "Tambah Modul",
-    "update_module": "Perbarui Modul",
-    "create_module": "Buat Modul",
-    "archive_module": "Arsipkan Modul",
-    "restore_module": "Pulihkan Modul",
-    "delete_module": "Hapus modul",
+    "add_module": "Tambah module",
+    "update_module": "Perbarui module",
+    "create_module": "Buat module",
+    "archive_module": "Arsipkan module",
+    "restore_module": "Pulihkan module",
+    "delete_module": "Hapus module",
     "empty_state": {
       "general": {
-        "title": "Peta tonggak proyek Anda ke Modul dan lacak pekerjaan terakumulasi dengan mudah.",
-        "description": "Sekelompok item kerja yang tergolong dalam induk yang logis dan hierarkis membentuk satu modul. Anggap saja mereka sebagai cara untuk melacak pekerjaan berdasarkan tonggak proyek. Mereka memiliki periode dan tenggat waktu sendiri serta analitik untuk membantu Anda melihat seberapa dekat atau jauh Anda dari tonggak tersebut.",
+        "title": "Petakan milestone project ke Module dan lacak seluruh pekerjaannya dengan mudah.",
+        "description": "Sekumpulan work item di bawah satu induk yang logis dan berhierarki membentuk module. Anggap module sebagai cara melacak pekerjaan berdasarkan milestone project. Module punya periode dan tenggat sendiri, plus analitik untuk melihat seberapa dekat kamu dengan milestone.",
         "primary_button": {
-          "text": "Buat modul pertama Anda",
+          "text": "Buat module pertama kamu",
           "comic": {
-            "title": "Modul membantu mengelompokkan pekerjaan menurut hierarki.",
-            "description": "Modul kereta, modul sasis, dan modul gudang adalah contoh bagus dari pengelompokan ini."
+            "title": "Module membantu mengelompokkan pekerjaan berdasarkan hierarki.",
+            "description": "Module keranjang, module sasis, dan module gudang adalah contoh pengelompokan ini."
           }
         }
       },
       "no_issues": {
-        "title": "Tidak ada item kerja dalam modul",
-        "description": "Buat atau tambahkan item kerja yang ingin Anda capai sebagai bagian dari modul ini",
+        "title": "Belum ada work item di module ini",
+        "description": "Buat atau tambahkan work item yang ingin kamu selesaikan dalam module ini",
         "primary_button": {
-          "text": "Buat item kerja baru"
+          "text": "Buat work item baru"
         },
         "secondary_button": {
-          "text": "Tambahkan item kerja yang ada"
+          "text": "Tambah work item yang sudah ada"
         }
       },
       "archived": {
-        "title": "Belum ada Modul yang diarsipkan",
-        "description": "Untuk membersihkan proyek Anda, arsipkan modul yang telah selesai atau dibatalkan. Temukan di sini setelah diarsipkan."
+        "title": "Belum ada module yang diarsipkan",
+        "description": "Rapikan project dengan mengarsipkan module yang sudah selesai atau dibatalkan. Setelah diarsipkan, module muncul di sini."
       },
       "sidebar": {
-        "in_active": "Modul ini belum aktif.",
+        "in_active": "Module ini belum aktif.",
         "invalid_date": "Tanggal tidak valid. Silakan masukkan tanggal yang valid."
       }
     },
     "quick_actions": {
-      "archive_module": "Arsipkan modul",
-      "archive_module_description": "Hanya modul yang telah diselesaikan atau dibatalkan\n yang dapat diarsipkan.",
-      "delete_module": "Hapus modul"
+      "archive_module": "Arsipkan module",
+      "archive_module_description": "Hanya module yang sudah selesai atau dibatalkan\n yang bisa diarsipkan.",
+      "delete_module": "Hapus module"
     },
     "toast": {
       "copy": {
-        "success": "Tautan modul disalin ke clipboard"
+        "success": "Tautan module disalin ke clipboard"
       },
       "delete": {
-        "success": "Modul berhasil dihapus",
-        "error": "Gagal menghapus modul"
+        "success": "Module berhasil dihapus",
+        "error": "Gagal menghapus module"
       }
     }
   },
   "project_page": {
     "empty_state": {
       "general": {
-        "title": "Tulis catatan, dokumen, atau seluruh basis pengetahuan. Dapatkan Galileo, asisten AI Plane, untuk membantu Anda memulai",
-        "description": "Halaman adalah ruang pemikiran di Plane. Catat notul rapat, format dengan mudah, sertakan item kerja, tata letak menggunakan perpustakaan komponen, dan simpan semua di dalam konteks proyek Anda. Untuk menyelesaikan dokumen dengan cepat, panggil Galileo, AI Plane, dengan pintasan atau dengan mengklik tombol.",
+        "title": "Tulis catatan, dokumen, atau basis pengetahuan lengkap. Minta bantuan Galileo, asisten AI Plane, untuk memulai",
+        "description": "Pages adalah tempat menuangkan pikiran di Plane. Tulis notulen rapat, format dengan mudah, sematkan work item, susun dengan pustaka komponen, dan simpan semuanya dalam konteks project kamu. Biar dokumen cepat selesai, panggil Galileo, AI Plane, lewat pintasan atau satu klik.",
         "primary_button": {
-          "text": "Buat halaman pertama Anda"
+          "text": "Buat page pertama kamu"
         }
       },
       "private": {
-        "title": "Belum ada halaman pribadi",
-        "description": "Simpan pemikiran pribadi Anda di sini. Ketika Anda sudah siap untuk berbagi, tim hanya seklik jarak.",
+        "title": "Belum ada page pribadi",
+        "description": "Simpan pemikiran pribadi kamu di sini. Kalau sudah siap dibagikan, tim cuma sejauh satu klik.",
         "primary_button": {
-          "text": "Buat halaman pertama Anda"
+          "text": "Buat page pertama kamu"
         }
       },
       "public": {
-        "title": "Belum ada halaman publik",
-        "description": "Lihat halaman yang dibagikan dengan semua orang di proyek Anda tepat di sini.",
+        "title": "Belum ada page publik",
+        "description": "Page yang dibagikan ke semua orang di project kamu muncul di sini.",
         "primary_button": {
-          "text": "Buat halaman pertama Anda"
+          "text": "Buat page pertama kamu"
         }
       },
       "archived": {
-        "title": "Belum ada halaman yang diarsipkan",
-        "description": "Arsipkan halaman yang tidak ada dalam radar Anda. Akses di sini saat diperlukan."
+        "title": "Belum ada page yang diarsipkan",
+        "description": "Arsipkan page yang sudah tidak kamu pantau. Akses di sini kapan pun dibutuhkan."
       }
     }
   },
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Intake tidak diaktifkan untuk proyek ini.",
-        "description": "Intake membantu Anda mengelola permintaan yang masuk ke proyek Anda dan menambahkannya sebagai item kerja dalam alur kerja Anda. Aktifkan intake dari pengaturan proyek untuk mengelola permintaan.",
+        "title": "Intake belum diaktifkan untuk project ini.",
+        "description": "Intake membantu kamu mengelola permintaan yang masuk ke project dan menjadikannya work item di alur kerja. Aktifkan Intake di pengaturan project untuk mengelola permintaan.",
         "primary_button": {
           "text": "Kelola fitur"
         }
       },
       "cycle": {
-        "title": "Siklus tidak diaktifkan untuk proyek ini.",
-        "description": "Pecah pekerjaan menjadi bagian yang dibatasi waktu, kerjakan mundur dari tenggat waktu proyek Anda untuk menetapkan tanggal, dan buat kemajuan nyata sebagai tim. Aktifkan fitur siklus untuk proyek Anda agar dapat mulai menggunakannya.",
+        "title": "Cycle belum diaktifkan untuk project ini.",
+        "description": "Pecah pekerjaan ke dalam periode berbatas waktu, hitung mundur dari tenggat project untuk menentukan tanggal, dan raih progres nyata sebagai tim. Aktifkan fitur Cycle di project kamu untuk mulai memakainya.",
         "primary_button": {
           "text": "Kelola fitur"
         }
       },
       "module": {
-        "title": "Modul tidak diaktifkan untuk proyek ini.",
-        "description": "Modul adalah blok bangunan dari proyek Anda. Aktifkan modul dari pengaturan proyek untuk mulai menggunakannya.",
+        "title": "Module belum diaktifkan untuk project ini.",
+        "description": "Module adalah bagian penyusun project kamu. Aktifkan Module di pengaturan project untuk mulai memakainya.",
         "primary_button": {
           "text": "Kelola fitur"
         }
       },
       "page": {
-        "title": "Halaman tidak diaktifkan untuk proyek ini.",
-        "description": "Halaman adalah blok bangunan dari proyek Anda. Aktifkan halaman dari pengaturan proyek untuk mulai menggunakannya.",
+        "title": "Pages belum diaktifkan untuk project ini.",
+        "description": "Pages adalah bagian penyusun project kamu. Aktifkan Pages di pengaturan project untuk mulai memakainya.",
         "primary_button": {
           "text": "Kelola fitur"
         }
       },
       "view": {
-        "title": "Tampilan tidak diaktifkan untuk proyek ini.",
-        "description": "Tampilan adalah blok bangunan dari proyek Anda. Aktifkan tampilan dari pengaturan proyek untuk mulai menggunakannya.",
+        "title": "Views belum diaktifkan untuk project ini.",
+        "description": "Views adalah bagian penyusun project kamu. Aktifkan Views di pengaturan project untuk mulai memakainya.",
         "primary_button": {
           "text": "Kelola fitur"
         }
@@ -340,7 +340,7 @@
     "status": {
       "backlog": "Backlog",
       "planned": "Direncanakan",
-      "in_progress": "Dalam Proses",
+      "in_progress": "Sedang berlangsung",
       "paused": "Dijeda",
       "completed": "Selesai",
       "cancelled": "Dibatalkan"
@@ -348,13 +348,13 @@
     "layout": {
       "list": "Tata letak daftar",
       "board": "Tata letak galeri",
-      "timeline": "Tata letak garis waktu"
+      "timeline": "Tata letak linimasa"
     },
     "order_by": {
       "name": "Nama",
-      "progress": "Kemajuan",
-      "issues": "Jumlah item kerja",
-      "due_date": "Tanggal jatuh tempo",
+      "progress": "Progres",
+      "issues": "Jumlah work item",
+      "due_date": "Tenggat",
       "created_at": "Tanggal dibuat",
       "manual": "Manual"
     }
@@ -392,7 +392,7 @@
           "complete": "Impor Selesai"
         },
         "message": {
-          "success": "Berhasil mengimpor {count} anggota ke proyek.",
+          "success": "Berhasil mengimpor {count} anggota ke project.",
           "no_imports": "Tidak ada anggota baru yang diimpor dari file CSV."
         },
         "stats": {

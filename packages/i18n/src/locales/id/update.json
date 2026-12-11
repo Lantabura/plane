@@ -6,10 +6,10 @@
       "comments": "{count, plural, one{# komentar} other{# komentar}}"
     },
     "add_update": "Tambahkan update",
-    "add_update_placeholder": "Tambahkan update Anda di sini",
+    "add_update_placeholder": "Tulis update kamu di sini",
     "empty": {
       "title": "Belum ada update",
-      "description": "Anda dapat melihat update di sini."
+      "description": "Update akan muncul di sini."
     },
     "reaction": {
       "create": {
@@ -45,7 +45,7 @@
     },
     "delete": {
       "title": "Hapus update",
-      "confirmation": "Apakah Anda yakin ingin menghapus update ini? Aksi ini tidak dapat dibatalkan.",
+      "confirmation": "Yakin ingin menghapus update ini? Tindakan ini tidak bisa dibatalkan.",
       "success": {
         "title": "Update berhasil dihapus",
         "message": "Update berhasil dihapus."
@@ -57,7 +57,7 @@
     },
     "update": {
       "success": {
-        "title": "Update berhasil diperbarui",
+        "title": "Update diperbarui",
         "message": "Update berhasil diperbarui."
       },
       "error": {
