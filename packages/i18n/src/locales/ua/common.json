@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Підписник"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "Опис змінено. Автор: {name}.",
+      "load_latest": "Завантажити останню версію",
+      "someone": "інший користувач"
+    }
   }
 }

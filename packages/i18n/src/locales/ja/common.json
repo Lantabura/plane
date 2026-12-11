@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "購読者"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name}が説明を変更しました。",
+      "load_latest": "最新版を読み込む",
+      "someone": "他のユーザー"
+    }
   }
 }

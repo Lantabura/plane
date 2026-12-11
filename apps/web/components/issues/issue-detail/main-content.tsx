@@ -26,6 +26,8 @@ import useReloadConfirmations from "@/hooks/use-reload-confirmation";
 import useSize from "@/hooks/use-window-size";
 // services
 import { WorkItemVersionService } from "@/services/issue";
+// lantabura: realtime sync
+import { RemoteDescriptionNotice } from "@/lantabura/realtime/description-notice";
 // local imports
 import { IssueDetailWidgets } from "../issue-detail-widgets";
 import { NameDescriptionUpdateStatus } from "../issue-update-status";
@@ -188,6 +190,8 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
             />
           </DescriptionOverflow>
         )}
+        {/* lantabura: remote description changes */}
+        <RemoteDescriptionNotice issueId={issue.id} editorRef={editorRef} isSubmitting={isSubmitting} />
 
         <div className="flex items-center justify-between gap-2">
           {currentUser && (

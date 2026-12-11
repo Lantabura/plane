@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Pelanggan"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name} mengubah deskripsi.",
+      "load_latest": "Muat versi terbaru",
+      "someone": "Seseorang"
+    }
   }
 }

@@ -33,6 +33,8 @@ import type { TSelectionHelper } from "@/hooks/use-multiple-select";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { calculateIdentifierWidth } from "../utils";
 import type { TRenderQuickActions } from "./list-view-types";
+// lantabura: realtime sync
+import { getRemoteHighlightClass } from "@/lantabura/realtime/highlight";
 
 interface IssueBlockProps {
   issueId: string;
@@ -198,7 +200,8 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
             "bg-layer-1": isCurrentBlockDragging,
             "md:flex-row md:items-center": isSidebarCollapsed,
             "lg:flex-row lg:items-center": !isSidebarCollapsed,
-          }
+          },
+          getRemoteHighlightClass(issueId) // lantabura:
         )}
         onDragStart={() => {
           if (!isDraggingAllowed) {

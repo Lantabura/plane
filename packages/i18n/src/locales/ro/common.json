@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Abonat"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name} a modificat descrierea.",
+      "load_latest": "Încarcă ultima versiune",
+      "someone": "Cineva"
+    }
   }
 }

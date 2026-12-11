@@ -179,6 +179,7 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
             ref={readOnlyEditorRef}
             id={comment.id}
             initialValue={comment.comment_html ?? ""}
+            value={comment.comment_html ?? ""} // lantabura: show remote edits
             workspaceId={workspaceId}
             workspaceSlug={workspaceSlug}
             containerClassName="p-0!"

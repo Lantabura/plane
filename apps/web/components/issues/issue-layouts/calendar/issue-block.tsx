@@ -28,6 +28,8 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import { WorkItemPreviewCard } from "../../preview-card";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import type { CalendarStoreType } from "./base-calendar-root";
+// lantabura: realtime sync
+import { getRemoteHighlightClass } from "@/lantabura/realtime/highlight";
 
 type Props = {
   issue: TIssue;
@@ -124,7 +126,8 @@ export const CalendarIssueBlock = observer(
                       "border border-accent-strong bg-layer-2-hover shadow-raised-200": isDragging,
                       "hover:bg-layer-2-hover": !isDragging,
                       "border border-accent-strong hover:border-accent-strong": getIsIssuePeeked(issue.id),
-                    }
+                    },
+                    getRemoteHighlightClass(issue.id) // lantabura:
                   )}
                 >
                   <div className="flex h-full min-w-0 flex-1 items-center gap-1.5 overflow-hidden">

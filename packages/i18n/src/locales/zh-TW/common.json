@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "訂閱者"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name} 變更了描述。",
+      "load_latest": "載入最新版本",
+      "someone": "有人"
+    }
   }
 }

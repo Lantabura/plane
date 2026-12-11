@@ -1,0 +1,24 @@
+/* lantabura: short marker on cards changed by someone else (realtime sync) */
+@keyframes lantabura-remote-highlight {
+  0%,
+  40% {
+    box-shadow: inset 0 0 0 2px var(--border-color-accent-strong);
+  }
+  100% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+
+.lantabura-remote-highlight:not(tr),
+tr.lantabura-remote-highlight > td {
+  animation: lantabura-remote-highlight 1.5s ease-out;
+}
+
+/* no fading: a static marker that disappears with the class */
+@media (prefers-reduced-motion: reduce) {
+  .lantabura-remote-highlight:not(tr),
+  tr.lantabura-remote-highlight > td {
+    animation: none;
+    box-shadow: inset 0 0 0 2px var(--border-color-accent-strong);
+  }
+}

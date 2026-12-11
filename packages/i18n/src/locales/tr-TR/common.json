@@ -906,5 +906,12 @@
     "properties": {
       "subscriber": "Abone"
     }
+  },
+  "lantabura": {
+    "realtime": {
+      "description_changed_by": "{name} açıklamayı değiştirdi.",
+      "load_latest": "En son sürümü yükle",
+      "someone": "Biri"
+    }
   }
 }
