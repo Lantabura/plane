@@ -1,0 +1,64 @@
+--- compose.current.yml
++++ compose.yml
+@@ -49,7 +49,8 @@
+   LIVE_SERVER_SECRET_KEY: $SERVICE_PASSWORD_64_LIVESECRET
+ services:
+   proxy:
+-    image: 'makeplane/plane-proxy:${APP_RELEASE:-v1.4.3}'
++    # lantabura: official proxy plus apps/proxy/Caddyfile.ce (lantabura/docker/proxy.Dockerfile).
++    image: 'ghcr.io/lantabura/plane-proxy:v1.5.1-lb.1'
+     environment:
+       - SERVICE_URL_PLANE
+       - 'APP_DOMAIN=${SERVICE_URL_PLANE}'
+@@ -59,10 +60,6 @@
+     volumes:
+       - 'proxy_config:/config'
+       - 'proxy_data:/data'
+-      -
+-        type: bind
+-        source: ./proxy/Caddyfile
+-        target: /etc/caddy/Caddyfile
+     depends_on:
+       - web
+       - api
+@@ -79,12 +76,8 @@
+       timeout: 10s
+       retries: 15
+   web:
+-    image: 'makeplane/plane-frontend:${APP_RELEASE:-v1.4.3}'
+-    volumes:
+-      -
+-        type: bind
+-        source: ./web/Caddyfile
+-        target: /etc/caddy/Caddyfile
++    # lantabura: web built from this fork; its Caddyfile is inside the image.
++    image: 'ghcr.io/lantabura/plane-web:v1.5.1-lb.1'
+     depends_on:
+       - api
+       - worker
+@@ -93,6 +86,25 @@
+       interval: 2s
+       timeout: 10s
+       retries: 15
++  # lantabura: pushes change events to open tabs (apps/realtime). Reads Postgres as plane_realtime.
++  realtime:
++    image: 'ghcr.io/lantabura/plane-realtime:v1.5.1-lb.1'
++    environment:
++      DATABASE_URL: 'postgresql://plane_realtime:${REALTIME_DB_PASSWORD:?}@plane-db:5432/plane'
++      PLANE_API_URL: 'http://api:8000'
++    depends_on:
++      - plane-db
++      - api
++    healthcheck:
++      test:
++        - CMD
++        - wget
++        - '-qO-'
++        - 'http://127.0.0.1:3000/health'
++      interval: 10s
++      timeout: 5s
++      retries: 3
++      start_period: 10s
+   space:
+     image: 'makeplane/plane-space:${APP_RELEASE:-v1.4.3}'
+     depends_on:
