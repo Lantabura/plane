@@ -12,11 +12,9 @@ import {
   parseResyncEvent,
 } from "./contract";
 import type { TEntityEvent, THelloEvent, TIssueEvent, TNotificationEvent } from "./contract";
+import { backoffDelay, isTabVisible } from "./scheduler";
 
 export const REALTIME_URL = "/realtime/events";
-
-/** Own backoff, used when the browser gives up (204, 502, wrong content type). */
-export const RECONNECT_DELAYS_MS = [5_000, 10_000, 30_000, 60_000];
 
 const CLOSED = 2;
 
@@ -45,7 +43,8 @@ export class RealtimeConnection {
 
   constructor(
     private readonly handlers: TConnectionHandlers,
-    private readonly createSource: (url: string) => TEventSourceLike = (url) => new EventSource(url)
+    private readonly createSource: (url: string) => TEventSourceLike = (url) => new EventSource(url),
+    private readonly isVisible: () => boolean = isTabVisible
   ) {}
 
   start() {
@@ -97,7 +96,8 @@ export class RealtimeConnection {
       if (source.readyState !== CLOSED) return;
       source.close();
       this.source = undefined;
-      const delay = RECONNECT_DELAYS_MS[Math.min(this.attempt, RECONNECT_DELAYS_MS.length - 1)];
+      // own backoff, for when the browser gives up (204, 502, wrong content type)
+      const delay = backoffDelay(this.attempt, this.isVisible());
       this.attempt += 1;
       this.clearTimer();
       this.timer = setTimeout(() => {
