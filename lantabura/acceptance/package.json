@@ -1,0 +1,15 @@
+{
+  "name": "lantabura-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright acceptance scripts for the Lantabura fork, run against lantabura/local",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "r2": "node r2.mjs",
+    "all": "node rid.mjs && node smoke.mjs && node r2.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,0 +1,64 @@
+# Acceptance criteria
+
+What a new version of the fork must still do. The text of R1 is section 5 of
+[`lantabura/SPEC.md`](../SPEC.md), R-ID is section 6, R2 core is `v1.5.1-lb.3`. Each criterion is
+mapped to what covers it:
+
+- **script**: a Playwright script in this folder, run against the local stack (see `README.md`);
+- **unit**: a test that runs without a browser (`bun test` in `apps/realtime`, `pnpm --filter=web test`);
+- **check**: a script in `lantabura/checks`;
+- **manual**: no automation; the procedure is in the last column or in `README.md`. A manual criterion
+  needs a human (or an agent with a browser) in the upgrade run, and the report says which was done.
+
+"≤ 3 s" means: the change shows up in the other open tab within 3 s, without a reload (the scripts allow
+3.5 s to leave room for the poll interval of 1.5 s).
+
+## R1: realtime boards, peek and detail views (SPEC section 5)
+
+| #   | Criterion                                                                                                         | Covered by                                                                                                                                                 | How / what is left                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | A drags a card to another column: it moves in B, with a short highlight.                                          | script `smoke.mjs` `swimlane`, `filters`, `views`, `counts-move`, `gantt-highlight`; unit `board-sync.test.ts`, `manual-drag.test.ts`, `decisions.test.ts` | The scripts change the work item through the API (same events as a drag). The mouse drag itself and the highlight on kanban/list/spreadsheet/calendar are **manual**: drag in A, watch B.   |
+| 2   | A sets the assignee to B: B's badge/inbox update; C with the peek open sees the new assignee and the activity.    | script `r2.mjs` `5` (assignee avatar on the card); unit `apps/realtime/tests/grouping.test.ts`, `recipients.test.ts`                                       | Peek of C and B's inbox are **manual**.                                                                                                                                                     |
+| 3   | A creates/edits/deletes a comment: B's open peek follows; B's in-progress comment/description text is never lost. | unit `description.test.ts`, `decisions.test.ts`                                                                                                            | The editor behaviour (typing in B while A saves) is **manual**: type in B's description, save in A, B keeps the text and shows the "Load latest" notice.                                    |
+| 4   | A creates/deletes/archives a work item: it appears/disappears in B.                                               | script `smoke.mjs` `counts-delete`, `counts-move`; unit `counts-sync.test.ts`, `change-source.test.ts`                                                     | Create and archive are **manual**.                                                                                                                                                          |
+| 5   | Label, priority, dates, cycle, module changes: card and peek in B follow; cycle/module pages add/remove the card. | script `smoke.mjs` `filters`, `views`, `calendar`, `gantt-update`; `r2.mjs` `3a`, `4a`                                                                     | Peek and the cycle/module pages are **manual**.                                                                                                                                             |
+| 6   | Links, attachments, reactions, relations, sub-work items update in B's peek.                                      | unit `apps/realtime/tests/topics.test.ts`; check `topics.ts` (every activity field is mapped to a topic)                                                   | Peek refresh is **manual**: add a link/attachment/reaction/relation in A.                                                                                                                   |
+| 7   | A reads a notification on device 1: the badge on A's device 2 decreases.                                          | unit `apps/realtime/tests/recipients.test.ts`, `apps/web/lantabura/realtime/decisions.test.ts` (`staleNotificationIds`)                                    | **Manual**: two sessions of A.                                                                                                                                                              |
+| 8   | `realtime` stopped: Plane works normally; started again: B catches up without reload.                             | none                                                                                                                                                       | **Manual**: `dc stop realtime`, change something in A, reload B (it shows the change), `dc start realtime`, change again, B follows without reload. `dc` as in `lantabura/local/README.md`. |
+| 9   | Own changes never make a card jump back or flicker.                                                               | unit `local-writes.test.ts`, `decisions.test.ts`                                                                                                           | Drag a card in A repeatedly: it must not bounce. **Manual**.                                                                                                                                |
+
+Other R1 behaviour the scripts cover (not numbered in the SPEC): active filters and saved views follow
+changes (`filters`, `views`), sub-grouped boards (`swimlane`), the Gantt layout incl. holding remote changes
+while a bar is dragged (`gantt-*`), a guest sees the board and follows changes (`guest`), column counts of
+pages that are not loaded (`counts-*`), and no console errors in B (`smoke-console`).
+
+## R-ID: Indonesian (SPEC section 6)
+
+| Criterion                                                                                                              | Covered by                                                 | How / what is left                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id/*.json` has exactly the keys of `en` (values only were changed).                                                   | check `locales.ts`; `pnpm --filter=@plane/i18n sync:check` | Run both after every merge.                                                                                                                  |
+| Placeholders, ICU plurals and tags intact.                                                                             | check `locales.ts` (placeholder warnings); `sync:check`    | Read each warning.                                                                                                                           |
+| Glossary and register ("kamu"; Work item, Cycle, Module, ... kept in English; Penanggung jawab, Tenggat, Status, ...). | script `rid.mjs` (spot check of the UI)                    | New upstream keys are translated with `.claude/skills/translate/SKILL.md` and `lantabura/R-ID.md`; read the new strings. **Manual** review.  |
+| A profile with language `en` is shown in Indonesian; the language dropdown reads Indonesian.                           | script `rid.mjs`                                           |                                                                                                                                              |
+| Signed-out pages (no stored language) start in Indonesian.                                                             | script `rid.mjs`                                           |                                                                                                                                              |
+| `lantabura/sql/set-language-id.sql` still matches `profiles.language`.                                                 | check `grants.ts` does not cover it                        | **Manual** on a restored dump: the table `profiles` and the column `language` exist (`grep -n "language" apps/api/plane/db/models/user.py`). |
+
+## R2 core: project entities (`v1.5.1-lb.3`)
+
+| #   | Criterion                                                                                                                               | Covered by                                                                                                   |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 1   | New state, with a card moved into it: the column and the card appear in B.                                                              | script `r2.mjs` `1`; unit `r2-scenario.test.ts`                                                              |
+| 2   | State rename, color, order, delete of an empty state follow in B.                                                                       | script `r2.mjs` `2`; unit `entity-sync.test.ts`, `entity-stores.test.ts`                                     |
+| 3   | New label on a card shows its chip; on a board grouped by label the new column and the card appear.                                     | script `r2.mjs` `3a`, `3b`                                                                                   |
+| 4   | New cycle and module appear on the card and in B's dropdowns.                                                                           | script `r2.mjs` `4a`, `4b`                                                                                   |
+| 5   | A new project member, assigned to a work item, shows on B's card.                                                                       | script `r2.mjs` `5`                                                                                          |
+| 6   | Safety net: a work item that names an id the store does not know makes the tab refetch that list (also when the entity event was lost). | unit `entity-sync.test.ts` ("safety net"), `r2-scenario.test.ts`                                             |
+| 7   | Settings > States and Labels follow create / rename / delete.                                                                           | script `r2.mjs` `7a`, `7b`                                                                                   |
+| 8   | Ten rapid changes of one kind cost at most 1-2 GET requests in B.                                                                       | script `r2.mjs` `8-state`, `8-label`, `8-cycle`, `8-module`; unit `entity-sync.test.ts` ("ten rapid events") |
+| -   | No console errors in B during all of it.                                                                                                | script `r2.mjs` `8-console`                                                                                  |
+
+## Failing criterion
+
+A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work
+around it, ask the user. If upstream now ships the behaviour itself, that is an "overlap with upstream
+features" decision (also the user's), compared against these criteria.
