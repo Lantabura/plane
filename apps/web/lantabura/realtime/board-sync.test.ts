@@ -62,11 +62,13 @@ const setup = (issues: TIssue[], grouped: Record<string, string[]>, counts: Reco
     showSubIssues: true,
     me: "me",
     highlight,
-  };
+  } as Parameters<typeof applyBoardResults>[0];
   const apply = (id: string, results: TIssue[], scope = {}) =>
     applyBoardResults({ ...context, scope }, [{ issueId: id, actors: new Set(["other"]), deferred: false }], results);
+  const applied: TIssue[] = [];
+  context.onApplied = (entry: TIssue) => applied.push(entry);
 
-  return { grouped, groupedIssueCount, issuesMap, highlight, apply, context };
+  return { grouped, groupedIssueCount, issuesMap, highlight, apply, context, applied };
 };
 
 describe("applyBoardResults", () => {
@@ -150,5 +152,75 @@ describe("applyBoardResults", () => {
       [issue("a", { parent_id: "p" })]
     );
     expect(board.grouped.todo).toEqual([]);
+  });
+
+  it("hands every applied work item to the reference check", () => {
+    const board = setup([issue("a")], { todo: ["a"] });
+    board.apply("a", [issue("a", { state_id: "qa" })]);
+    expect(board.applied.map((entry) => entry.state_id)).toEqual(["qa"]);
+  });
+});
+
+describe("applyBoardResults: group counts when pages are not loaded", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // 3 of 40 loaded in todo
+  const partial = () =>
+    setup(
+      [issue("b", { sort_order: 1 }), issue("c", { state_id: "done", sort_order: 1 })],
+      { todo: ["b"], done: ["c"] },
+      {
+        todo: 40,
+        done: 10,
+      }
+    );
+
+  it("asks the server to recount when a work item that is not loaded was removed", () => {
+    const board = partial();
+    expect(board.apply("zzz", [])).toBe(true);
+    // nothing can be patched: the old group of that work item is unknown
+    expect(board.groupedIssueCount).toMatchObject({ todo: 40, done: 10 });
+  });
+
+  it("asks for a recount when an old work item of another page moves into a loaded column", () => {
+    const board = partial();
+    expect(board.apply("far", [issue("far", { state_id: "done", sort_order: 0 })])).toBe(true);
+  });
+
+  it("asks for a recount when an old work item of an unloaded page lands on a page not loaded either", () => {
+    const board = partial();
+    expect(board.apply("far", [issue("far", { state_id: "done", sort_order: 99 })])).toBe(true);
+    expect(board.grouped.done).toEqual(["c"]);
+  });
+
+  it("does not, when the whole board is loaded", () => {
+    const board = setup([issue("b")], { todo: ["b"] });
+    expect(board.apply("zzz", [])).toBe(false);
+  });
+
+  it("does not, for a card that is loaded: both counts are patched exactly", () => {
+    const board = partial();
+    expect(board.apply("b", [issue("b", { state_id: "done", sort_order: 5 })])).toBe(false);
+    expect(board.groupedIssueCount).toMatchObject({ todo: 39, done: 11 });
+    expect(board.apply("b", [])).toBe(false);
+    expect(board.groupedIssueCount).toMatchObject({ done: 10 });
+  });
+
+  it("does not, for a new work item", () => {
+    const board = partial();
+    expect(board.apply("n", [issue("n", { created_at: new Date().toISOString() })])).toBe(false);
+    expect(board.groupedIssueCount.todo).toBe(41);
+  });
+
+  it("does not, when a work item that is not loaded changed in a way that keeps its group", () => {
+    const board = partial();
+    // known before (peek, another list) and in the same column
+    board.issuesMap.far = issue("far", { sort_order: 99 });
+    expect(board.apply("far", [issue("far", { sort_order: 99, priority: "high" })])).toBe(false);
   });
 });

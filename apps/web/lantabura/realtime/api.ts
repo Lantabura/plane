@@ -5,8 +5,11 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TIssue } from "@plane/types";
+import type { TIssue, TIssuesResponse } from "@plane/types";
 import { APIService } from "@/services/api.service";
+import { CycleService } from "@/services/cycle.service";
+import { IssueService } from "@/services/issue";
+import { ModuleService } from "@/services/module.service";
 
 class RealtimeIssueService extends APIService {
   constructor() {
@@ -41,3 +44,25 @@ class RealtimeIssueService extends APIService {
 }
 
 export const realtimeIssueService = new RealtimeIssueService();
+
+const issueService = new IssueService();
+
+/**
+ * The board's own query reduced to one work item per group: every group's total comes with it. `params`
+ * are the filter params of the board (`getFilterParams`).
+ */
+export const fetchGroupCounts = (
+  workspaceSlug: string,
+  projectId: string,
+  params: Parameters<IssueService["getIssues"]>[2]
+): Promise<TIssuesResponse> =>
+  issueService.getIssues(workspaceSlug, projectId, { ...params, per_page: "1", cursor: "1:0:0" });
+
+const cycleService = new CycleService();
+const moduleService = new ModuleService();
+
+/** The project's cycles and modules, fetched without the stores (see `fetchThroughStore`). */
+export const listServer = {
+  getCycles: (workspaceSlug: string, projectId: string) => cycleService.getCyclesWithParams(workspaceSlug, projectId),
+  getModules: (workspaceSlug: string, projectId: string) => moduleService.getModules(workspaceSlug, projectId),
+};

@@ -87,6 +87,31 @@ export const diffPaths = (actual: TPath[], target: TPath[]) => {
   };
 };
 
+/** Is part of the board still on the server? True when some list holds fewer ids than its count says. */
+export const isPartiallyLoaded = (
+  grouped: object | undefined,
+  /** count of the list at `[group]` or `[group, subGroup]`, as the store has it */
+  countAt: (path: TPath) => number | undefined
+) => {
+  const isShort = (path: TPath, ids: unknown) => Array.isArray(ids) && (countAt(path) ?? 0) > ids.length;
+  return Object.entries(grouped ?? {}).some(([groupId, value]) =>
+    Array.isArray(value)
+      ? isShort([groupId], value)
+      : Object.entries((value ?? {}) as Record<string, unknown>).some(([subGroupId, ids]) =>
+          isShort([groupId, subGroupId], ids)
+        )
+  );
+};
+
+/**
+ * Counts from a fresh request win. A group the response leaves out has no work items left. Keys follow
+ * `groupedIssueCount` of the store.
+ */
+export const mergeCounts = (current: Record<string, number>, fresh: Record<string, number>) => ({
+  ...Object.fromEntries(Object.keys(current).map((key) => [key, 0])),
+  ...fresh,
+});
+
 /** A card that sorts behind everything loaded of a partly loaded list belongs to a page not fetched yet. */
 export const belongsToLaterPage = (
   sortedWithCandidate: readonly string[],
