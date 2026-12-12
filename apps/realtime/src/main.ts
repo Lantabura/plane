@@ -21,13 +21,14 @@ function positiveInteger(name: string, fallback: number): number {
 const port = positiveInteger("PORT", 3000);
 const pollMs = positiveInteger("POLL_MS", 1500);
 const sessionRecheckMs = positiveInteger("SESSION_RECHECK_MS", 300_000);
+const slowPollMs = positiveInteger("SLOW_POLL_MS", 500);
 const apiUrl = process.env.PLANE_API_URL || "http://api:8000";
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("DATABASE_URL is required");
 
 const database = createDatabase(databaseUrl);
 const parents = new ParentIndex();
-const source = new PollingChangeSource(parents.preload(database, database.parents), { pollMs });
+const source = new PollingChangeSource(parents.preload(database, database.parents), { pollMs, slowPollMs });
 const membership = new MembershipCache((userId) => database.accessFor(userId));
 const hub = new Hub(membership);
 

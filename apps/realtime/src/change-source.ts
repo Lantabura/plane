@@ -6,6 +6,7 @@
 
 /* oxlint-disable no-await-in-loop -- polls run one after another */
 
+import { PollStats, SlowPollWarning } from "./poll-stats";
 import type { ChangeRow } from "./types";
 
 /** Where changes come from. Replace the implementation (for example with CDC) without touching events. */
@@ -69,17 +70,25 @@ export type PollingOptions = {
   overlapMs?: number;
   timeoutMs?: number;
   clock?: () => number;
+  /** Monotonic milliseconds, used to time polls. */
+  timer?: () => number;
+  /** A poll slower than this logs a warning, at most once a minute. */
+  slowPollMs?: number;
+  warn?: (message: string) => void;
 };
 
 export class PollingChangeSource implements ChangeSource {
   lastPollOk = 0;
   lastPollError = "";
+  readonly stats = new PollStats();
 
   private readonly reader: ChangeReader;
   private readonly pollMs: number;
   private readonly overlapMs: number;
   private readonly timeoutMs: number;
   private readonly clock: () => number;
+  private readonly timer: () => number;
+  private readonly slow: SlowPollWarning;
   private watermark: Watermark | null = null;
   private healthyAt: number;
   private onBatch: (rows: ChangeRow[]) => void | Promise<void> = () => {};
@@ -91,6 +100,8 @@ export class PollingChangeSource implements ChangeSource {
     this.overlapMs = options.overlapMs ?? 5000;
     this.timeoutMs = options.timeoutMs ?? 10_000;
     this.clock = options.clock ?? Date.now;
+    this.timer = options.timer ?? (() => performance.now());
+    this.slow = new SlowPollWarning(options.slowPollMs ?? 500, options.warn ?? console.warn, this.clock);
     this.healthyAt = this.clock();
   }
 
@@ -111,8 +122,32 @@ export class PollingChangeSource implements ChangeSource {
     }
   }
 
-  /** One poll. Never throws. */
+  /** Milliseconds, to a tenth. */
+  get lastPollMs(): number {
+    return round(this.stats.last);
+  }
+
+  get avgPollMs(): number {
+    return round(this.stats.average);
+  }
+
+  get maxPollMs(): number {
+    return round(this.stats.max);
+  }
+
+  /** One poll, timed. Never throws. */
   async tick(): Promise<void> {
+    const startedAt = this.timer();
+    try {
+      await this.poll();
+    } finally {
+      const duration = this.timer() - startedAt;
+      this.stats.record(duration);
+      this.slow.check(duration);
+    }
+  }
+
+  private async poll(): Promise<void> {
     let fresh: ChangeRow[];
     try {
       fresh = await withTimeout(this.read(), this.timeoutMs);
@@ -149,6 +184,8 @@ export class PollingChangeSource implements ChangeSource {
     return this.watermark.accept(rows, nowUs);
   }
 }
+
+const round = (ms: number) => Math.round(ms * 10) / 10;
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {

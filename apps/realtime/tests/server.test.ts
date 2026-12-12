@@ -62,7 +62,7 @@ describe("HTTP", () => {
     workspaces: new Set(["w1"]),
   }));
   const hub = new Hub(membership);
-  const status = { lastPollOk: Date.now() };
+  const status = { lastPollOk: Date.now(), lastPollMs: 12.3, avgPollMs: 8.5, maxPollMs: 95 };
   const server = startServer({
     port: 0,
     pollMs: 1500,
@@ -79,7 +79,14 @@ describe("HTTP", () => {
     const healthy = await fetch(url("/realtime/health"));
     expect(healthy.status).toBe(200);
     // no error text: the endpoint is public
-    expect(await healthy.json()).toEqual({ ok: true, clients: 0, lastPollOk: status.lastPollOk });
+    expect(await healthy.json()).toEqual({
+      ok: true,
+      clients: 0,
+      lastPollOk: status.lastPollOk,
+      lastPollMs: 12.3,
+      avgPollMs: 8.5,
+      maxPollMs: 95,
+    });
     status.lastPollOk = 0;
     expect((await fetch(url("/health"))).status).toBe(503);
   });

@@ -17,7 +17,7 @@ export type ServerDependencies = {
   authenticate: Authenticate;
   membership: MembershipCache;
   hub: Hub;
-  status: { lastPollOk: number };
+  status: { lastPollOk: number; lastPollMs?: number; avgPollMs?: number; maxPollMs?: number };
   pingMs?: number;
   /** How often an open stream's session is checked again. 0 turns it off. */
   sessionRecheckMs?: number;
@@ -37,7 +37,15 @@ export function startServer(deps: ServerDependencies): Server<undefined> {
   // Public through the proxy, so it never carries error texts. Those go to the log.
   function health(): Response {
     const ok = Date.now() - status.lastPollOk < staleAfterMs;
-    return Response.json({ ok, clients: hub.size, lastPollOk: status.lastPollOk }, { status: ok ? 200 : 503 });
+    const body = {
+      ok,
+      clients: hub.size,
+      lastPollOk: status.lastPollOk,
+      lastPollMs: status.lastPollMs,
+      avgPollMs: status.avgPollMs,
+      maxPollMs: status.maxPollMs,
+    };
+    return Response.json(body, { status: ok ? 200 : 503 });
   }
 
   async function events(request: Request, server: Server<undefined>): Promise<Response> {
