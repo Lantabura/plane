@@ -20,6 +20,7 @@ function positiveInteger(name: string, fallback: number): number {
 
 const port = positiveInteger("PORT", 3000);
 const pollMs = positiveInteger("POLL_MS", 1500);
+const sessionRecheckMs = positiveInteger("SESSION_RECHECK_MS", 300_000);
 const apiUrl = process.env.PLANE_API_URL || "http://api:8000";
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("DATABASE_URL is required");
@@ -37,6 +38,7 @@ const server = startServer({
   membership,
   hub,
   status: source,
+  sessionRecheckMs,
 });
 source.start(
   (rows) => hub.publish(parents.annotate(rows)),
