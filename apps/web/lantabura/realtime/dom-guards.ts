@@ -6,6 +6,7 @@
 
 // Things the user is in the middle of doing, which remote data must not disturb.
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { isAnyManualDrag, isManuallyDragging, onManualDragEnd } from "./manual-drag";
 
 // the title autosaves 1.5 s after the last key press
 const TITLE_SETTLE_MS = 2_000;
@@ -24,21 +25,25 @@ export const watchTitleInput = () => {
   };
 };
 
-/** Cards of the board layouts carry the work item id as drag data. */
+/** Cards of the board layouts carry the work item id as drag data; Gantt bars report through `manual-drag`. */
 export const watchDrag = (onDragEnd: () => void) => {
   const dragged = new Set<unknown>();
-  const dispose = monitorForElements({
+  const stopMonitor = monitorForElements({
     onDragStart: ({ source }) => dragged.add(source.data.id),
     onDrop: () => {
       dragged.clear();
       onDragEnd();
     },
   });
+  const stopManual = onManualDragEnd(onDragEnd);
 
   return {
-    isDragging: (issueId: string) => dragged.has(issueId),
-    isAnyDragging: () => dragged.size > 0,
-    dispose,
+    isDragging: (issueId: string) => dragged.has(issueId) || isManuallyDragging(issueId),
+    isAnyDragging: () => dragged.size > 0 || isAnyManualDrag(),
+    dispose: () => {
+      stopMonitor();
+      stopManual();
+    },
   };
 };
 

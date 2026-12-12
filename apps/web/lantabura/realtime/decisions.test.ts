@@ -14,7 +14,9 @@ import {
   diffPaths,
   findPaths,
   hasCardChange,
+  isPartiallyLoaded,
   matchesScope,
+  mergeCounts,
   reconcileIds,
   shouldHighlight,
   staleNotificationIds,
@@ -162,5 +164,27 @@ describe("board catch-up", () => {
   it("splits ids into requests", () => {
     expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
     expect(chunk([], 2)).toEqual([]);
+  });
+});
+
+describe("group counts", () => {
+  const counts: Record<string, number> = { todo: 40, done: 1, todo_high: 3 };
+  const countAt = ([group, sub]: string[]) => counts[sub ? `${group}_${sub}` : group];
+
+  it("knows when the board holds only some pages", () => {
+    expect(isPartiallyLoaded({ todo: ["a"], done: ["b"] }, countAt)).toBe(true);
+    expect(isPartiallyLoaded({ todo: Array.from({ length: 40 }, () => "x"), done: ["b"] }, countAt)).toBe(false);
+    expect(isPartiallyLoaded({ todo: { high: ["a"] } }, countAt)).toBe(true);
+    expect(isPartiallyLoaded({ todo: { high: ["a", "b", "c"] } }, countAt)).toBe(false);
+    expect(isPartiallyLoaded(undefined, countAt)).toBe(false);
+  });
+
+  it("takes the fresh counts and zeroes groups the response left out", () => {
+    expect(mergeCounts({ all: 5, todo: 3, done: 2, done_high: 2 }, { all: 3, todo: 3 })).toEqual({
+      all: 3,
+      todo: 3,
+      done: 0,
+      done_high: 0,
+    });
   });
 });

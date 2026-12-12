@@ -28,7 +28,7 @@ class FakeSource implements TEventSourceLike {
   }
 }
 
-const setup = () => {
+const setup = (isVisible = () => false) => {
   const sources: FakeSource[] = [];
   const handlers = {
     onHello: vi.fn(),
@@ -37,11 +37,15 @@ const setup = () => {
     onEntity: vi.fn(),
     onCatchUp: vi.fn(),
   } satisfies TConnectionHandlers;
-  const connection = new RealtimeConnection(handlers, () => {
-    const source = new FakeSource();
-    sources.push(source);
-    return source;
-  });
+  const connection = new RealtimeConnection(
+    handlers,
+    () => {
+      const source = new FakeSource();
+      sources.push(source);
+      return source;
+    },
+    isVisible
+  );
   connection.start();
   return { connection, handlers, sources, last: () => sources[sources.length - 1] };
 };
@@ -72,7 +76,7 @@ describe("RealtimeConnection", () => {
     expect(handlers.onCatchUp.mock.calls).toEqual([["reconnect"], ["gap"]]);
   });
 
-  it("backs off 5, 10, 30, 60 s when the server refuses, then starts over", () => {
+  it("backs off 5, 10, 30, 60 s in a hidden tab when the server refuses, then starts over", () => {
     const { sources, last, handlers } = setup();
     for (const delay of [5_000, 10_000, 30_000, 60_000, 60_000]) {
       const count = sources.length;
@@ -90,6 +94,35 @@ describe("RealtimeConnection", () => {
     const count = sources.length;
     last().fail(2);
     vi.advanceTimersByTime(5_000);
+    expect(sources).toHaveLength(count + 1);
+  });
+
+  it("never waits more than 15 s while the tab is visible", () => {
+    const { sources, last } = setup(() => true);
+    for (const delay of [5_000, 10_000, 15_000, 15_000, 15_000]) {
+      const count = sources.length;
+      last().fail(2);
+      vi.advanceTimersByTime(delay - 1);
+      expect(sources).toHaveLength(count);
+      vi.advanceTimersByTime(1);
+      expect(sources).toHaveLength(count + 1);
+    }
+  });
+
+  it("applies the cap that fits the tab at the time of each failure", () => {
+    let visible = true;
+    const { sources, last } = setup(() => visible);
+    last().fail(2);
+    vi.advanceTimersByTime(5_000);
+    last().fail(2);
+    vi.advanceTimersByTime(10_000);
+    // third failure: 30 s as a hidden tab, 15 s as a visible one
+    visible = false;
+    const count = sources.length;
+    last().fail(2);
+    vi.advanceTimersByTime(29_999);
+    expect(sources).toHaveLength(count);
+    vi.advanceTimersByTime(1);
     expect(sources).toHaveLength(count + 1);
   });
 

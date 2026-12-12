@@ -5,7 +5,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createCoalescer, SyncScheduler } from "./scheduler";
+import { backoffDelay, createCoalescer, SyncScheduler } from "./scheduler";
 import type { TSyncItem, TSyncRequest } from "./scheduler";
 
 const request = (issueId: string, extra: Partial<TSyncRequest> = {}): TSyncRequest => ({
@@ -161,5 +161,23 @@ describe("createCoalescer", () => {
     expect(run).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(1);
     expect(run).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("backoffDelay", () => {
+  it("climbs 5, 10, 15 s and stays at 15 s while the tab is visible", () => {
+    expect([0, 1, 2, 3, 4, 20].map((attempt) => backoffDelay(attempt, true))).toEqual([
+      5_000, 10_000, 15_000, 15_000, 15_000, 15_000,
+    ]);
+  });
+
+  it("climbs 5, 10, 30, 60 s and stays at 60 s while it is hidden", () => {
+    expect([0, 1, 2, 3, 4, 20].map((attempt) => backoffDelay(attempt, false))).toEqual([
+      5_000, 10_000, 30_000, 60_000, 60_000, 60_000,
+    ]);
+  });
+
+  it("treats a negative attempt as the first", () => {
+    expect(backoffDelay(-1, true)).toBe(5_000);
   });
 });

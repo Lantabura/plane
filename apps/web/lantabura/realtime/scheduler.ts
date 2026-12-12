@@ -10,6 +10,21 @@ export const DEBOUNCE_MS = 300;
 export const MIN_INTERVAL_MS = 1_000;
 export const LOCAL_WRITE_HOLD_MS = 4_000;
 
+/** Waits between attempts after a failure (reconnect, board catch-up): 5, 10, 30, 60 s ... */
+export const BACKOFF_STEPS_MS = [5_000, 10_000, 30_000, 60_000];
+/** A visible tab is being looked at, so it never waits longer than this. A hidden one may wait a minute. */
+export const BACKOFF_CAP_VISIBLE_MS = 15_000;
+export const BACKOFF_CAP_HIDDEN_MS = 60_000;
+
+/** @param attempt 0 for the first retry */
+export const backoffDelay = (attempt: number, isVisible: boolean) =>
+  Math.min(
+    BACKOFF_STEPS_MS[Math.min(Math.max(attempt, 0), BACKOFF_STEPS_MS.length - 1)],
+    isVisible ? BACKOFF_CAP_VISIBLE_MS : BACKOFF_CAP_HIDDEN_MS
+  );
+
+export const isTabVisible = () => typeof document === "undefined" || document.visibilityState !== "hidden";
+
 export type TSyncRequest = {
   issueId: string;
   workspaceId: string;

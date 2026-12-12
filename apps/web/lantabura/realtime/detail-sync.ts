@@ -62,6 +62,8 @@ export type TDetailContext = {
   isFresh: (item: TSyncItem, since: number) => boolean;
   /** drops a remote title while the user is editing one */
   protectTitle: (item: TSyncItem, server: TIssue) => TIssue;
+  /** called with every work item that was stored, to check the ids it refers to */
+  onApplied?: (issue: TIssue) => void;
 };
 
 const mergeIssue = (context: TDetailContext, item: TSyncItem, server: TIssue, since: number) => {
@@ -70,6 +72,7 @@ const mergeIssue = (context: TDetailContext, item: TSyncItem, server: TIssue, si
   // the description has its own path, which never overwrites a busy editor
   const { description_html: _description, ...fields } = context.protectTitle(item, server);
   issues.addIssue([fields as TIssue]);
+  context.onApplied?.(fields as TIssue);
 
   const parentId = fields.parent_id;
   if (parentId && !issues.issuesMap[parentId]) {
