@@ -1,0 +1,29 @@
+fork_owned:
+  - lantabura/
+  - LANTABURA.md
+touchpoints:
+  - file: src/a.ts
+    markers: 2
+    feature: R1
+    purpose: p
+    assumes: ["x"]
+    verify: v
+  - glob: locales/**/*.json
+    markers: 0
+    feature: R-ID
+    signal: false
+    purpose: p
+    assumes: ["x"]
+    verify: v
+  - file: src/gone.ts
+    markers: 1
+    feature: infra
+    purpose: p
+    assumes: ["x"]
+    verify: v
+dependencies:
+  - file: src/store.ts
+    feature: R2
+    used_by: lantabura/x.ts
+    symbols: [foo, barMap]
+    purpose: p

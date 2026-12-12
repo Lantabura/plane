@@ -1,0 +1,364 @@
+# Manifest of every edit the Lantabura fork makes to an UPSTREAM Plane file.
+#
+# Read by lantabura/checks/touchpoints.ts and by the upgrade skill
+# (.agents/skills/lantabura-plane-upgrade/SKILL.md). Keep it in the same commit as the edit it
+# describes: `bun run lantabura/checks/touchpoints.ts` fails when the two disagree.
+#
+# Entry fields
+#   file      repo path (or `glob` for a group of files)
+#   markers   number of LINES that contain the text `lantabura:` in that file today
+#             (JSON, lockfiles and package.json cannot hold comments: 0)
+#   purpose   what the edit does, in one sentence
+#   assumes   the upstream names the edit relies on (components, hooks, props, store methods,
+#             Caddy directives). If upstream renames or removes one, the touchpoint must be ported.
+#   verify    how to check the touchpoint after an upstream change
+#   feature   R1 (realtime), R-ID (Indonesian), R2 (project entities), infra
+#
+# `dependencies` lists upstream files that fork code only READS (no edit, so no marker). The check
+# fails when the file or one of its `symbols` is gone, because the fork then breaks silently.
+#
+# `fork_owned` are paths that belong to the fork. They may contain the text `lantabura:` freely.
+
+fork_owned:
+  - apps/realtime/
+  - apps/web/lantabura/
+  - lantabura/
+  - LANTABURA.md
+  - .github/workflows/lantabura-tests.yml
+  - .agents/skills/lantabura-plane-upgrade/
+  - .claude/skills/lantabura-plane-upgrade/
+
+touchpoints:
+  # ---------------------------------------------------------------- infra
+  - file: .gitignore
+    markers: 1
+    feature: infra
+    purpose: Re-include lantabura/scripts/, which an upstream `scripts/` rule would hide from git.
+    assumes:
+      - "a rule that ignores `scripts/` (upstream .gitignore)"
+    verify: "`git check-ignore -v lantabura/scripts/build-images.sh` prints nothing."
+
+  - file: apps/proxy/Caddyfile.ce
+    markers: 2
+    feature: infra
+    purpose: Put the Cloudflare visitor IP into X-Forwarded-For, and route /realtime/* to the realtime service without buffering (SSE).
+    assumes:
+      - "snippet `(plane_proxy)` that holds `request_body`, the `reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000` lines and the final `reverse_proxy /* web:3000`"
+      - "env `{$FILE_SIZE_LIMIT}`, `{$BUCKET_NAME}`"
+      - "service names `web`, `plane-minio` (our `realtime:3000` sits next to them)"
+    verify: >-
+      Diff against upstream (`git diff <old>..<new> -- apps/proxy/Caddyfile.ce`); the `/realtime/*` route
+      must stay before `reverse_proxy /* web:3000`. Local stack: `curl -s -o /dev/null -w '%{http_code}' localhost:8080/realtime/events` is 204, and `lantabura/reference/proxy.Caddyfile.live` still matches what production runs.
+
+  - file: apps/web/caddy/Caddyfile
+    markers: 2
+    feature: infra
+    purpose: Exempt /assets/* from the per-IP rate limit and give hashed assets a one-year immutable Cache-Control.
+    assumes:
+      - "`rate_limit { zone static { key {client_ip} events 300 ... } }` block in the site block"
+      - "`root * /usr/share/caddy/html` and an SPA `try_files` fallback to index.html"
+      - "matcher syntax `rate_limit @matcher { ... }` (caddy-ratelimit plugin) in the web image"
+    verify: >-
+      Diff against upstream. Local stack: `curl -sI localhost:8080/assets/<hash>.js | grep -i cache-control`
+      shows `max-age=31536000, immutable`, and a page load (~300 asset requests) answers no 429.
+
+  # ---------------------------------------------------------------- R1: realtime
+  - file: apps/web/app/(all)/[workspaceSlug]/layout.tsx
+    markers: 2
+    feature: R1
+    purpose: Mount <RealtimeProvider /> once for every workspace route.
+    assumes:
+      - "default export `WorkspaceLayout` rendering `WorkspaceContentWrapper` > `GlobalModals` + `<Outlet />`"
+      - "the app-wide MobX `StoreContext` provider sits above this layout (RealtimeProvider reads it)"
+      - "route param `workspaceSlug`"
+    verify: "Open a board: DevTools shows one `/realtime/events` request per tab and it stays open."
+
+  - file: apps/web/store/issue/issue.store.ts
+    markers: 2
+    feature: R1
+    purpose: Record own optimistic writes so the realtime echo of them is deferred (no flicker, no card jumping back).
+    assumes:
+      - "class `IssueStore.updateIssue(issueId, issue: Partial<TIssue>)` is the single place where local edits enter `issuesMap`"
+      - "`issuesMap` observable keyed by issue id"
+    verify: "Unit tests `pnpm --filter=web test` (local-writes.test.ts); acceptance R1 item 9 (own change never jumps back)."
+
+  - file: apps/web/components/comments/card/display.tsx
+    markers: 1
+    feature: R1
+    purpose: Pass `value` to the comment editor so a remote edit of a comment shows up.
+    assumes:
+      - "`CommentCardDisplay` renders `<LiteTextEditor ... initialValue={comment.comment_html} />`"
+      - "the editor accepts a controlled `value` prop (packages/editor)"
+    verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text."
+
+  - file: apps/web/components/gantt-chart/blocks/block.tsx
+    markers: 2
+    feature: R1
+    purpose: Hold remote changes while a Gantt bar is being dragged.
+    assumes:
+      - "`GanttChartBlock` calls `useGanttResizable(...)` and gets `{ isMoving, handleBlockDrag }`"
+      - "prop `blockId`"
+    verify: "`pnpm --filter=web check:types`; acceptance script `lantabura/acceptance/smoke.mjs` check `gantt-hold`."
+
+  - file: apps/web/components/issues/issue-detail/main-content.tsx
+    markers: 2
+    feature: R1
+    purpose: Show the notice "X changed the description. Load latest" in the work item detail page.
+    assumes:
+      - "`IssueMainContent` has `editorRef`, `isSubmitting` and `issue.id` in scope, right below the `DescriptionOverflow` description editor"
+    verify: "Acceptance R1 item 3 (description never overwritten while typing; notice offers the latest)."
+
+  - file: apps/web/components/issues/peek-overview/issue-detail.tsx
+    markers: 2
+    feature: R1
+    purpose: Same description notice in the peek overview.
+    assumes:
+      - "`PeekOverviewIssueDetails` has `editorRef`, `isSubmitting` and `issue.id` in scope, right below `DescriptionOverflow`"
+    verify: "Acceptance R1 items 2 and 3 with the peek open."
+
+  - file: apps/web/components/issues/issue-layouts/kanban/block.tsx
+    markers: 2
+    feature: R1
+    purpose: Highlight a card changed by someone else (`getRemoteHighlightClass`).
+    assumes:
+      - "`KanbanIssueBlock` builds the card `className` with `cn(...)` and has `issueId` in scope"
+    verify: "Acceptance R1 item 1: drag in A, B's card moves and flashes."
+
+  - file: apps/web/components/issues/issue-layouts/list/block.tsx
+    markers: 2
+    feature: R1
+    purpose: Same highlight on list rows.
+    assumes:
+      - "`IssueBlock` builds the row `className` with `cn(...)` and has `issueId` in scope"
+    verify: "List layout: change a work item in A, B's row flashes."
+
+  - file: apps/web/components/issues/issue-layouts/spreadsheet/issue-row.tsx
+    markers: 3
+    feature: R1
+    purpose: Same highlight on spreadsheet rows; silence two upstream lint warnings that the pre-commit hook rejects in a touched file.
+    assumes:
+      - "`SpreadsheetIssueRow` passes `classNames={cn(...)}` to the row wrapper and has `issueId` in scope"
+      - "`IssueRowDetails` still has a clickable div with the `oxlint-disable-next-line` comment placed above it"
+    verify: "Spreadsheet layout: row flashes on a remote change. `pnpm check:lint` has no new warning in this file."
+
+  - file: apps/web/components/issues/issue-layouts/calendar/issue-block.tsx
+    markers: 2
+    feature: R1
+    purpose: Same highlight on calendar cards.
+    assumes:
+      - "`CalendarIssueBlock` builds the card `className` with `cn(..., { ... })` and has `issue.id`"
+    verify: "`smoke.mjs` check `calendar`: a card moves to its new day; the highlight shows."
+
+  - file: apps/web/components/issues/issue-layouts/gantt/blocks.tsx
+    markers: 4
+    feature: R1
+    purpose: Highlight on Gantt bars and sidebar names; import `cn`; silence one upstream lint warning.
+    assumes:
+      - "`IssueGanttBlock` and `IssueGanttSidebarBlock` each have `issueId` in scope and a plain string `className`"
+      - "`cn` is exported by @plane/utils next to `findTotalDaysInRange`, `generateWorkItemLink`"
+      - "unused local `duration` still exists (the oxlint-disable line is above it)"
+    verify: "`smoke.mjs` checks `gantt-visible`, `gantt-update`, `gantt-highlight`."
+
+  - file: apps/web/vitest.config.ts
+    markers: 1
+    feature: infra
+    purpose: Separate vitest config that runs only the fork's own tests (`lantabura/**/*.test.ts`); new file, no upstream equivalent.
+    assumes:
+      - "`vitest` in the pnpm catalog and `vitest/config` export `defineConfig`"
+      - "`apps/web` has no vitest.config.ts of its own upstream (otherwise this file collides)"
+    verify: "`pnpm --filter=web test` passes."
+
+  - file: apps/web/package.json
+    markers: 0
+    feature: infra
+    purpose: "Script `test` (`vitest run`) and devDependency `vitest` (catalog:). JSON cannot hold a comment."
+    assumes:
+      - "script `fix:format` is the last script (a merge conflict here is trivial)"
+      - "devDependency block ends with `vite-tsconfig-paths`"
+      - "`vitest` exists in pnpm-workspace.yaml `catalog`"
+    verify: "`git diff <tag> -- apps/web/package.json` shows only those two additions; `pnpm --filter=web test` passes."
+
+  - file: pnpm-lock.yaml
+    markers: 0
+    feature: infra
+    purpose: Lock entry for the `vitest` devDependency of apps/web. Generated.
+    assumes:
+      - "pnpm lockfile format of upstream"
+    verify: "On a merge conflict take the upstream lockfile and run `pnpm install --lockfile-only`; `pnpm install --frozen-lockfile` must pass."
+
+  # ---------------------------------------------------------------- R-ID: Indonesian
+  - file: apps/web/store/user/profile.store.ts
+    markers: 3
+    feature: R-ID
+    purpose: Apply `toDisplayLanguage(profile.language)`, so the backend default `en` is shown as Indonesian.
+    assumes:
+      - "`ProfileStore.fetchUserProfile` and `updateUserProfile` call `setLanguage(<profile language>)` from @plane/i18n"
+      - "type `TLanguage` exported by @plane/i18n (the import was removed by this edit)"
+    verify: "Log in with a profile whose language is `en`: the UI is Indonesian. Unit tests `pnpm --filter=web test`."
+
+  - file: apps/web/components/settings/profile/content/pages/preferences/language-and-timezone-list.tsx
+    markers: 2
+    feature: R-ID
+    purpose: The language dropdown shows the same (display) language as the UI.
+    assumes:
+      - "`ProfileSettingsLanguageAndTimezonePreferencesList` renders a select with `options={SUPPORTED_LANGUAGES}` and `value={profile?.language ?? null}`"
+    verify: "Settings > Preferences: with an `en` profile the dropdown reads Indonesian."
+
+  - file: packages/i18n/src/core/instance.ts
+    markers: 1
+    feature: R-ID
+    purpose: Signed-out pages (no stored language) start in Indonesian.
+    assumes:
+      - "`const initialLng = ... localStorage.getItem(LANGUAGE_STORAGE_KEY) || FALLBACK_LANGUAGE` in `i18nInstance.init`"
+      - "`FALLBACK_LANGUAGE` stays `en` (fallback for missing keys)"
+    verify: "Private window on the login page shows Indonesian."
+
+  - glob: packages/i18n/src/locales/**/*.json
+    markers: 0
+    feature: R-ID
+    signal: false # upstream touches the locale files in every release; conflicts there are not a porting signal
+    purpose: >-
+      (1) every locale gets the namespace `lantabura.realtime` in common.json (3 keys:
+      description_changed_by, load_latest, someone); (2) `id/*.json` values rewritten (terminology
+      "kamu", glossary in lantabura/R-ID.md). JSON cannot hold a comment.
+    assumes:
+      - "namespace file `common.json` exists in every locale (the new `lantabura` object is its last key)"
+      - "same key set in every locale (`pnpm --filter=@plane/i18n sync:check`)"
+    verify: >-
+      `bun run lantabura/checks/locales.ts`; `pnpm --filter=@plane/i18n sync:check`; `git diff <tag> -- packages/i18n/src/locales/en`
+      shows only `lantabura.realtime`. New upstream en keys need Indonesian text (translate skill, "kamu").
+
+  # ---------------------------------------------------------------- docs / agents
+  - file: AGENTS.md
+    markers: 1
+    feature: infra
+    purpose: Section that points agents to the upgrade skill (HTML comment marker).
+    assumes:
+      - "AGENTS.md exists at the repo root and is read by coding agents"
+    verify: "The section `Upgrading the Lantabura fork` is still present after the merge."
+
+# Upstream files and symbols the fork's code READS. No edit, no marker.
+dependencies:
+  - file: apps/web/store/root.store.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/engine.ts, notification-sync.ts, detail-sync.ts, entity-stores.ts
+    symbols: [workspaceRoot, memberRoot, workspaceNotification, router, issue]
+    purpose: The fork reaches every store through `rootStore.<name>`.
+
+  - file: apps/web/store/issue/root.store.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/engine.ts, detail-sync.ts
+    symbols: [projectIssues, projectIssuesFilter, cycleIssues, moduleIssues, projectViewIssues, issueDetail]
+    purpose: Board stores that engine.ts refreshes, and the detail store tree.
+
+  - file: apps/web/store/issue/issue.store.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/board-sync.ts, description.ts
+    symbols: [issuesMap, updateIssue, IIssueStore]
+    purpose: Work item map that receives remote changes.
+
+  - file: apps/web/store/issue/helpers/base-issues.store.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/board-sync.ts, counts-sync.ts, engine.ts
+    symbols:
+      - groupedIssueIds
+      - groupedIssueCount
+      - issuesSortWithOrderBy
+      - accumulateIssueUpdates
+      - updateIssueCount
+      - getArrayStringArray
+      - getGroupIssueCount
+      - processIssueResponse
+      - EIssueGroupedAction
+      - BaseIssuesStore
+    purpose: Column / lane placement and counts of the kanban, list and calendar boards. A rewrite of this store is a porting signal.
+
+  - file: apps/web/store/state.store.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [fetchedMap, stateMap, fetchProjectStates]
+    purpose: R2 refetches a project's states when a state changes.
+
+  - file: apps/web/store/label.store.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [fetchedMap, labelMap, fetchProjectLabels]
+    purpose: R2 refetches a project's labels.
+
+  - file: apps/web/store/cycle.store.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [fetchedMap, cycleMap, fetchAllCycles]
+    purpose: R2 refetches a project's cycles.
+
+  - file: apps/web/store/module.store.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [fetchedMap, moduleMap, fetchModules]
+    purpose: R2 refetches a project's modules.
+
+  - file: apps/web/store/member/index.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [memberMap, workspace, project]
+    purpose: R2 refreshes project members and the member map.
+
+  - file: apps/web/store/member/workspace/workspace-member.store.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [fetchWorkspaceMembers]
+    purpose: R2 loads workspace members that a new project member refers to.
+
+  - file: apps/web/store/notifications/workspace-notifications.store.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/notification-sync.ts
+    symbols: [WorkspaceNotificationStore]
+    purpose: Notification badge and list refresh.
+
+  - file: apps/web/services/issue/issue.service.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/api.ts, detail-sync.ts (imported through services/issue/index.ts)
+    symbols: [IssueService]
+    purpose: Reload of one work item.
+
+  - file: apps/web/services/issue/issue_comment.service.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/detail-sync.ts
+    symbols: [IssueCommentService]
+    purpose: Reload of comments.
+
+  - file: apps/web/services/issue/issue_attachment.service.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/detail-sync.ts
+    symbols: [IssueAttachmentService]
+    purpose: Reload of attachments.
+
+  - file: apps/web/services/cycle.service.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/api.ts
+    symbols: [CycleService]
+    purpose: Cycle list reload.
+
+  - file: apps/web/services/module.service.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/api.ts
+    symbols: [ModuleService]
+    purpose: Module list reload.
+
+  - file: apps/web/services/api.service.ts
+    feature: R1
+    used_by: apps/web/lantabura/realtime/api.ts
+    symbols: [APIService]
+    purpose: Base class of the fork's own API calls (same cookie and base URL as the app).
+
+  - file: apps/web/lib/store-context.tsx
+    feature: R1
+    used_by: apps/web/lantabura/realtime/use-realtime.ts, provider.tsx
+    symbols: [StoreContext, rootStore]
+    purpose: How the provider gets the MobX root store.
+
+  - file: apps/web/hooks/store/use-member.ts
+    feature: R2
+    used_by: apps/web/lantabura/realtime/provider.tsx
+    symbols: [useMember]
+    purpose: Current member data for recipients and own-change detection.

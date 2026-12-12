@@ -57,3 +57,10 @@ Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the
 ## Pull requests
 
 Open PRs against `preview`. New `.py`, `.ts` and `.tsx` files need the `COPYRIGHT.txt` header (checked in CI, see `COPYRIGHT_CHECK.md`).
+
+## Upgrading the Lantabura fork
+
+<!-- lantabura: pointer to the fork's upgrade skill -->
+
+To upgrade this fork to a newer upstream Plane release, read and follow
+`.agents/skills/lantabura-plane-upgrade/SKILL.md`. Overview: `LANTABURA.md`, "Upgrade to a newer Plane".
