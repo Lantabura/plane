@@ -91,10 +91,15 @@ privileges.
 ### 2.3 Auth and recipients
 
 - `GET /realtime/events`: resolve user via `GET ${PLANE_API_URL}/api/users/me/` with the request
-  cookie (cache 60 s per cookie, do not cache transport errors). Not logged in → `204`.
+  cookie (cache 60 s per cookie, do not cache transport errors). Not logged in → `204`. An open
+  stream is checked again every `SESSION_RECHECK_MS` (5 min, jittered): a refused session closes the
+  stream, an unreachable API or a 5xx keeps it.
 - Recipients:
   - `issue` and `entity` events with a `project_id`: active project members (refresh the
     membership cache every 60 s, and immediately when a `project_members` change concerns that user).
+    Re-adding a removed member leaves `updated_at` alone, so a per-project checksum of the live
+    `project_members` rows is compared on every poll as well; a changed project is treated like a
+    changed row for each of its members.
   - `notification`: only `receiver_id`.
   - `workspace` events (for example `projects` created/deleted): active workspace members.
 
@@ -138,7 +143,8 @@ data: {"v":1,"reason":"<text>"}
 - `resync` is sent when the server cannot guarantee completeness (watermark gap after a DB error
   longer than the overlap window, or after startup if needed). The client then does a full catch-up.
 - Keep sending `: ping` comments every 20 s (Cloudflare idle limit 100 s), `retry: 5000`.
-- `/realtime/health` → `{ok, clients, lastPollOk}`, 200/503. It is public, so error texts are only logged.
+- `/realtime/health` → `{ok, clients, lastPollOk, lastPollMs, avgPollMs, maxPollMs}`, 200/503. It is
+  public, so error texts are only logged.
 - `/realtime/client.js` is **not** served anymore (return 404). The old injection is removed.
 
 ### 2.5 Tests
