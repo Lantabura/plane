@@ -49,9 +49,11 @@ seeded project. The acceptance criteria and the Playwright scripts that run agai
 
 ## Deploy
 
-[`lantabura/deploy/RUNBOOK.md`](lantabura/deploy/RUNBOOK.md): back up, grant, swap the compose of the
-existing Coolify service, verify, roll back. Treat the server as production, and take a `pg_dump`
-before every deploy.
+[`lantabura/deploy/RUNBOOK.md`](lantabura/deploy/RUNBOOK.md): every `lb.<N>` release, from the laptop (test the
+images locally, push the branch, the images and the git tag `v1.5.1-lb.<N>`) to the server (the scripts in
+`lantabura/deploy/release/`: back up, pull, swap the three tags, restart, verify, roll back). Treat the server as
+production; every push and every server step needs the user's OK. The first deploy and the pending cleanup:
+[`lantabura/deploy/first-deploy-lb1.md`](lantabura/deploy/first-deploy-lb1.md).
 
 ## Upgrade to a newer Plane
 

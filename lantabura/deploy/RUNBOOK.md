@@ -1,103 +1,103 @@
-# Deploy runbook: Plane fork `v1.5.1-lb.1` (realtime)
+# Release runbook: Plane fork `v1.5.1-lb.<N>`
 
-Treat the server as production. This replaces the images of `web` and `proxy`, adds `realtime`, and
-keeps the same Coolify service (`rq9vi9ymq7vqo6yl7iq2qv2g`, service id 6), so every volume stays.
+How a new fork release (`lb.<N>`) goes from the laptop to the staging server, the way `lb.2` and `lb.3` were
+shipped. Treat the server as production. A release replaces only the three `ghcr.io/lantabura` images
+(`plane-web`, `plane-proxy`, `plane-realtime`) of the existing Coolify service (`rq9vi9ymq7vqo6yl7iq2qv2g`,
+service id 6), so every volume stays. The backend, workers, `space`, `admin` and `live` keep the official
+`makeplane/*:${APP_RELEASE}` images (`APP_RELEASE=v1.5.1` in the Coolify environment of the service).
 
-| File                  | What it is                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------- |
-| `compose.current.yml` | Exact copy of the compose live on 2026-12-11 (it holds no literal secrets). Rollback. |
-| `compose.yml`         | The new compose.                                                                      |
-| `compose.diff`        | Old → new.                                                                            |
+An **upgrade to a newer Plane** also changes `APP_RELEASE` and runs migrations: follow
+[`.agents/skills/lantabura-plane-upgrade/deploy.md`](../../.agents/skills/lantabura-plane-upgrade/deploy.md) on
+top of this file. The first deploy of the fork (`lb.1`: new `realtime` service, grants, password variable,
+Caddyfile binds removed) and the pending cleanup of the old resources are in
+[`first-deploy-lb1.md`](first-deploy-lb1.md).
 
-**Downtime:** Coolify recreates every container of the service, so plan for a few minutes.
+| File                  | What it is                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `compose.yml`         | The compose of the service as it should be live: its three image tags name the release. |
+| `release/`            | The server scripts of a release: `pre.sh`, `swap.sh`, `restart.sh`, `post.sh`.          |
+| `compose.current.yml` | The compose before the fork (official images, 2026-12-11). History; see `first-deploy`. |
+| `compose.diff`        | Official → fork compose.                                                                |
 
-Unless a step says "laptop", run commands on the server (`ssh lantabura-staging@192.168.1.200`)
-after setting (keep one shell session: later steps reuse these and `mounts`):
+**Permissions.** Everything under "Laptop" is free. Every push, and every step on the server, needs the user's
+explicit OK, asked per step. An earlier "go ahead" does not cover the next step.
 
-```bash
-P=rq9vi9ymq7vqo6yl7iq2qv2g
-B=/mnt/data/plane/backups   # the real path, on the separate disk (see "Backups" below)
-PLANE_URL=https://<your Plane domain>
-```
-
-## 0. Before the maintenance window
-
-1. **Laptop:** release the images from a clean tree that contains the web, realtime and infra work.
-
-   ```bash
-   lantabura/scripts/build-images.sh 1 --push
-   ```
-
-   For a later release use the next `<N>` and put it in the three image tags of `compose.yml`.
-
-2. In GitHub (organization → Packages), make `plane-web`, `plane-proxy` and `plane-realtime`
-   **public**. New GHCR packages are private, and the server is not logged in to GHCR.
-
-3. Pull the images on the server. This proves they are public and shortens the downtime.
-
-   ```bash
-   for i in web proxy realtime; do docker pull ghcr.io/lantabura/plane-$i:v1.5.1-lb.1; done
-   ```
-
-4. **Laptop:** check that nobody changed the live compose since the copy. No output means no drift.
-   If there is a diff, apply it to `compose.yml` and `compose.current.yml` before going on.
-
-   ```bash
-   ssh lantabura-staging@192.168.1.200 'docker exec coolify-db sh -c "psql -U \$POSTGRES_USER -d \$POSTGRES_DB -At -c \"select docker_compose_raw from services where id=6\""' \
-     | diff - lantabura/deploy/compose.current.yml
-   ```
-
-5. In Coolify, `APP_RELEASE` of the Plane service must be `v1.5.1`. The other services still use it.
-
-## Backups
-
-Every dump and every other file of a backup goes to **`/mnt/data/plane/backups`**, on the separate
-3.6 TB disk (`/dev/sda1`), never on the system disk. The directory belongs to `lantabura-staging`
-(mode 700), so **no `sudo` is needed** to write or delete there. `~lantabura-staging/plane-backups`
-is a symlink to it: writing through the symlink works, but commands and notes name the real path.
-
-Keep the **last 5** dumps. After a successful new dump, delete the older ones:
+Below, `N` is the new release and `M` the one running now (`N-1` unless a release was skipped):
 
 ```bash
-ls -1t "$B"/plane-*.dump | tail -n +6 | xargs -r rm --
+N=4; M=3
+TO=v1.5.1-lb.$N; FROM=v1.5.1-lb.$M
 ```
 
-When SSH is not reachable (for example the laptop is on another network), the Coolify web terminal
-(Terminal → `localhost`) runs as `root` on the server and can run the same commands. Use the real
-path there too: `~` is `/root`, not the `lantabura-staging` home. The files it creates belong to
-`root`, so run `chown lantabura-staging: "$B"/<file>` on them afterwards.
+## A. Laptop
 
-## 1. Back up
+1. **Done and green.** On the release branch (`lantabura/v1.5.1-realtime`, or a branch cut from it), the work is
+   merged and these pass: `bun test` in `apps/realtime`, `pnpm --filter=web test`, the four checks in
+   `lantabura/checks` (plus `bun test lantabura/checks`), `pnpm check`, `pnpm --filter=@plane/i18n sync:check`.
+2. **Name the release in the compose** and commit it, so the image, the compose and the git tag name one commit:
+
+   ```bash
+   sed -i "s/:$FROM'/:$TO'/" lantabura/deploy/compose.yml
+   grep -c ":$TO'" lantabura/deploy/compose.yml          # 3
+   git commit -am "chore(lantabura): compose uses the $TO images"
+   ```
+
+3. **Build locally, no push:** `lantabura/scripts/build-images.sh $N`. The labels carry the commit
+   (`org.opencontainers.image.revision`).
+4. **Test those images on the local stack** ([`lantabura/local/README.md`](../local/README.md)), with
+   `WEB_IMAGE`, `PROXY_IMAGE` and `REALTIME_IMAGE` set to the `$TO` tags, then the acceptance scripts in both
+   browsers: `cd lantabura/acceptance && BASE_URL=... ./run.sh both` (it checks the browsers first, see its
+   README). Then the manual rows of `lantabura/acceptance/CRITERIA.md` that the release touches. A `FAIL` that a
+   single repeat does not clear stops the release.
+5. **Schema check.** If `apps/realtime/sql/grants.sql` changed since the last release
+   (`git diff v1.5.1-lb.$M -- apps/realtime/sql/grants.sql`), the server needs step B.2.
+
+## B. Push (ask first)
+
+1. The branch: `git push origin lantabura/v1.5.1-realtime`. CI (`Lantabura tests`) must be green.
+2. The images: `lantabura/scripts/build-images.sh $N --push`. It needs a clean tree, builds the same commit again
+   (from the cache) and refuses a tag that already exists on GHCR, so a pushed tag never changes.
+3. The git tag, on the commit of A.2 (the one the images were built from):
+
+   ```bash
+   git tag -a $TO -m "$TO: source of the ghcr.io/lantabura/plane-{web,proxy,realtime}:$TO images"
+   git push origin refs/tags/$TO
+   ```
+
+4. The packages are public (the server is not logged in to GHCR). Anonymous check, from any machine:
+
+   ```bash
+   for p in web proxy realtime; do
+     t=$(curl -s "https://ghcr.io/token?scope=repository:lantabura/plane-$p:pull" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+     curl -s -H "Authorization: Bearer $t" https://ghcr.io/v2/lantabura/plane-$p/tags/list; echo
+   done                                                  # each list contains $TO
+   ```
+
+## C. Server (ask before each step)
+
+Run as **root** on the server: the Coolify web terminal (Terminal → `localhost`), or
+`ssh lantabura-staging@192.168.1.200` then `sudo -i`. The scripts need root because they read
+`/data/coolify` and run `tinker` in the `coolify` container. Keep one shell for the whole release.
+
+**C.0 Get the scripts** of the release tag (the repository is public):
 
 ```bash
-test -d "$B" && touch "$B/.w" && rm "$B/.w"   # the disk is mounted and writable
-STAMP=$(date +%Y%m%d-%H%M%S)
-
-# Database dump (custom format). Holds user data: keep it mode 600.
-(umask 077; docker exec plane-db-$P sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U "$POSTGRES_USER" -d plane -Fc' > "$B/plane-$STAMP.dump")
-ls -lh "$B/plane-$STAMP.dump"
-docker exec -i plane-db-$P pg_restore --list < "$B/plane-$STAMP.dump" | grep -c 'TABLE DATA'   # must be > 0
-
-# What is mounted now, and the two Caddyfiles Coolify bind-mounts today.
-mounts() {
-  for c in $(docker ps --format '{{.Names}}' | grep -- "-$P\$" | sort); do
-    docker inspect "$c" --format '{{.Name}}{{range .Mounts}} {{if .Name}}{{.Name}}{{else}}{{.Source}}{{end}}:{{.Destination}}{{end}}'
-  done
-}
-mounts > "$B/mounts-before-$STAMP.txt"
-for s in proxy web; do sudo cp /data/coolify/services/$P/$s/Caddyfile "$B/$s.Caddyfile-$STAMP"; done
+N=4; M=3; export TO=v1.5.1-lb.$N FROM=v1.5.1-lb.$M W=/root/lantabura-release
+mkdir -p $W && cd $W
+for f in common.sh pre.sh swap.sh swap.php restart.sh restart.php post.sh; do
+  curl -fsSLO https://raw.githubusercontent.com/Lantabura/plane/$TO/lantabura/deploy/release/$f
+done
 ```
 
-Stop here if the dump is empty or `pg_restore --list` fails. Then prune old dumps as described in
-"Backups" (keep 5). Only the Caddyfile copy reads from the root-owned `/data/coolify`, so it is the
-one step that needs `sudo`.
+**C.1 Back up and pull** (no downtime): `bash pre.sh`. It dumps the database to `/mnt/data/plane/backups`
+(`plane-<stamp>-pre-$TO.dump`, mode 600, checked with `pg_restore --list`), saves the mounts, the generated
+compose and the running images, stops if the running images are not `$FROM`, and pulls the three `$TO` images.
+It ends with `PRE-OK <stamp>` and lists the dumps. **Stop** if it does not print `PRE-OK`.
 
-## 2. Database grants
+The policy keeps the last 5 dumps. Deleting the older ones is its own step: show the list to the user and delete
+only what they confirm (`ls -1t /mnt/data/plane/backups/plane-*.dump | tail -n +6` are the candidates).
 
-The role `plane_realtime` already exists (the old `plane-realtime` resource uses it). The grants are
-read-only, column level, and safe to run again. The old service keeps working.
-
-**Laptop**, from the repository root:
+**C.2 Grants** (only when A.5 found a change). From the laptop, before the swap:
 
 ```bash
 for f in grants verify; do
@@ -107,118 +107,70 @@ for f in grants verify; do
 done
 ```
 
-Check the `verify.sql` output: `SELECT` only, on the columns listed in `grants.sql`, and no
-whole-table privileges or role memberships.
+Idempotent and read-only, column level. `verify.sql` must show `SELECT` only, on the columns of `grants.sql`.
+A column the live schema lacks fails the whole file (one transaction); then stop.
 
-## 3. Password variable
+**C.3 Swap the tags** (no restart yet): `bash swap.sh`. It does what saving the compose in the Coolify UI does,
+but only replaces the three `ghcr.io/lantabura/...:$FROM` tags with `$TO`, and aborts unless it finds exactly
+three of `$FROM` and none of `$TO`. Expected output: `SWAP-OK dirty=yes $TO=3`, a diff of **only the three
+image lines**, the minio bind `/mnt/data/plane/uploads:/export`, and every volume name starting with
+`rq9vi9ymq7vqo6yl7iq2qv2g_`. Any other volume name means an empty database after the restart: **do not restart**;
+run the swap back (`FROM=$TO TO=$FROM bash swap.sh`) and report.
 
-In Coolify, add `REALTIME_DB_PASSWORD` under **Plane service → Environment Variables**.
+(The UI way gives the same result: Plane service → **Edit Compose File** → change the three tags → **Save**. The
+script is preferred because it checks the counts and never touches anything else.)
 
-Use the password the role already has: it is inside `DATABASE_URL` of the `plane-realtime` resource
-(`postgresql://plane_realtime:<password>@...`). Copy it exactly as written there. Do not change the
-role's password: the old service needs it if you roll back.
-
-The compose uses `${REALTIME_DB_PASSWORD:?}`, so Docker Compose refuses to start the stack while the
-value is missing.
-
-## 4. Swap the compose
-
-1. Coolify → Plane service → **Edit Compose File** → replace everything with `compose.yml` → **Save**.
-   Saving does not restart anything.
-2. Check that a `realtime` entry now appears and that `web` and `proxy` show the `ghcr.io` images.
-3. Check the file Coolify generated **before** restarting:
-
-   ```bash
-   sudo grep -nE 'image: .*lantabura|Caddyfile|:/export|_(pgdata|redisdata|rabbitmq-data|proxy-config|proxy-data|logs-)' \
-     /data/coolify/services/$P/docker-compose.yml
-   ```
-
-   Expected: three `ghcr.io/lantabura` images, **no** `Caddyfile` line,
-   `/mnt/data/plane/uploads:/export`, and volume names starting with `rq9vi9ymq7vqo6yl7iq2qv2g_`.
-   Any other volume name means an empty database after restart: restore `compose.current.yml` instead.
-
-4. Press **Restart** (not "Pull latest images").
-
-> **Coolify file volumes.** Saving a compose does not reliably write the content of a file volume to
-> the host. Whenever a compose adds or changes one, write it before restarting:
->
-> ```bash
-> docker exec coolify php artisan tinker --execute='App\Models\LocalFileVolume::whereIn("id", [5, 6])->get()->each->saveStorageOnServer();'
-> ```
->
-> This swap only removes file volumes, so it is not needed here. It **is** needed on rollback.
-
-## 5. Verify
+**C.4 Restart:** `bash restart.sh` (the **Restart** button, not "Pull latest images"). Downtime starts: about
+30 seconds for `lb.3`. From the laptop you can watch it come back:
 
 ```bash
-docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}' | grep $P   # all healthy
-mounts | diff "$B/mounts-before-$STAMP.txt" -
-docker exec realtime-$P wget -qO- http://127.0.0.1:3000/health; echo           # "ok":true
-docker logs --tail 50 realtime-$P
-
-curl -s -o /dev/null -w '%{http_code}\n' $PLANE_URL/realtime/events      # 204 (not logged in)
-curl -s -o /dev/null -w '%{http_code}\n' $PLANE_URL/realtime/client.js   # 404
-curl -s $PLANE_URL/ | grep -c realtime/client.js                         # 0
-A=$(docker exec web-$P sh -c 'ls /usr/share/caddy/html/assets | grep "\.js$" | head -1')
-curl -sI $PLANE_URL/assets/$A | grep -i cache-control                    # max-age=31536000, immutable
+until curl -sf -m 5 https://<plane-domain>/realtime/health | grep -q '"ok":true'; do sleep 5; done
 ```
 
-The expected mount differences are only the two removed Caddyfile binds and the new `realtime`
-line. `plane-minio` may show a different anonymous volume on `/data`; Plane does not use it.
+**C.5 Verify:** `bash post.sh`. It waits until every container is healthy, then prints: the containers and
+images (`images on $TO: 3`), the mounts diff against C.1, realtime health, and error lines per service.
 
-Then in browsers:
+- Mounts: expected no difference, except the anonymous volume of `plane-minio` on `/data`, which Docker creates
+  anew with the container. Plane does not use it (minio serves `/export`, the bind on the NAS); `lb.3` showed
+  both old and new at 4 KB. Any other difference: stop and report.
+- Errors: a few `connection refused` / `502` lines from `proxy` in the first seconds, while `api` starts, are
+  normal. Anything later is not.
 
-- Log in, open an existing attachment and upload a new one (minio bind).
-- Run the acceptance list in `lantabura/SPEC.md` section 5 with two accounts.
-- DevTools → Network → `events` stays open and receives a `: ping` every 20 s (through Cloudflare).
-- `docker logs --tail 20 web-$P` shows visitors' public IPs, not a Docker address.
+Then, from the laptop:
 
-Tabs that were open before the swap still run the old `client.js`. It ignores the new event names,
-so they neither reload nor update until the user reloads once.
+```bash
+PLANE_URL=https://<plane-domain>
+curl -s -o /dev/null -w '%{http_code}\n' $PLANE_URL/                    # 200
+curl -s -o /dev/null -w '%{http_code}\n' $PLANE_URL/api/instances/      # 200
+curl -s -o /dev/null -w '%{http_code}\n' $PLANE_URL/realtime/events     # 204 (not logged in)
+```
+
+And in a browser, logged in with two accounts: the acceptance rows the release touches (board, peek, the new
+features), an attachment opens, DevTools → Network → `events` stays open and gets a `: ping` every 20 s. Tabs that
+were open before the restart run the old frontend until reloaded.
+
+**C.6 Record:** tell the user the dump file, the downtime, and the results; update `LANTABURA.md` if it names the
+running release.
 
 ## Rollback
 
-Needs no database restore: R1 changes no schema, and the extra grants are harmless to leave.
+Between two releases of the **same** Plane version (`lb.<N>` → `lb.<M>`) no database restore is needed: the fork
+changes no schema, and extra grants are harmless.
 
-**Before the cleanup below** (back to the official images):
+```bash
+FROM=v1.5.1-lb.$N TO=v1.5.1-lb.$M bash swap.sh    # same checks as C.3
+bash restart.sh
+TO=v1.5.1-lb.$M bash post.sh
+```
 
-1. Make sure the `plane-realtime` resource (service 7) is running.
-2. Coolify → Plane service → **Edit Compose File** → paste `compose.current.yml` → **Save**.
-3. Write the Caddyfiles back to the host and check them:
+Tags on GHCR are never overwritten, so this runs exactly the old build. Across Plane versions (migrations ran) a
+rollback means restoring the dump of C.1: see the upgrade skill's `deploy.md`. Restoring a dump is only for
+damaged data or a cross-version rollback; it discards everything written since the dump.
 
-   ```bash
-   docker exec coolify php artisan tinker --execute='App\Models\LocalFileVolume::whereIn("id", [5, 6])->get()->each->saveStorageOnServer();'
-   sudo sha256sum /data/coolify/services/$P/{proxy,web}/Caddyfile
-   # 66ae19155fc7f47c03c731a05ce0e1314389fbe2be7adf2eb1f2d380f5dba9e4  proxy
-   # 9cbcf761d4a2ad7a8c1b7f4a6ca13045e729fc430b0958594b0e211b6ce8d6d0  web
-   ```
+## Backups
 
-4. **Restart**, then check that boards load and `docker ps` is healthy.
-
-**A later release** (`lb.<N>` → `lb.<N-1>`): set the previous tag on the three `ghcr.io` images and
-restart. Tags are never overwritten, so this gives exactly the old build.
-
-Restoring the dump is only for damaged data, not part of a rollback. It discards everything written
-since the dump.
-
-## Cleanup (only after the new release has been stable for a few days)
-
-After this, the "official images" rollback above no longer works as written, because Coolify has lost
-the Caddyfile contents. They remain in `lantabura/reference/*.live` and in `$B`.
-
-1. Coolify → resource `plane-realtime` (service id 7) → **Delete**. Its compose only joins the Plane
-   network as `external`, so deleting it does not remove that network or any Plane volume.
-2. Confirm its file volumes (7 and 8) are gone, and that 5 and 6 are the two Caddyfiles:
-
-   ```bash
-   docker exec coolify-db sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -c "select id, fs_path, mount_path from local_file_volumes where id between 4 and 8"'
-   ```
-
-3. Delete the two Caddyfile storages. Delete any of 7 and 8 that is still listed the same way.
-   **Never delete id 4**: it is the minio uploads directory.
-
-   ```bash
-   docker exec coolify php artisan tinker --execute='App\Models\LocalFileVolume::whereIn("id", [5, 6])->where("mount_path", "/etc/caddy/Caddyfile")->get()->each->delete();'
-   ```
-
-4. Check Plane once more. Keep the dump from step 1 until you are sure.
+Every dump and every other file of a release goes to **`/mnt/data/plane/backups`**, on the separate 3.6 TB disk
+(`/dev/sda1`, the "NAS"), never on the system disk. The directory belongs to `lantabura-staging` (mode 700);
+`pre.sh` runs as root and gives its files back to `lantabura-staging`. `~lantabura-staging/plane-backups` is a
+symlink to it; commands and notes name the real path. The uploads (minio) live on the same disk, in
+`/mnt/data/plane/uploads`; they have no scheduled backup.

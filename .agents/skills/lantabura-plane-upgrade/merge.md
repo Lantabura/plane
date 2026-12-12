@@ -105,7 +105,8 @@ image tags) and `lantabura/local/README.md`. Do not change the old branch or old
 **file** only; deploying it is a server step.
 
 Leave alone what the grep also finds but describes history or an example: `lantabura/SPEC.md`,
-`lantabura/deploy/RUNBOOK.md` and `compose.diff` (they describe the `v<base>-lb.N` releases that exist),
+`lantabura/deploy/first-deploy-lb1.md` and `compose.diff` (they describe releases that exist), the example tags in
+`lantabura/deploy/RUNBOOK.md`,
 `lantabura/local/evidence/`, `lantabura/acceptance/CRITERIA.md` (`v<base>-lb.3` names a feature release),
 `lantabura/checks/README.md` and the usage comment in `touchpoints.ts` (examples). For a release candidate the
 deploy compose still gets the new tag (it is only a file on the branch); the report says "dry run, not deployable",
