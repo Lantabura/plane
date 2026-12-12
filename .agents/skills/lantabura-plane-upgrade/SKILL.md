@@ -9,7 +9,11 @@ user_invocable: true
 This repository is Plane `v<base>` plus the fork's changes: realtime sync (R1, `apps/realtime`,
 `apps/web/lantabura`), Indonesian (R-ID), project entities (R2), infra. This skill moves it to a newer
 upstream tag. It uses plain shell commands only, so any coding agent can follow it. Paths are relative to the
-repository root. `bun` is Bun 1.4.5 (`mise x bun@1.4.5 -- bun ...` when it is not on `PATH`).
+repository root. `bun` is Bun 1.4.5 (`mise x bun@1.4.5 -- bun ...` when it is not on `PATH`; a bare mise shim may
+fail with "No version is set", then put `~/.local/share/mise/installs/bun/1.4.5/bin` on `PATH`). `pnpm` is the version
+of `packageManager` in `package.json`: when `pnpm` is missing, run `corepack enable pnpm` (add
+`--install-directory ~/.local/bin` without root). Also needed: `git` >= 2.38, `docker` with compose and buildx,
+Node 22 for the acceptance scripts (`npm ci` in `lantabura/acceptance`).
 
 Read the file for the current step when you reach it (same folder):
 [merge.md](merge.md), [porting.md](porting.md), [verify.md](verify.md), [deploy.md](deploy.md), and
@@ -44,7 +48,8 @@ fetched tags.
 
 ```bash
 git status --short                       # must be clean; if not, stop and ask
-OLD_BRANCH=$(git branch --show-current)
+OLD_BRANCH=$(git branch --show-current)  # must be the fork branch to upgrade from (a `lantabura/v<base>-realtime` line, or
+                                         # a branch cut from it); on any other branch stop and ask which one it is
 BASE=$(sed -n 's/^PLANE_VERSION="\(.*\)"/\1/p' lantabura/scripts/build-images.sh)    # upstream tag the fork is on
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/makeplane/plane.git
 git fetch upstream --tags
