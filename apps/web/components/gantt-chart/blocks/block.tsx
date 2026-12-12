@@ -19,6 +19,8 @@ import { BLOCK_HEIGHT } from "../constants";
 // components
 import { ChartDraggable } from "../helpers";
 import { useGanttResizable } from "../helpers/blockResizables/use-gantt-resizable";
+// lantabura: realtime sync
+import { useHoldWhileDragging } from "@/lantabura/realtime/use-drag-hold";
 
 type Props = {
   blockId: string;
@@ -54,6 +56,7 @@ export const GanttChartBlock = observer(function GanttChartBlock(props: Props) {
   const isCurrentDependencyDragging = getIsCurrentDependencyDragging(blockId);
 
   const { isMoving, handleBlockDrag } = useGanttResizable(block, resizableRef, ganttContainerRef, updateBlockDates);
+  useHoldWhileDragging(blockId, !!isMoving); // lantabura: remote changes wait until the bar is dropped
 
   const isBlockVisibleOnChart = block?.start_date || block?.target_date;
   const isBlockComplete = block?.start_date && block?.target_date;
