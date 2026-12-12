@@ -25,7 +25,8 @@ Special cases:
   both sides changed a key; take upstream's for keys the fork never touched and for new keys. New or changed
   English text needs a new Indonesian value (step 4). The new `lantabura.realtime` object stays last in every
   `common.json`.
-- **`pnpm-lock.yaml`:** take upstream's file (`git checkout --theirs pnpm-lock.yaml`), then
+- **`pnpm-lock.yaml`:** when it merges without a conflict, keep the result: `pnpm install --frozen-lockfile` passing
+  is the test (step 2 of `verify.md`). When it conflicts, take upstream's file (`git checkout --theirs pnpm-lock.yaml`), then
   `pnpm install --lockfile-only`; the `vitest` entry of `apps/web` comes back from `apps/web/package.json`.
   `pnpm install --frozen-lockfile` must pass afterwards.
 - **`apps/web/package.json`:** keep the `test` script and the `vitest` devDependency; take everything else from upstream.
@@ -82,6 +83,12 @@ Tenggat, State = Status. Upstream's own `id` text for new keys may use the old t
 "Negara"): rewrite those too. The locale check and `sync:check` pass afterwards. A subagent may translate a
 namespace file; you review it.
 
+When upstream changed no file under `packages/i18n` (`git diff --stat $BASE..$TAG -- packages/i18n` is empty),
+there is nothing to translate: say so in the report. `locales.ts` always prints two warnings,
+`project.members_import.summary.message.success` and `workspace.members_import.summary.message.success`: English has
+`{count} member{plural}`, Indonesian has no plural suffix on purpose (R-ID). Accept exactly these two; any other
+warning is new and needs a decision.
+
 ## 5. Versions and release number
 
 Release numbering restarts with the new tag: `<tag>-lb.1`. Find every place of the old version and update it:
@@ -93,8 +100,17 @@ grep -rn "$BASE" lantabura LANTABURA.md .github --include='*' | grep -v '^lantab
 At least: `PLANE_VERSION` in `lantabura/scripts/build-images.sh`, `ARG PLANE_VERSION` in
 `lantabura/docker/proxy.Dockerfile`, the `PLANE_VERSION:-` defaults and the three `lb` image defaults in
 `lantabura/local/docker-compose.yml`, the three `ghcr.io/lantabura/plane-*:<tag>-lb.<N>` images in
-`lantabura/deploy/compose.yml`, and the version text in `LANTABURA.md` and `lantabura/local/README.md`. Do not
-change the old branch or old tags. Edit the deploy compose **file** only; deploying it is a server step.
+`lantabura/deploy/compose.yml`, and the version text in `LANTABURA.md` (lines about the current version and the
+image tags) and `lantabura/local/README.md`. Do not change the old branch or old tags. Edit the deploy compose
+**file** only; deploying it is a server step.
+
+Leave alone what the grep also finds but describes history or an example: `lantabura/SPEC.md`,
+`lantabura/deploy/RUNBOOK.md` and `compose.diff` (they describe the `v<base>-lb.N` releases that exist),
+`lantabura/local/evidence/`, `lantabura/acceptance/CRITERIA.md` (`v<base>-lb.3` names a feature release),
+`lantabura/checks/README.md` and the usage comment in `touchpoints.ts` (examples). For a release candidate the
+deploy compose still gets the new tag (it is only a file on the branch); the report says "dry run, not deployable",
+and nobody pulls it. Commit the bump (`chore(lantabura): version bump to <tag>-lb.1`) before the build:
+`build-images.sh --push` refuses a dirty tree, and the image label records the commit.
 
 ## 6. Build, then verify
 
