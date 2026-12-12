@@ -28,9 +28,14 @@ const classes = files.flatMap((f) => parseModelClasses(f, read(f)));
 const grants = parseGrants(read("apps/realtime/sql/grants.sql"));
 
 const report = newReport();
-if (grants.length === 0) report.errors.push("no GRANT statement found in apps/realtime/sql/grants.sql (parser or file changed)");
+if (grants.length === 0)
+  report.errors.push("no GRANT statement found in apps/realtime/sql/grants.sql (parser or file changed)");
 if (classes.length === 0) report.errors.push(`no model class found under ${MODELS_DIR} (parser or layout changed)`);
 report.errors.push(...checkGrants(grants, classes));
 
 const columns = grants.reduce((n, g) => n + g.columns.length, 0);
-finish("grants", `${grants.length} grants, ${columns} columns exist in the Django models (${classes.length} classes read)`, report);
+finish(
+  "grants",
+  `${grants.length} grants, ${columns} columns exist in the Django models (${classes.length} classes read)`,
+  report
+);

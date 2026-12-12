@@ -65,12 +65,19 @@ describe("parseGrepCounts", () => {
 
 describe("checkMarkers", () => {
   test("clean tree", () => {
-    const counts = new Map([["src/a.ts", 2], ["lantabura/x.ts", 9]]);
+    const counts = new Map([
+      ["src/a.ts", 2],
+      ["lantabura/x.ts", 9],
+    ]);
     const errors = checkMarkers({ ...manifest, touchpoints: manifest.touchpoints.slice(0, 2) }, counts, fs);
     expect(errors).toEqual([]);
   });
   test("wrong count, unlisted file, entry without file", () => {
-    const counts = new Map([["src/a.ts", 3], ["src/new.ts", 1], ["LANTABURA.md", 3]]);
+    const counts = new Map([
+      ["src/a.ts", 3],
+      ["src/new.ts", 1],
+      ["LANTABURA.md", 3],
+    ]);
     const errors = checkMarkers(manifest, counts, fs);
     expect(errors).toHaveLength(3);
     expect(errors.join("\n")).toContain("src/a.ts: manifest says 2");
@@ -79,12 +86,13 @@ describe("checkMarkers", () => {
   });
 });
 
+const readFoo = () => "export const foo = 1;";
+
 describe("checkDependencies", () => {
   test("missing symbol and missing file", () => {
-    const read = () => "export const foo = 1;";
-    const errors = checkDependencies(manifest, fs, read);
+    const errors = checkDependencies(manifest, fs, readFoo);
     expect(errors).toEqual(['dependency src/store.ts: symbol "barMap" not found (used by lantabura/x.ts)']);
-    const none = checkDependencies(manifest, { ...fs, exists: () => false }, read);
+    const none = checkDependencies(manifest, { ...fs, exists: () => false }, readFoo);
     expect(none[0]).toContain("is gone");
   });
 });
@@ -99,7 +107,11 @@ describe("upstream impact", () => {
   });
   test("changed, deleted and renamed entries; the glob entry is not counted", () => {
     const changes = parseNameStatus("M\tsrc/a.ts\nM\tlocales/en/common.json\nD\tsrc/gone.ts\n");
-    const impact = upstreamImpact(manifest, changes, { ...fs, tracked: [...tracked, "src/gone.ts"], exists: () => true });
+    const impact = upstreamImpact(manifest, changes, {
+      ...fs,
+      tracked: [...tracked, "src/gone.ts"],
+      exists: () => true,
+    });
     expect(impact.results.map((r) => r.state)).toEqual(["changed", "changed", "deleted"]);
     expect(impact.total).toBe(2);
     expect(impact.affected).toBe(2);

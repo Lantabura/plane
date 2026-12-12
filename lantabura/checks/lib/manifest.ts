@@ -52,7 +52,8 @@ export function parseManifest(text: string): Manifest {
       if ((t.file === undefined) === (t.glob === undefined)) problems.push(`${where}: give exactly one of file, glob`);
       if (typeof t.markers !== "number" || !Number.isInteger(t.markers) || t.markers < 0)
         problems.push(`${where}: markers must be a non-negative integer`);
-      if (!FEATURES.includes(t.feature as Feature)) problems.push(`${where}: feature must be one of ${FEATURES.join(", ")}`);
+      if (!FEATURES.includes(t.feature as Feature))
+        problems.push(`${where}: feature must be one of ${FEATURES.join(", ")}`);
       for (const f of ["purpose", "verify"] as const)
         if (typeof t[f] !== "string" || String(t[f]).trim() === "") problems.push(`${where}: ${f} is required`);
       if (!isStrings(t.assumes) || t.assumes.length === 0) problems.push(`${where}: assumes must be a non-empty list`);
@@ -69,7 +70,8 @@ export function parseManifest(text: string): Manifest {
       if (!isObj(d)) return void problems.push(`${where}: must be a mapping`);
       if (typeof d.file !== "string") problems.push(`${where}: file is required`);
       if (!isStrings(d.symbols) || d.symbols.length === 0) problems.push(`${where}: symbols must be a non-empty list`);
-      if (!FEATURES.includes(d.feature as Feature)) problems.push(`${where}: feature must be one of ${FEATURES.join(", ")}`);
+      if (!FEATURES.includes(d.feature as Feature))
+        problems.push(`${where}: feature must be one of ${FEATURES.join(", ")}`);
       dependencies.push(d as unknown as Dependency);
     });
 

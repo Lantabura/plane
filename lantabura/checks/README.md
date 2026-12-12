@@ -44,9 +44,9 @@ bun run lantabura/checks/touchpoints.ts --upstream-diff v1.5.1..v1.5.2 --dry-mer
   dependency files that changed.
 - It prints the share of touchpoints affected and `Porting signal (above 30 %): YES|no`. Entries marked
   `signal: false` (the locale files, which change in every release) are not counted.
-- Without `--dry-merge`, "affected" means *changed upstream*. With it, the check runs
+- Without `--dry-merge`, "affected" means _changed upstream_. With it, the check runs
   `git merge-tree --write-tree HEAD <new>` (git >= 2.38, nothing is written to the work tree) and counts
-  real *conflicts*, deletions and renames. It also warns about conflicts **outside** the manifest, where the
+  real _conflicts_, deletions and renames. It also warns about conflicts **outside** the manifest, where the
   skill says to stop and ask.
 
 The percentage is a hint for the user's decision (merge or port), not the decision.
@@ -76,7 +76,7 @@ compares them with the mapping.
 topic that is not in `type Topic` (`src/types.ts`); `activityTopics` started to use the verb (this check
 only knows fields); the fallback for an unknown field is not `props + activity`.
 
-**Warnings** (exit 0, or 1 with `--strict`): a field written upstream that is *unmapped*. The server falls
+**Warnings** (exit 0, or 1 with `--strict`): a field written upstream that is _unmapped_. The server falls
 back to `props + activity`, so the card and the activity list still refresh, but a more specific topic
 (comments, relations, reactions, ...) may be missing. That is a judgement call, so it is reported, not
 failed: look at what the new field does, add it to `FIELD_TOPICS` or accept the fallback and say so in the
@@ -93,7 +93,7 @@ files, keys missing in the locale, keys only in the locale, and (as warnings) di
 (`{name}`, `{{name}}`, `<tag>`; ICU plural messages are skipped because their bodies differ between
 languages). Missing or extra keys fail.
 
-`pnpm --filter=@plane/i18n sync:check` does the key comparison for *all* locales and also finds key
+`pnpm --filter=@plane/i18n sync:check` does the key comparison for _all_ locales and also finds key
 collisions between namespaces. It needs `pnpm install`, so this script is standalone (it only reads JSON)
 and the skill runs both. Fix missing Indonesian keys with `.claude/skills/translate/SKILL.md` and the
 fork's rules in `lantabura/R-ID.md` ("kamu", terms kept in English).

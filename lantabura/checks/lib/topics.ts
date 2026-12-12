@@ -61,7 +61,8 @@ export function splitArgs(args: string): string[] {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 
-const stringLiterals = (text: string) => [...text.matchAll(/(?<![\w])(?:"([^"\\]*)"|'([^'\\]*)')/g)].map((m) => m[1] ?? m[2] ?? "");
+const stringLiterals = (text: string) =>
+  [...text.matchAll(/(?<![\w])(?:"([^"\\]*)"|'([^'\\]*)')/g)].map((m) => m[1] ?? m[2] ?? "");
 
 export function classify(expr: string | undefined): Expr {
   if (expr === undefined) return { kind: "null" };
@@ -109,7 +110,7 @@ export function relationNames(mapperPy: string, issuePy: string): string[] {
   for (const m of choices.matchAll(/=\s*"(\w+)"\s*,\s*"/g)) names.add(m[1]!);
   const pairs = /_RELATION_PAIRS\s*=\s*\(([\s\S]*?)\n\)/.exec(issuePy)?.[1] ?? "";
   for (const s of stringLiterals(pairs)) names.add(s);
-  return [...names].sort();
+  return [...names].toSorted();
 }
 
 /** Values of `class EstimateType(TextChoices)` in apps/api/plane/db/models/estimate.py. */
@@ -143,7 +144,10 @@ export function resolveFields(
     else if (f.kind === "relation") for (const r of relations) add(r, w);
     else if (f.kind === "prefix") {
       // `"estimate_" + type`: one field per estimate type. Without a known list, fall back to the mapped fields.
-      const hit = f.prefix === "estimate_" && estimate.length > 0 ? estimate.map((t) => f.prefix + t) : mapped.filter((m) => m.startsWith(f.prefix));
+      const hit =
+        f.prefix === "estimate_" && estimate.length > 0
+          ? estimate.map((t) => f.prefix + t)
+          : mapped.filter((m) => m.startsWith(f.prefix));
       for (const m of hit.length > 0 ? hit : [`${f.prefix}*`]) add(m, w);
     } else unresolved.push({ line: w.line, text: f.text });
   }

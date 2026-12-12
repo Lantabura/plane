@@ -33,26 +33,38 @@ const TASK = "apps/api/plane/bgtasks/issue_activities_task.py";
 const report = newReport();
 
 const writes = extractActivityWrites(read(TASK));
-const relations = relationNames(read("apps/api/plane/utils/issue_relation_mapper.py"), read("apps/api/plane/db/models/issue.py"));
+const relations = relationNames(
+  read("apps/api/plane/utils/issue_relation_mapper.py"),
+  read("apps/api/plane/db/models/issue.py")
+);
 if (writes.length === 0) report.errors.push(`no IssueActivity write found in ${TASK} (parser or file changed)`);
-if (relations.length === 0) report.errors.push("no relation names found (issue_relation_mapper.py or IssueRelationChoices changed)");
+if (relations.length === 0)
+  report.errors.push("no relation names found (issue_relation_mapper.py or IssueRelationChoices changed)");
 if (KNOWN_FIELDS.length === 0) report.errors.push("apps/realtime/src/topics.ts exports no known field");
 
 // Shape of the mapping.
 const topicNames = parseTopicUnion(read("apps/realtime/src/types.ts"));
 if (topicNames.length === 0) report.errors.push("cannot read `type Topic` from apps/realtime/src/types.ts");
 if (activityTopics.length > 1)
-  report.errors.push("activityTopics() takes more than the field: it uses the verb now. Extend lantabura/checks/topics.ts to check field + verb.");
+  report.errors.push(
+    "activityTopics() takes more than the field: it uses the verb now. Extend lantabura/checks/topics.ts to check field + verb."
+  );
 const fallback = activityTopics("__unknown_field__");
-if (fallback.join() !== "props,activity") report.errors.push(`fallback for an unknown field is [${fallback.join(", ")}], expected [props, activity]`);
+if (fallback.join() !== "props,activity")
+  report.errors.push(`fallback for an unknown field is [${fallback.join(", ")}], expected [props, activity]`);
 for (const f of KNOWN_FIELDS) {
   const topics = activityTopics(f);
   for (const t of topics) if (!topicNames.includes(t)) report.errors.push(`field "${f}" maps to unknown topic "${t}"`);
   if (!topics.includes("activity")) report.errors.push(`field "${f}" does not include the topic "activity"`);
 }
 
-const { uses, unresolved } = resolveFields(writes, relations, KNOWN_FIELDS, estimateTypes(read("apps/api/plane/db/models/estimate.py")));
-for (const use of [...uses.values()].sort((a, b) => a.field.localeCompare(b.field))) {
+const { uses, unresolved } = resolveFields(
+  writes,
+  relations,
+  KNOWN_FIELDS,
+  estimateTypes(read("apps/api/plane/db/models/estimate.py"))
+);
+for (const use of [...uses.values()].toSorted((a, b) => a.field.localeCompare(b.field))) {
   const shown = use.field === "" ? "(NULL field: created the issue)" : use.field;
   const verbs = [...use.verbs].join(", ");
   if (use.field.endsWith("*") || !KNOWN_FIELDS.includes(use.field)) {
@@ -60,18 +72,42 @@ for (const use of [...uses.values()].sort((a, b) => a.field.localeCompare(b.fiel
       `unmapped, falls back to props + activity: field ${shown} (verbs: ${verbs}; ${TASK}:${use.lines.join(",")}). ` +
         "Decide: is the fallback enough, or does it need a topic of its own in apps/realtime/src/topics.ts?"
     );
-  } else if (verbose) report.info.push(`  covered  ${shown.padEnd(22)} -> ${activityTopics(use.field).join(", ").padEnd(28)} verbs: ${verbs}`);
+  } else if (verbose)
+    report.info.push(
+      `  covered  ${shown.padEnd(22)} -> ${activityTopics(use.field).join(", ").padEnd(28)} verbs: ${verbs}`
+    );
 }
 for (const u of unresolved)
-  report.warnings.push(`${TASK}:${u.line}: cannot resolve the field expression \`${u.text}\`. Read it and map the values by hand.`);
+  report.warnings.push(
+    `${TASK}:${u.line}: cannot resolve the field expression \`${u.text}\`. Read it and map the values by hand.`
+  );
 for (const f of KNOWN_FIELDS)
-  if (![...uses.keys()].some((k) => k === f)) report.warnings.push(`mapped field "${f || "(NULL)"}" is no longer written by ${TASK} (dead entry, harmless)`);
+  if (![...uses.keys()].some((k) => k === f))
+    report.warnings.push(`mapped field "${f || "(NULL)"}" is no longer written by ${TASK} (dead entry, harmless)`);
 
 // Other writers of issue_activities rows.
-const others = git(["grep", "-n", "-E", "IssueActivity\\(|IssueActivity\\.objects\\.(create|bulk_create)", "--", "apps/api/plane"]).out
-  .split("\n")
-  .filter((l) => l && !/\/(tests|migrations)\/|issue_activities_task\.py|dummy_data_task\.py|workspace_seed_task\.py|db\/models\//.test(l));
+const others = git([
+  "grep",
+  "-n",
+  "-E",
+  "IssueActivity\\(|IssueActivity\\.objects\\.(create|bulk_create)",
+  "--",
+  "apps/api/plane",
+])
+  .out.split("\n")
+  .filter(
+    (l) =>
+      l &&
+      !/\/(tests|migrations)\/|issue_activities_task\.py|dummy_data_task\.py|workspace_seed_task\.py|db\/models\//.test(
+        l
+      )
+  );
 for (const l of others) report.warnings.push(`another writer of IssueActivity rows: ${l.slice(0, 160)}`);
 
 const covered = [...uses.values()].filter((u) => !u.field.endsWith("*") && KNOWN_FIELDS.includes(u.field)).length;
-finish("topics", `${covered} of ${uses.size} activity fields written upstream are mapped (${writes.length} writes read)`, report, { strict });
+finish(
+  "topics",
+  `${covered} of ${uses.size} activity fields written upstream are mapped (${writes.length} writes read)`,
+  report,
+  { strict }
+);

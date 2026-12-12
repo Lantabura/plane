@@ -22,7 +22,7 @@ describe("parseModelClasses", () => {
   });
   test("foreign keys become <name>_id, db_column wins, many-to-many and non-fields are skipped", () => {
     const state = byName.get("State")!;
-    expect([...state.columns.keys()].sort()).toEqual(["group", "name", "parent_state_pk"]);
+    expect([...state.columns.keys()].toSorted()).toEqual(["group", "name", "parent_state_pk"]);
     expect([...byName.get("UserAuditModel")!.columns.keys()]).toEqual(["created_by_id", "updated_by_id"]);
     expect([...byName.get("Label")!.columns.keys()]).toEqual(["name", "owner_id"]);
   });
@@ -36,7 +36,17 @@ describe("parseModelClasses", () => {
   });
   test("inherited columns include audit, soft delete and project fields", () => {
     const cols = allColumns(byName.get("Cycle")!, byName);
-    for (const c of ["id", "created_at", "updated_at", "created_by_id", "updated_by_id", "deleted_at", "project_id", "workspace_id"]) expect(cols.has(c)).toBe(true);
+    for (const c of [
+      "id",
+      "created_at",
+      "updated_at",
+      "created_by_id",
+      "updated_by_id",
+      "deleted_at",
+      "project_id",
+      "workspace_id",
+    ])
+      expect(cols.has(c)).toBe(true);
   });
 });
 

@@ -7,7 +7,16 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { classify, estimateTypes, extractActivityWrites, matchParen, parseTopicUnion, relationNames, resolveFields, splitArgs } from "../lib/topics";
+import {
+  classify,
+  estimateTypes,
+  extractActivityWrites,
+  matchParen,
+  parseTopicUnion,
+  relationNames,
+  resolveFields,
+  splitArgs,
+} from "../lib/topics";
 
 const fixture = (name: string) => readFileSync(path.join(import.meta.dir, "fixtures", name), "utf8");
 
@@ -27,7 +36,10 @@ describe("classify", () => {
     expect(classify('"name"')).toEqual({ kind: "literal", values: ["name"] });
     expect(classify('"estimate_" + x.type')).toEqual({ kind: "prefix", prefix: "estimate_" });
     expect(classify('requested_data.get("relation_type")')).toEqual({ kind: "relation" });
-    expect(classify('"removed" if a is None else "updated"')).toEqual({ kind: "literal", values: ["removed", "updated"] });
+    expect(classify('"removed" if a is None else "updated"')).toEqual({
+      kind: "literal",
+      values: ["removed", "updated"],
+    });
     expect(classify("compute(1, 2)")).toEqual({ kind: "dynamic", text: "compute(1, 2)" });
   });
 });
@@ -38,7 +50,10 @@ describe("extractActivityWrites", () => {
     expect(writes).toHaveLength(7);
   });
   test("reads field and verb", () => {
-    expect(writes[0]).toMatchObject({ field: { kind: "literal", values: ["name"] }, verb: { kind: "literal", values: ["updated"] } });
+    expect(writes[0]).toMatchObject({
+      field: { kind: "literal", values: ["name"] },
+      verb: { kind: "literal", values: ["updated"] },
+    });
     expect(writes[1]!.field).toEqual({ kind: "prefix", prefix: "estimate_" });
     expect(writes[1]!.verb).toEqual({ kind: "literal", values: ["removed", "updated"] });
   });
@@ -50,9 +65,15 @@ describe("extractActivityWrites", () => {
 describe("resolveFields", () => {
   const writes = extractActivityWrites(fixture("activities.py"));
   const relations = ["blocked_by", "blocking", "relates_to"];
-  const { uses, unresolved } = resolveFields(writes, relations, ["name", "estimate_points"], ["points", "categories", "time"]);
+  const { uses, unresolved } = resolveFields(
+    writes,
+    relations,
+    ["name", "estimate_points"],
+    ["points", "categories", "time"]
+  );
   test("expands relations and estimate types", () => {
-    for (const f of ["blocked_by", "blocking", "relates_to", "estimate_points", "estimate_categories", "estimate_time"]) expect(uses.has(f)).toBe(true);
+    for (const f of ["blocked_by", "blocking", "relates_to", "estimate_points", "estimate_categories", "estimate_time"])
+      expect(uses.has(f)).toBe(true);
   });
   test("keeps the verbs of a field, and marks a dynamic verb", () => {
     expect([...uses.get("name")!.verbs]).toEqual(["updated"]);
@@ -71,9 +92,16 @@ describe("source readers", () => {
     expect(relationNames(mapper, issue)).toEqual(["a", "b", "duplicate", "x", "y"]);
   });
   test("estimateTypes", () => {
-    expect(estimateTypes('class EstimateType(models.TextChoices):\n    CATEGORIES = "categories", "Categories"\n    POINTS = "points", "Points"\n\nclass Estimate:\n    pass\n')).toEqual(["categories", "points"]);
+    expect(
+      estimateTypes(
+        'class EstimateType(models.TextChoices):\n    CATEGORIES = "categories", "Categories"\n    POINTS = "points", "Points"\n\nclass Estimate:\n    pass\n'
+      )
+    ).toEqual(["categories", "points"]);
   });
   test("parseTopicUnion", () => {
-    expect(parseTopicUnion('export type Topic =\n  | "props"\n  | "sub_issues";\nexport type X = "no";')).toEqual(["props", "sub_issues"]);
+    expect(parseTopicUnion('export type Topic =\n  | "props"\n  | "sub_issues";\nexport type X = "no";')).toEqual([
+      "props",
+      "sub_issues",
+    ]);
   });
 });

@@ -36,7 +36,10 @@ describe("compareLocale", () => {
     expect(compareLocale(en, { common: { a: "a" }, cycle: { x: "x" } }).missing).toEqual(["common.json: b.c"]);
   });
   test("ICU messages are not compared", () => {
-    const d = compareLocale({ n: { k: "{c, plural, one {# a} other {# b}}" } }, { n: { k: "{c, plural, other {# x}}" } });
+    const d = compareLocale(
+      { n: { k: "{c, plural, one {# a} other {# b}}" } },
+      { n: { k: "{c, plural, other {# x}}" } }
+    );
     expect(d.placeholders).toEqual([]);
   });
 });

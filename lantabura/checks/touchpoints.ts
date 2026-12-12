@@ -61,7 +61,9 @@ if (range !== undefined) {
   const [, oldRef, newRef] = m as unknown as [string, string, string];
   const diff = git(["diff", "--name-status", "-M", `${oldRef}..${newRef}`]);
   if (diff.code !== 0) {
-    console.error(`FAIL touchpoints: cannot diff ${range}: ${diff.err.trim()}\nFetch the tags first: git fetch upstream --tags`);
+    console.error(
+      `FAIL touchpoints: cannot diff ${range}: ${diff.err.trim()}\nFetch the tags first: git fetch upstream --tags`
+    );
     process.exit(2);
   }
   const changes = parseNameStatus(diff.out);
@@ -92,9 +94,7 @@ if (range !== undefined) {
     for (const d of depsChanged) report.info.push(`  ${d.file}  (used by ${d.used_by})`);
   }
   if (conflictsOutside.length > 0) {
-    report.warnings.push(
-      `merge conflicts OUTSIDE the manifest (stop and ask): ${conflictsOutside.join(", ")}`
-    );
+    report.warnings.push(`merge conflicts OUTSIDE the manifest (stop and ask): ${conflictsOutside.join(", ")}`);
   }
   const basis = conflicts ? "conflicting, deleted or renamed" : "changed upstream";
   report.info.push(

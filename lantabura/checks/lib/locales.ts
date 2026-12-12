@@ -21,13 +21,21 @@ export const isIcu = (value: string) => /\{[^{}]*,\s*(plural|select|selectordina
 
 /** `{name}`, `{{name}}` and `<tag>` tokens of a string, sorted. */
 export function placeholders(value: string): string[] {
-  const tokens = [...value.matchAll(/\{\{?\s*([\w.]+)\s*(?:,|\}\}?)|<\/?(\w+)[^>]*>/g)].map((m) => (m[1] ? `{${m[1]}}` : `<${m[2]}>`));
-  return tokens.sort();
+  const tokens = [...value.matchAll(/\{\{?\s*([\w.]+)\s*(?:,|\}\}?)|<\/?(\w+)[^>]*>/g)].map((m) =>
+    m[1] ? `{${m[1]}}` : `<${m[2]}>`
+  );
+  return tokens.toSorted();
 }
 
 export type LocaleFiles = Record<string, Record<string, unknown>>; // namespace -> parsed JSON
 
-export type LocaleDiff = { missingFiles: string[]; extraFiles: string[]; missing: string[]; extra: string[]; placeholders: string[] };
+export type LocaleDiff = {
+  missingFiles: string[];
+  extraFiles: string[];
+  missing: string[];
+  extra: string[];
+  placeholders: string[];
+};
 
 /** Compare one locale with the English source, per namespace file. */
 export function compareLocale(en: LocaleFiles, other: LocaleFiles): LocaleDiff {
@@ -47,7 +55,9 @@ export function compareLocale(en: LocaleFiles, other: LocaleFiles): LocaleDiff {
       const value = b.get(key);
       if (typeof enValue === "string" && typeof value === "string" && !isIcu(enValue) && !isIcu(value)) {
         if (placeholders(enValue).join() !== placeholders(value).join())
-          diff.placeholders.push(`${ns}.json: ${key}: en has [${placeholders(enValue).join(" ")}], other has [${placeholders(value).join(" ")}]`);
+          diff.placeholders.push(
+            `${ns}.json: ${key}: en has [${placeholders(enValue).join(" ")}], other has [${placeholders(value).join(" ")}]`
+          );
       }
     }
     for (const key of b.keys()) if (!a.has(key)) diff.extra.push(`${ns}.json: ${key}`);
