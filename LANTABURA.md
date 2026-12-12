@@ -20,7 +20,9 @@ Find every edit to an upstream file with:
 git grep -n "lantabura:"
 ```
 
-JSON files cannot hold comments. Find locale changes with `git diff v1.5.1 -- packages/i18n`.
+JSON files cannot hold comments. Find locale changes with `git diff v1.5.1 -- packages/i18n`. All of them are
+listed in [`lantabura/upstream-touchpoints.yml`](lantabura/upstream-touchpoints.yml), which a check compares
+with the markers.
 
 Everything else runs the official images, untouched: `api`, `worker`, `beat-worker`, `migrator`,
 `live`, `space`, `admin`. The database schema is unchanged.
@@ -42,7 +44,8 @@ Images: `plane-web`, `plane-proxy` and `plane-realtime`, tagged `v1.5.1-lb.<N>`.
 ## Test locally
 
 [`lantabura/local/README.md`](lantabura/local/README.md): a full stack with three users and a
-seeded project. The acceptance list is in section 5 of the specification.
+seeded project. The acceptance criteria and the Playwright scripts that run against it are in
+[`lantabura/acceptance/`](lantabura/acceptance/README.md) (R1: section 5 of the specification).
 
 ## Deploy
 
@@ -52,23 +55,26 @@ before every deploy.
 
 ## Upgrade to a newer Plane
 
-Wait for the first patch release of a new minor (for example `v1.6.1`), then:
+Follow [`.agents/skills/lantabura-plane-upgrade/SKILL.md`](.agents/skills/lantabura-plane-upgrade/SKILL.md)
+(Claude Code: `/lantabura-plane-upgrade`; any other agent: tell it to read that file). It covers the release
+policy (a minor only after its first patch, security releases at once, a major after its second patch and a
+feasibility report, never a release candidate), the choice between merging the tag and porting the fork onto
+it, the checks, the migrations test, acceptance on Chromium and Firefox, the report in
+`lantabura/upgrades/<tag>.md`, and the deploy, which only happens after explicit permission.
 
-1. Create a new `lantabura/<tag>-...` branch from the current fork branch and merge the upstream tag.
-2. Check each marked place (`git grep -n "lantabura:"`) and compare the two Caddyfiles with upstream.
-3. Check `apps/realtime` against the new release: the columns it reads (`sql/grants.sql`) still
-   exist, and its topic mapping covers every `field`/`verb` that
-   `apps/api/plane/bgtasks/issue_activities_task.py` writes.
-4. Update the version in `lantabura/scripts/build-images.sh`, `lantabura/docker/proxy.Dockerfile`,
-   `lantabura/local/docker-compose.yml` and `lantabura/deploy/compose.yml`.
-5. Run the checks (`pnpm check`, `bun test` in `apps/realtime`, `pnpm --filter=web test`) and the
-   acceptance list on the local stack.
-6. Deploy. Change `APP_RELEASE` in Coolify **and** the three `lb` tags in the compose together:
-   `web` and `proxy` no longer follow `APP_RELEASE`, so changing only one leaves frontend and backend
-   on different versions.
+The pieces it uses:
 
-A new Plane version runs database migrations. Setting old image tags back does not undo them, so
-rolling back across versions means restoring the dump taken before the deploy.
+- [`lantabura/upstream-touchpoints.yml`](lantabura/upstream-touchpoints.yml): every edit to an upstream file and
+  every upstream file the fork reads. Change it in the same commit as the edit.
+- [`lantabura/checks/`](lantabura/checks/README.md): `bun run lantabura/checks/{touchpoints,grants,topics,locales}.ts`.
+  They also run in CI. `touchpoints.ts --upstream-diff <old>..<new>` says how much of the fork a release hits.
+- [`lantabura/acceptance/`](lantabura/acceptance/README.md): the acceptance criteria and the Playwright scripts
+  for the local stack.
+
+A new Plane version runs database migrations. Setting old image tags back does not undo them, so rolling back
+across versions means restoring the dump taken before the deploy. When deploying, change `APP_RELEASE` in
+Coolify **and** the three `lb` tags in the compose together: `web` and `proxy` no longer follow `APP_RELEASE`,
+so changing only one leaves frontend and backend on different versions.
 
 ## Decisions
 
