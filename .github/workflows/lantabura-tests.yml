@@ -1,0 +1,72 @@
+name: Lantabura tests
+
+# Unit tests of the fork's own code: the realtime server (bun) and the web app's lantabura/ modules
+# (vitest). No build, lint or Docker. Branch names follow the fork: lantabura/<release>.
+on:
+  push:
+    branches:
+      - "lantabura/**"
+  pull_request:
+    branches:
+      - "lantabura/**"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  realtime:
+    name: realtime (bun test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      # tests/web-contract.test.ts also reads apps/web/lantabura/realtime/connection.ts, which needs no install.
+      - name: Run tests
+        working-directory: apps/realtime
+        run: bun test
+
+  web:
+    name: web (vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      # Only web and what it depends on. The tests import no built package output.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter=web...
+
+      - name: Run tests
+        run: pnpm --filter=web test
