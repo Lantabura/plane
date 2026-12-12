@@ -9,19 +9,22 @@ import { ALL_ISSUES } from "@plane/constants";
 import type { TIssue } from "@plane/types";
 import type { BaseIssuesStore } from "@/store/issue/helpers/base-issues.store";
 import type { RootStore } from "@/store/root.store";
-import { realtimeIssueService } from "./api";
+import { fetchGroupCounts, listServer, realtimeIssueService } from "./api";
 import { applyBoardResults } from "./board-sync";
 import { RealtimeConnection } from "./connection";
 import { ISSUE_TOPICS } from "./contract";
-import type { TIssueEvent } from "./contract";
+import type { TEntityEvent, TIssueEvent } from "./contract";
+import { syncGroupCounts } from "./counts-sync";
 import { chunk, collectIds } from "./decisions";
 import { getOpenIssues, getRelatedIssues, syncDetail } from "./detail-sync";
 import { watchDrag, watchTitleInput } from "./dom-guards";
+import { createEntityAdapters } from "./entity-stores";
+import { createEntitySync, routeEntityEvent } from "./entity-sync";
 import { highlightIssue } from "./highlight";
 import { localWrites } from "./local-writes";
 import { createNotificationSync } from "./notification-sync";
 import { parseRoute } from "./route";
-import { createCoalescer, LOCAL_WRITE_HOLD_MS, SyncScheduler } from "./scheduler";
+import { backoffDelay, createCoalescer, isTabVisible, LOCAL_WRITE_HOLD_MS, SyncScheduler } from "./scheduler";
 import type { TSyncItem } from "./scheduler";
 
 // ids per request, which keeps the query string short
@@ -29,6 +32,7 @@ const IDS_PER_REQUEST = 50;
 // overlap for the catch-up query, so that a small clock difference between services loses nothing
 const CATCH_UP_MARGIN_MS = 60_000;
 const MAX_ATTEMPTS = 3;
+const MAX_COUNT_ATTEMPTS = 3;
 const RETRY_MS = 1_000;
 const TITLE_RETRY_MS = 2_000;
 
@@ -40,6 +44,8 @@ export const startRealtime = (rootStore: RootStore) => {
   let clockOffset = 0;
   let missedSince: number | undefined;
   let gaps = 0;
+  let catchUpFailures = 0;
+  let countAttempts = 0;
   const sawStream = () => {
     seenAt = Date.now() + clockOffset;
   };
@@ -113,7 +119,7 @@ export const startRealtime = (rootStore: RootStore) => {
       return item ? protectTitle(item, issue) : issue;
     });
 
-    applyBoardResults(
+    const countsUncertain = applyBoardResults(
       {
         store: board.store,
         issues: rootStore.issue.issues,
@@ -125,10 +131,12 @@ export const startRealtime = (rootStore: RootStore) => {
         showSubIssues: !!board.filterStore.issueFilters?.displayFilters?.sub_issue,
         me,
         highlight: highlightIssue,
+        onApplied: entitySync.checkReferences,
       },
       fresh,
       issues
     );
+    if (countsUncertain) countRefresh.request();
 
     for (const issue of issues) if (itemById.has(issue.id)) merged.add(issue.id);
     return merged;
@@ -158,7 +166,21 @@ export const startRealtime = (rootStore: RootStore) => {
 
     const open = getOpenIssues(rootStore, currentRoute());
     const related = getRelatedIssues(rootStore, open);
-    await syncDetail({ rootStore, workspaceSlug, me, open, related, retry, isFresh, protectTitle }, items, merged);
+    await syncDetail(
+      {
+        rootStore,
+        workspaceSlug,
+        me,
+        open,
+        related,
+        retry,
+        isFresh,
+        protectTitle,
+        onApplied: entitySync.checkReferences,
+      },
+      items,
+      merged
+    );
   };
 
   /** Only for a board that shows nothing yet: it clears the list, and with it scroll position and loaded pages. */
@@ -234,9 +256,61 @@ export const startRealtime = (rootStore: RootStore) => {
       }
       // unless events were missed again while loading: the queued run needs it
       if (gaps === gap) missedSince = undefined;
+      catchUpFailures = 0;
+      // changes to work items on pages that are not loaded cannot be seen here, only counted by the server
+      countRefresh.request();
     } catch (error) {
       console.debug("[realtime] board catch-up failed", error);
-      boardRefetch.request(RETRY_MS * 5);
+      boardRefetch.request(backoffDelay(catchUpFailures, isTabVisible()));
+      catchUpFailures += 1;
+    }
+  };
+
+  /** Group counts from the server, after a change that cannot be patched into them. */
+  const refreshCounts = async () => {
+    const workspaceSlug = rootStore.router.workspaceSlug;
+    const board = getBoard();
+    const { paginationOptions } = board?.store ?? {};
+    if (!workspaceSlug || !board || !paginationOptions || !board.store.groupedIssueIds) return;
+
+    const loader = board.store.getIssueLoader();
+    if (drag.isAnyDragging() || loader === "init-loader" || loader === "mutation") {
+      countRefresh.request(RETRY_MS);
+      return;
+    }
+
+    const params = board.filterStore.getFilterParams(
+      paginationOptions,
+      board.scopeId ?? board.projectId,
+      undefined,
+      undefined,
+      undefined
+    );
+    try {
+      const result = await syncGroupCounts({
+        store: board.store,
+        allIssuesKey: ALL_ISSUES,
+        fetch: () => fetchGroupCounts(workspaceSlug, board.projectId, params),
+        isCurrent: () => {
+          const now = getBoard();
+          return now?.store === board.store && now.projectId === board.projectId && now.scopeId === board.scopeId;
+        },
+      });
+      countAttempts = 0;
+      // someone patched the counts meanwhile: the response may be older than that
+      if (result === "outdated") throw new Error("counts changed while loading");
+    } catch (error) {
+      console.debug("[realtime] group count refresh failed", error);
+      countAttempts += 1;
+      if (countAttempts < MAX_COUNT_ATTEMPTS) countRefresh.request(RETRY_MS * countAttempts);
+      else countAttempts = 0;
+    }
+  };
+
+  const handleEntityEvent = (event: TEntityEvent) => {
+    sawStream();
+    if (!routeEntityEvent(event, rootStore.workspaceRoot.currentWorkspace?.id, entitySync)) {
+      console.debug("[realtime] ignored entity event", event.e);
     }
   };
 
@@ -261,6 +335,7 @@ export const startRealtime = (rootStore: RootStore) => {
     gaps += 1;
     boardRefetch.request();
     notifications.request();
+    entitySync.refreshAll();
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
     if (!workspaceId) return;
     for (const [issueId, projectId] of getOpenIssues(rootStore, currentRoute())) {
@@ -272,6 +347,11 @@ export const startRealtime = (rootStore: RootStore) => {
   const drag = watchDrag(() => scheduler.poke());
   const scheduler = new SyncScheduler({ run, lastLocalWriteAt: localWrites.lastWriteAt, isDragging: drag.isDragging });
   const boardRefetch = createCoalescer(catchUpBoard);
+  const countRefresh = createCoalescer(refreshCounts);
+  const entitySync = createEntitySync({
+    adapters: createEntityAdapters(rootStore, listServer),
+    getWorkspaceSlug: () => rootStore.router.workspaceSlug,
+  });
   const notifications = createNotificationSync(rootStore);
   const connection = new RealtimeConnection({
     onHello: (event) => {
@@ -285,8 +365,7 @@ export const startRealtime = (rootStore: RootStore) => {
       sawStream();
       if (event.w === rootStore.workspaceRoot.currentWorkspace?.id) notifications.request();
     },
-    // project entities are handled in a later phase
-    onEntity: (event) => console.debug("[realtime] ignored entity event", event.e),
+    onEntity: handleEntityEvent,
     onCatchUp: catchUp,
   });
 
@@ -303,6 +382,8 @@ export const startRealtime = (rootStore: RootStore) => {
     connection.stop();
     scheduler.dispose();
     boardRefetch.dispose();
+    countRefresh.dispose();
+    entitySync.dispose();
     notifications.dispose();
     drag.dispose();
     titleInput.dispose();
