@@ -29,8 +29,9 @@ acceptance scripts, runbook): nothing under `apps/` or `packages/` changed, so a
 | `lb.2`  | `671693ff9b` | 2026-12-11 12:37 UTC  | R-ID: Indonesian terms, Indonesian by default (`UPDATE profiles` ran once, 3 ids saved) |
 | `lb.3`  | `b346a00f6a` | 2026-12-12 ~09:05 UTC | R2 core: states, labels, cycles, modules, members; session recheck, counts, Gantt, CI   |
 
-Only `lb.3` has a git tag; `lb.1` and `lb.2` are known from the `org.opencontainers.image.revision` label of their
-images. Before the fork the service ran the official images (`deploy/compose.current.yml`).
+Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
+afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
+tag date so they sort below `lb.3`. Before the fork the service ran the official images (`deploy/compose.current.yml`).
 
 ## Next
 
@@ -70,7 +71,7 @@ images. Before the fork the service ran the official images (`deploy/compose.cur
 | -------------------------------- | ---------- | -------------------------------------------------------------------- |
 | `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
 | `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
-| tag `v1.5.1-lb.3`                | origin     | Source of the live images                                            |
+| tags `v1.5.1-lb.1` to `lb.3`     | origin     | Source commit of each release; `lb.3` is live                        |
 | `lantabura/v1.5.2-rc1-realtime`  | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
 | `lantabura/r2`, `lantabura/r2-*` | one laptop | Old work branches, merged into the fork                              |
 
