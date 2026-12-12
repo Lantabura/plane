@@ -10,6 +10,11 @@ deleting one), and commit it on the upgrade branch. Facts only: commands, result
 - **Policy:** <why this tag is allowed: first patch of the minor / security release / user override / dry run, not deployable>
 - **Status:** <green, ready for the user's decision | stopped at <step>: <why> | dry run>
 
+## Opening
+
+The message given to the user before any work (SKILL.md section 3), and their answers: <text of the opening;
+answers: provider/model, subagent model or serial, mode, and which permissions were given (default: none)>.
+
 ## Mode
 
 - **Proposed:** merge | porting. **Chosen by the user:** <merge | porting | other>.
