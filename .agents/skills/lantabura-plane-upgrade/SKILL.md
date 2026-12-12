@@ -54,7 +54,19 @@ BASE=$(sed -n 's/^PLANE_VERSION="\(.*\)"/\1/p' lantabura/scripts/build-images.sh
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/makeplane/plane.git
 git fetch upstream --tags
 git tag --list 'v*' --sort=-v:refname | head -15
+(cd lantabura/acceptance && npm ci --no-audit --no-fund && node browsers.mjs)   # Playwright can start both browsers
 ```
+
+**Browsers.** Check them here, not at the end. `browsers.mjs` prints `ok` or `MISSING` per browser.
+
+- Missing, and it installs without root: install it yourself with the pinned version,
+  `cd lantabura/acceptance && npx playwright@1.56.1 install chromium firefox` (never a bare `npx playwright install`:
+  another version downloads another revision), run `node browsers.mjs` again, and tell the user in the opening
+  that you installed them.
+- It needs root (`install-deps`, system libraries) or there is no internet: stop and ask the user to install them,
+  or for permission to use `sudo`.
+- The user chooses to go on without a browser: acceptance is "not done" in the report, and the upgrade is
+  **not ready to deploy** until it has run.
 
 `TAG` is the target the user named, or, when they did not name one, the newest tag that the policy below
 allows (propose it, do not assume it). Read the release notes of every release between `BASE` and `TAG` at

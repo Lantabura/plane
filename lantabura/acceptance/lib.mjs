@@ -28,9 +28,9 @@ const chromiumPath = () =>
   process.env.CHROMIUM_PATH ??
   ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find((p) => existsSync(p));
 
-export const launch = () => {
-  if (BROWSER === "firefox") return firefox.launch({ headless: true });
-  if (BROWSER !== "chromium") throw new Error(`BROWSER must be chromium or firefox, got ${BROWSER}`);
+export const launch = (name = BROWSER) => {
+  if (name === "firefox") return firefox.launch({ headless: true });
+  if (name !== "chromium") throw new Error(`BROWSER must be chromium or firefox, got ${name}`);
   return chromium.launch({ executablePath: chromiumPath(), headless: true, args: ["--no-sandbox"] });
 };
 

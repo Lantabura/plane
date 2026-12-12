@@ -4,7 +4,7 @@
 #   lantabura/acceptance/run.sh [chromium|firefox|both]     (default: both)
 #
 # Environment: see lib.mjs (BASE_URL, CHROMIUM_PATH, WORKSPACE, ...). Prints one PASS/FAIL line per check
-# and a summary; exits 1 when anything failed. Needs Node >= 18 and `npm ci` (done here when missing).
+# and a summary; exits 1 when anything failed, 2 when the stack or a browser is missing (browsers.mjs). Needs Node >= 18 and `npm ci` (done here when missing).
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -16,6 +16,7 @@ case "$which" in
 esac
 
 [[ -d node_modules/playwright-core ]] || npm ci --no-audit --no-fund
+node browsers.mjs "$which" || exit 2
 export BASE_URL="${BASE_URL:-http://localhost:8080}"
 curl -fsS -m 5 -o /dev/null "$BASE_URL/realtime/health" || { echo "the local stack does not answer at $BASE_URL (lantabura/local/README.md)" >&2; exit 2; }
 
