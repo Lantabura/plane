@@ -36,7 +36,13 @@ dc down -v                      # fresh database
 ```
 
 The backend, space, admin and live images are the **official** ones for `$TAG` (`PLANE_VERSION`); they must exist
-on Docker Hub. A missing tag is a stop.
+on Docker Hub. A missing tag is a stop. Check before the build:
+
+```bash
+for i in plane-backend plane-frontend plane-proxy plane-space plane-admin plane-live; do
+  docker manifest inspect makeplane/$i:$TAG >/dev/null 2>&1 && echo "ok $i" || echo "MISSING $i"
+done
+```
 
 ## 3. Migrations
 
@@ -87,10 +93,21 @@ BASE_URL=http://localhost:8091 ./run.sh both        # Chromium and Firefox: rid.
 ```
 
 `lantabura/acceptance/README.md` has the details (browsers, flags, noise filters). Every `FAIL` is a stop, after
-one repeat of that script to rule out a flake. Then go through the **manual** rows of
+one repeat of that script to rule out a flake (run it alone: `BROWSER=firefox BASE_URL=... node smoke.mjs`, or one
+check with `ONLY=<id>`). A pass on the repeat counts as a flake: write both runs in the report. Seen once: Firefox,
+`smoke.mjs` `guest`, "errors: 1 Failed to fetch widgets" (a home-widgets request aborted while the page changes;
+passed on the repeat). Do not add it to the noise filters. Then go through the **manual** rows of
 `lantabura/acceptance/CRITERIA.md` that apply (mouse drag, typing while a remote save arrives, stopping
 `realtime`, two sessions of one user). If you cannot do a manual check yourself, list it as "not done: needs a
-person" in the report; do not mark it passed.
+person" in the report; do not mark it passed. What you can do without a browser: row 8 half (`dc stop realtime`;
+`curl -s -o /dev/null -w '%{http_code}' $LB_URL/` and `$LB_URL/api/instances/` still answer 200, `/realtime/health`
+answers 502; `dc start realtime`; health `ok` after a few seconds) and the `profiles.language` column of
+`lantabura/sql/set-language-id.sql` (`dc exec -T plane-db psql -U plane -d plane -c "\d profiles"`). Report them as
+"half done: server side only"; the browser catch-up stays "needs a person".
+
+The CI workflow `.github/workflows/lantabura-tests.yml` runs a subset of section 1 (`bun test` in `apps/realtime`,
+the four checks plus `bun test lantabura/checks`, `pnpm --filter=web test`). Running section 1 covers it; say so in the
+report instead of running the steps twice.
 
 Stop the stack when done: `dc down -v` (and the dump deletion above).
 
