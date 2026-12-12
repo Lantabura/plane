@@ -250,7 +250,7 @@ public, max-age=31536000, immutable` on existing files under `/assets/*`. No SPA
     healthcheck, `depends_on` plane-db and api).
   - every volume key and bind **unchanged** (`pgdata`, `redisdata`, `rabbitmq-data`,
     `proxy-config`, `proxy-data`, `logs-*`, minio bind `/mnt/data/plane/uploads:/export`).
-  - `lantabura/deploy/RUNBOOK.md`: pg_dump to `/mnt/data/plane/backups/`, grants, compose swap
+  - `lantabura/deploy/RUNBOOK.md`: pg_dump to `/mnt/data/plane/backups/` (separate disk, no sudo, keep the last 5), grants, compose swap
     (incl. the Coolify gotcha: after changing file volumes run `saveStorageOnServer()` via tinker),
     verify, rollback (old compose + official images), and cleanup after success (delete resource
     `plane-realtime` service id 7 and `local_file_volumes` 5, 6, 7, 8). A diff of old vs new compose.

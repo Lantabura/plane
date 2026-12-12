@@ -16,7 +16,7 @@ after setting (keep one shell session: later steps reuse these and `mounts`):
 
 ```bash
 P=rq9vi9ymq7vqo6yl7iq2qv2g
-B=/mnt/data/plane/backups
+B=/mnt/data/plane/backups   # the real path, on the separate disk (see "Backups" below)
 PLANE_URL=https://<your Plane domain>
 ```
 
@@ -49,10 +49,28 @@ PLANE_URL=https://<your Plane domain>
 
 5. In Coolify, `APP_RELEASE` of the Plane service must be `v1.5.1`. The other services still use it.
 
+## Backups
+
+Every dump and every other file of a backup goes to **`/mnt/data/plane/backups`**, on the separate
+3.6 TB disk (`/dev/sda1`), never on the system disk. The directory belongs to `lantabura-staging`
+(mode 700), so **no `sudo` is needed** to write or delete there. `~lantabura-staging/plane-backups`
+is a symlink to it: writing through the symlink works, but commands and notes name the real path.
+
+Keep the **last 5** dumps. After a successful new dump, delete the older ones:
+
+```bash
+ls -1t "$B"/plane-*.dump | tail -n +6 | xargs -r rm --
+```
+
+When SSH is not reachable (for example the laptop is on another network), the Coolify web terminal
+(Terminal → `localhost`) runs as `root` on the server and can run the same commands. Use the real
+path there too: `~` is `/root`, not the `lantabura-staging` home. The files it creates belong to
+`root`, so run `chown lantabura-staging: "$B"/<file>` on them afterwards.
+
 ## 1. Back up
 
 ```bash
-sudo install -d -m 700 -o "$USER" -g "$(id -gn)" "$B"
+test -d "$B" && touch "$B/.w" && rm "$B/.w"   # the disk is mounted and writable
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 # Database dump (custom format). Holds user data: keep it mode 600.
@@ -70,7 +88,9 @@ mounts > "$B/mounts-before-$STAMP.txt"
 for s in proxy web; do sudo cp /data/coolify/services/$P/$s/Caddyfile "$B/$s.Caddyfile-$STAMP"; done
 ```
 
-Stop here if the dump is empty or `pg_restore --list` fails.
+Stop here if the dump is empty or `pg_restore --list` fails. Then prune old dumps as described in
+"Backups" (keep 5). Only the Caddyfile copy reads from the root-owned `/data/coolify`, so it is the
+one step that needs `sudo`.
 
 ## 2. Database grants
 

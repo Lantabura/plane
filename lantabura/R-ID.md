@@ -25,7 +25,7 @@ A user who explicitly picks English is shown Indonesian, and the dropdown also r
 On the server, save the affected profile ids first, then update. The saved list allows an exact revert:
 
 ```bash
-P=rq9vi9ymq7vqo6yl7iq2qv2g; B=$HOME/plane-backups; ST=$(date +%Y%m%d-%H%M%S)
+P=rq9vi9ymq7vqo6yl7iq2qv2g; B=/mnt/data/plane/backups; ST=$(date +%Y%m%d-%H%M%S)
 docker exec plane-db-$P sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d plane -At -c "SELECT id FROM profiles WHERE language = '"'"'en'"'"'"' > $B/profiles-language-en-$ST.txt
 wc -l $B/profiles-language-en-$ST.txt
 docker exec -i plane-db-$P sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d plane' < lantabura/sql/set-language-id.sql
