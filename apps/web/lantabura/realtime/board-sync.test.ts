@@ -211,9 +211,10 @@ describe("applyBoardResults: group counts when pages are not loaded", () => {
     expect(board.groupedIssueCount).toMatchObject({ done: 10 });
   });
 
-  it("does not, for a new work item", () => {
+  it("asks for a recount for a new work item too: it may be older than this board's load", () => {
     const board = partial();
-    expect(board.apply("n", [issue("n", { created_at: new Date().toISOString() })])).toBe(false);
+    expect(board.apply("n", [issue("n", { created_at: new Date().toISOString() })])).toBe(true);
+    // still patched at once, the recount only corrects
     expect(board.groupedIssueCount.todo).toBe(41);
   });
 

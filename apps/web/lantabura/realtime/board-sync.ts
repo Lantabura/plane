@@ -137,8 +137,9 @@ const upsert = (context: TContext, change: TBoardChange, server: TIssue, isParti
   if (isOnBoard && shouldHighlight({ ...change, me: context.me, changed })) context.highlight(change.issueId);
 
   // A card that was not loaded may have come from, or be going to, a page this tab does not have. Its old
-  // group is unknown, so the counts cannot be patched. A new work item is the exception: it came from nowhere.
-  if (actual.length > 0 || isYoung || !isPartial) return false;
+  // group is unknown, so the counts cannot be patched. That includes a young one: it may have been created
+  // before this board was loaded.
+  if (actual.length > 0 || !isPartial) return false;
   const isSameGroup =
     !!previous && JSON.stringify(targetPaths(context, previous)) === JSON.stringify(targetPaths(context, issue));
   return !isSameGroup;
