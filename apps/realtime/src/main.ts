@@ -28,7 +28,11 @@ if (!databaseUrl) throw new Error("DATABASE_URL is required");
 
 const database = createDatabase(databaseUrl);
 const parents = new ParentIndex();
-const source = new PollingChangeSource(parents.preload(database, database.parents), { pollMs, slowPollMs });
+const source = new PollingChangeSource(parents.preload(database, database.parents), {
+  pollMs,
+  members: database.members,
+  slowPollMs,
+});
 const membership = new MembershipCache((userId) => database.accessFor(userId));
 const hub = new Hub(membership);
 

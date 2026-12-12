@@ -7,6 +7,7 @@
 // All SQL of the service. Every column read here is granted in sql/grants.sql.
 import { SQL } from "bun";
 import type { ChangeReader } from "./change-source";
+import type { MemberReader } from "./member-watch";
 import type { Access } from "./membership";
 import type { LoadParents } from "./parents";
 import type { ChangeRow, SourceTable } from "./types";
@@ -90,6 +91,7 @@ export const CHANGES_QUERY = [
 export type Database = ChangeReader & {
   accessFor(userId: string): Promise<Access>;
   parents: LoadParents;
+  members: MemberReader;
 };
 
 export function createDatabase(url: string): Database {
@@ -110,6 +112,23 @@ export function createDatabase(url: string): Database {
       const rows: { id: string; parent: string }[] = await sql`
         SELECT id::text AS id, parent_id::text AS parent FROM issues WHERE parent_id IS NOT NULL`;
       return rows.map(({ id, parent }): [string, string] => [id, parent]);
+    },
+
+    members: {
+      // Live rows only: a soft delete removes the row from the checksum, which counts as a change.
+      // Role is not granted, and no access decision depends on it.
+      async checksums() {
+        return sql`
+          SELECT project_id::text AS "projectId", workspace_id::text AS "workspaceId",
+                 md5(string_agg(concat_ws(':', id, member_id, is_active), ',' ORDER BY id)) AS checksum
+            FROM project_members WHERE deleted_at IS NULL
+           GROUP BY project_id, workspace_id`;
+      },
+      async membersOf(projectId) {
+        return sql`
+          SELECT id::text AS id, member_id::text AS "userId" FROM project_members
+           WHERE project_id = ${projectId}::uuid AND deleted_at IS NULL`;
+      },
     },
 
     async accessFor(userId) {
