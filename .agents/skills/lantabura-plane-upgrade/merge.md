@@ -35,7 +35,7 @@ Special cases:
   Also compare with `lantabura/reference/*.live` (what production runs today) and say if upstream changed
   something the production files do not have.
 - **`.gitignore`:** keep the `!lantabura/scripts/` line.
-- **`AGENTS.md`:** keep the section "Upgrading the Lantabura fork" and its marker.
+- **`AGENTS.md`:** keep the section "Lantabura fork" and its marker.
 
 When nothing conflicts, the merge can still break a touchpoint silently (an upstream rename changes what the
 fork's code calls). Step 2 finds those.

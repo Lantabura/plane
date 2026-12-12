@@ -232,10 +232,10 @@ touchpoints:
   - file: AGENTS.md
     markers: 1
     feature: infra
-    purpose: Section that points agents to the upgrade skill (HTML comment marker).
+    purpose: Section that points agents to LANTABURA.md, STATUS.md, the rules and the upgrade skill (HTML comment marker).
     assumes:
       - "AGENTS.md exists at the repo root and is read by coding agents"
-    verify: "The section `Upgrading the Lantabura fork` is still present after the merge."
+    verify: "The section `Lantabura fork` is still present after the merge."
 
 # Upstream files and symbols the fork's code READS. No edit, no marker.
 dependencies:

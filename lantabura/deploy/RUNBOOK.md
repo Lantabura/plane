@@ -149,8 +149,8 @@ And in a browser, logged in with two accounts: the acceptance rows the release t
 features), an attachment opens, DevTools → Network → `events` stays open and gets a `: ping` every 20 s. Tabs that
 were open before the restart run the old frontend until reloaded.
 
-**C.6 Record:** tell the user the dump file, the downtime, and the results; update `LANTABURA.md` if it names the
-running release.
+**C.6 Record:** tell the user the dump file, the downtime, and the results. Update `lantabura/STATUS.md` ("Live
+on staging", "Releases", "Next") and commit it; pushing that commit is one more push to ask for.
 
 ## Rollback
 

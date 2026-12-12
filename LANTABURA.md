@@ -2,6 +2,46 @@
 
 Plane `v1.5.1` with realtime updates: changes made by others appear in open tabs within 1–3 s,
 without a page reload. The full specification is [`lantabura/SPEC.md`](lantabura/SPEC.md).
+What runs on the server now, what is next and what waits for a decision:
+[`lantabura/STATUS.md`](lantabura/STATUS.md). Read it before you start.
+
+## Working rules
+
+These hold for every person and every coding agent working on the fork.
+
+- **Local work is free:** branches, commits, merges, local image builds, the local stack, Playwright, restoring a
+  production dump into the local stack (delete it afterwards and say so).
+- **Ask first, every time, per step:** any push (branch, tag, images to GHCR), downloading a production dump, and
+  anything on the staging or production server (ssh, Coolify, docker there). Report the result first, then ask.
+  Permission for one step does not cover the next, and an earlier "go ahead" does not cover a later push.
+- **Data on the server is never deleted without the owner's OK per item:** dumps, Docker or Coolify volumes.
+  **Never delete Coolify `local_file_volumes` id 4** (minio uploads). Take a `pg_dump` before every deploy.
+- **Branches:** the fork is `lantabura/v1.5.1-realtime`. Work on a `lantabura/<topic>` branch cut from it; never
+  merge into `preview` or open a PR to upstream. Commits: conventional style, scope `lantabura` for docs and
+  tooling (`chore(lantabura): ...`), the app's scope for code (`feat(web): ...`, `fix(realtime): ...`).
+- **Upstream files:** keep every edit small, mark it with a `lantabura:` comment, and list it in
+  `lantabura/upstream-touchpoints.yml` in the same commit (`bun run lantabura/checks/touchpoints.ts` checks it).
+- **Before a release:** the unit tests, the four checks, `pnpm check`, and acceptance on Chromium and Firefox pass
+  locally. A failure is reported, never worked around or hidden by weakening a check.
+- **Subagents:** ask the owner how many and which model. The original owner allows at most two (Sonnet 5.5, high
+  effort on Claude) because of the token budget.
+- **Language:** reply in the language the user writes in (the team writes Indonesian). Code, commits and files
+  stay English. Indonesian UI strings follow the glossary in [`lantabura/R-ID.md`](lantabura/R-ID.md) and
+  `SPEC.md` section 6.
+
+## Setup
+
+On a new machine (Linux x86_64; the images are `linux/amd64`):
+
+- Node `22.22.0` (`.node-version`) and pnpm from `packageManager` in `package.json` (`corepack enable pnpm`).
+- Bun `1.4.5` for `apps/realtime` and `lantabura/checks` (with mise: `mise x bun@1.4.5 -- bun ...`).
+- Docker with compose and buildx, for the local stack and the image builds.
+- Playwright browsers for `lantabura/acceptance`: `cd lantabura/acceptance && npm ci && node browsers.mjs`; when one
+  is missing, `npx playwright@1.56.1 install chromium firefox` (always this version).
+- `pnpm install`, then the tests: `bun test` in `apps/realtime`, `pnpm --filter=web test`,
+  `bun test lantabura/checks`. CI runs the same (`.github/workflows/lantabura-tests.yml`) on every push to
+  `lantabura/**`; it reports but does not block a merge.
+- Access to GitHub, GHCR and the server: [`lantabura/STATUS.md`](lantabura/STATUS.md), "Access a maintainer needs".
 
 ## What is customized
 

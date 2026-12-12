@@ -48,7 +48,7 @@ release number: the first is `<tag>-lb.1`, the next `<tag>-lb.2`, and so on.
 
 1. **Base.** The branch from Part 1 already has the fork's three directories and the pointers. Update the
    versions (merge.md section 5). Re-apply the non-code touchpoints: `.gitignore` (`!lantabura/scripts/`),
-   `AGENTS.md` (section "Upgrading the Lantabura fork"), `apps/web/package.json` (`test` script, `vitest`
+   `AGENTS.md` (section "Lantabura fork"), `apps/web/package.json` (`test` script, `vitest`
    devDependency), `apps/web/vitest.config.ts`, then `pnpm install --lockfile-only`.
 2. **Re-apply each touchpoint of the stage.** For an entry:
    - see the fork's edit: `git diff $BASE..$OLD_BRANCH -- <file>`;

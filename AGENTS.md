@@ -58,9 +58,18 @@ Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the
 
 Open PRs against `preview`. New `.py`, `.ts` and `.tsx` files need the `COPYRIGHT.txt` header (checked in CI, see `COPYRIGHT_CHECK.md`).
 
-## Upgrading the Lantabura fork
+## Lantabura fork
 
-<!-- lantabura: pointer to the fork's upgrade skill -->
+<!-- lantabura: entry point for agents working on the fork -->
 
-To upgrade this fork to a newer upstream Plane release, read and follow
-`.agents/skills/lantabura-plane-upgrade/SKILL.md`. Overview: `LANTABURA.md`, "Upgrade to a newer Plane".
+This repository is the Lantabura fork of Plane `v1.5.1` (realtime sync, Indonesian, project entities). Before any
+work on it, read `LANTABURA.md` (what the fork is, setup, working rules, build, test, deploy) and
+`lantabura/STATUS.md` (what runs on the server now, what is next, open decisions). They override the generic
+upstream notes above where they differ: fork branches are `lantabura/*` and are never merged into `preview`.
+
+- **Permissions:** local work is free. Ask the user, every time and per step, before any push (branch, image,
+  tag) and before anything on the staging or production server. Report first, then ask.
+- **Upgrade to a newer upstream Plane:** read and follow `.agents/skills/lantabura-plane-upgrade/SKILL.md`.
+- **Release `lb.<N>` and deploy:** `lantabura/deploy/RUNBOOK.md`.
+- **Translations:** `.claude/skills/translate/SKILL.md` (any agent can read it).
+- Reply in the user's language; code, commits and files stay English.
