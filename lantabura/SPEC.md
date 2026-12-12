@@ -209,7 +209,14 @@ No live DB needed (inject rows).
     observable set in `apps/web/lantabura/`, plus one class hook in the card components.
 - `notification` for the current workspace → `getUnreadNotificationsCount(slug)` and refresh the
   notification list without resetting scroll (use the store's existing non-init loader).
-- `entity`/`workspace` events: ignored in R1 (log at debug level only).
+- `entity`/`workspace` events: ignored in R1 (log at debug level only). R2 (`v1.5.1-lb.3`) handles the
+  kinds `state`, `label`, `cycle`, `module` and `member` in `apps/web/lantabura/realtime/entity-sync.ts`:
+  the whole list of that project is refetched with the store's own fetch function (the stores only add,
+  so entries gone from the response are dropped), debounced 300 ms per kind and project, one request in
+  flight plus one trailing, and only for lists this tab has loaded. A work item that names a state,
+  label, cycle, module or assignee the loaded list lacks triggers the same refetch, so a lost or late
+  entity event does not leave a card without its column. `view`, `page`, `estimate` and `project`
+  events are still only logged.
 - If the realtime service is down, Plane works exactly as upstream; no banner, no error toasts.
 - Rate limit: realtime traffic never hits the `web` container (limit 300/min/IP there); SSE goes to
   `realtime`, data to `api` (no limit for logged-in users). Keep request volume low anyway.
