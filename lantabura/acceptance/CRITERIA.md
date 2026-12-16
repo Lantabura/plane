@@ -83,7 +83,7 @@ for a burst.
 | #   | Criterion                                                                                                  | Covered by                                                       |
 | --- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 1   | Open workspace view (spreadsheet only in v1.5.1): a remote change of its order or properties is applied. | script `r5.mjs` `1`; unit `page-sync.test.ts`                     |
-| 2   | Open project view: a saved remote change of its filters is applied; unsaved local layout survives focus.  | script `r5.mjs` `2`; unit `page-sync.test.ts`                     |
+| 2   | Open project view: a saved remote change of its filters is applied; unsaved local layout survives focus.  | script `r5.mjs` `2`, `2b`; unit `page-sync.test.ts`               |
 | 3   | B has unsaved filter changes in the open view: they stay, and a toast names who changed the view.         | manual; unit `page-sync.test.ts` (`decideViewFilters`)            |
 | 4   | Your Work and workspace views: a work item with an unknown state or label makes B refetch that list.      | unit `page-sync.test.ts` ("safety net")                           |
 | 5   | Intake: a new, renamed or deleted intake work item follows in B's list; accept/decline/snooze follow.     | script `r5.mjs` `3a`–`3c`; unit `intake-sync.test.ts`; manual     |

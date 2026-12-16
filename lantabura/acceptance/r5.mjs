@@ -110,6 +110,29 @@ if (want("2")) {
     shownBefore && ok(s) && !reloaded,
     `${shownBefore ? "" : "row not shown before, "}${fmt(s)}${reloaded ? ", reloaded" : ""}`
   );
+
+  // an unsaved layout survives the window getting focus again (upstream refetched the view's filters on focus)
+  const boardMarkers = () =>
+    b.page.evaluate(() => document.querySelectorAll('[class*="kanban"], [id*="kanban"]').length);
+  // the layout buttons are labelled in the user's language
+  await b.page
+    .locator('button[aria-label="Tata Letak Papan"], button[aria-label="Board layout"]')
+    .first()
+    .click({ force: true });
+  await sleep(2500);
+  const switched = (await boardMarkers()) > 0;
+  await b.page.evaluate(() => {
+    window.dispatchEvent(new Event("focus"));
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await sleep(3000);
+  const kept = (await boardMarkers()) > 0;
+  record(
+    "2b",
+    "project view: an unsaved Kanban layout stays when the window gets focus again",
+    switched && kept,
+    `switched ${switched}, kept ${kept}`
+  );
   await api(a.context, "DELETE", `${base}/views/${view.id}/`).catch(() => {});
 }
 
