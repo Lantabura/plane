@@ -23,7 +23,7 @@ curl -fsS -m 5 -o /dev/null "$BASE_URL/realtime/health" || { echo "the local sta
 mkdir -p out
 failed=0
 for b in "${browsers[@]}"; do
-  for script in rid smoke r2 r3; do
+  for script in rid smoke r2 r3 r5; do
     echo "=== $b: $script.mjs"
     BROWSER="$b" node "$script.mjs" >"out/$b-$script.log" 2>&1
     code=$?

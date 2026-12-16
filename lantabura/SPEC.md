@@ -230,8 +230,15 @@ No live DB needed (inject rows).
   entity event does not leave a card without its column. R3 (`v1.5.1-lb.4`): `estimate` uses the same
   path; `project` refetches the project list (`project-sync.ts`: sidebar, a project this user lost shows a
   toast and leaves its pages); `view` and the `issue` events of all projects drive Your Work, the
-  workspace views and the view lists (`page-sync.ts`), patched in place with the highlight. `page`
-  events are still only logged.
+  workspace views and the view lists (`page-sync.ts`), patched in place with the highlight. R3 part 2 (`v1.5.1-lb.5`):
+  an open workspace or project view shows its filters, display filters and display properties as saved
+  elsewhere, unless the user has unsaved changes (then a toast names who changed it); the lists outside the
+  board run the safety net; a `project` event naming the open project fetches its detail; Intake
+  (`intake-sync.ts`), the Pages list and the open page (`pages-sync.ts`) and Home (`home-sync.ts`) follow
+  their events. `page` events come from a checksum per (page, project) over name, access, lock, archive,
+  parent, owner and deletes (`apps/realtime/src/page-watch.ts`), not from `updated_at`: archiving sets the date
+  `archived_at` with raw SQL, and every saved description moves `updated_at`. A private page goes to its owner
+  alone, except once when it turns private (so it leaves the others' lists).
 - If the realtime service is down, Plane works exactly as upstream; no banner, no error toasts.
 - Rate limit: realtime traffic never hits the `web` container (limit 300/min/IP there); SSE goes to
   `realtime`, data to `api` (no limit for logged-in users). Keep request volume low anyway.

@@ -75,6 +75,27 @@ Manual: created/subscribed tabs, project view list, a remote filter change of th
 the toast for a project deleted by someone else ("Kamu tidak lagi punya akses ..."), and Firefox no longer
 logging "connection interrupted" when the page is left (the stream closes on `pagehide`).
 
+## R3 part 2 (`v1.5.1-lb.5`)
+
+Every change reaches B within 3 s, without a reload, a loader or a flicker; at most 1–2 requests per kind
+for a burst.
+
+| #   | Criterion                                                                                                  | Covered by                                                       |
+| --- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 1   | Open workspace view: a remote change of its display filters (order, layout) is applied.                   | script `r5.mjs` `1`; unit `page-sync.test.ts`                     |
+| 2   | Open project view: a remote change of its filters is applied.                                             | script `r5.mjs` `2`; unit `page-sync.test.ts`                     |
+| 3   | B has unsaved filter changes in the open view: they stay, and a toast names who changed the view.         | manual; unit `page-sync.test.ts` (`decideViewFilters`)            |
+| 4   | Your Work and workspace views: a work item with an unknown state or label makes B refetch that list.      | unit `page-sync.test.ts` ("safety net")                           |
+| 5   | Intake: a new, renamed or deleted intake work item follows in B's list; accept/decline/snooze follow.     | script `r5.mjs` `3a`–`3c`; unit `intake-sync.test.ts`; manual     |
+| 6   | Project detail: a remote change of the open project (features, name) is fetched.                          | script `r5.mjs` `4`; unit `project-sync.test.ts`                  |
+| 7   | Pages list: a new or renamed public page follows; a private page of A never shows in B.                   | script `r5.mjs` `5a`–`5c`; unit `apps/realtime/tests/page-watch.test.ts` |
+| 8   | Open page: locked by A, B's editor turns read-only; deleted by A, B gets a toast and lands on Pages.      | script `r5.mjs` `6a`, `6b`; unit `pages-sync.test.ts`              |
+| 9   | Home: a renamed recent work item follows; stickies and quick links are not synced.                        | script `r5.mjs` `7`; unit `home-core.test.ts`                     |
+| -   | No console errors in B.                                                                                    | script `r5.mjs` `9-console`                                       |
+
+Manual: archive and unarchive in the Pages list, a page turned private (it leaves B's list), accept, decline
+and snooze in Intake, layout change of a project view, criterion 3 in both views.
+
 ## Failing criterion
 
 A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work

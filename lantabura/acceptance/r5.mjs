@@ -1,0 +1,206 @@
+/* oxlint-disable eslint/no-await-in-loop -- sequential browser script */
+// R3 part 2 (lb.5): workspace view display filters, the open project view, Intake, project detail, the Pages
+// list and an open page, Home. A changes things through the API, B watches. Ids match CRITERIA.md "R3 part 2".
+import { launch, login, api, useProject, isIgnoredConsole, WS, P, BASE, sleep } from "./lib.mjs";
+
+const ONLY = process.env.ONLY?.split(",");
+const want = (id) => !ONLY || ONLY.some((o) => id.startsWith(o));
+const rnd = Math.random().toString(36).slice(2, 6);
+const results = [];
+const record = (id, name, pass, detail) => {
+  results.push({ id, name, pass });
+  console.log(`${pass ? "PASS" : "FAIL"}  ${id}  ${name}  ${detail ?? ""}`);
+};
+
+const browser = await launch();
+const a = await login(browser, "a");
+const b = await login(browser, "b");
+await useProject(a.context);
+const base = `/api/workspaces/${WS}/projects/${P}`;
+
+const consoleErrors = [];
+const requests = [];
+b.page.on("console", (m) => {
+  if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200));
+});
+b.page.on("pageerror", (e) => consoleErrors.push(`pageerror: ${String(e).slice(0, 200)}`));
+b.page.on("request", (r) => {
+  if (r.method() === "GET") requests.push({ t: Date.now(), url: r.url() });
+});
+
+const hasText = (text) => b.page.evaluate((needle) => document.body.innerText.includes(needle), text);
+const highlighted = () => b.page.evaluate(() => document.querySelectorAll(".lantabura-remote-highlight").length);
+/** polls until pred() is truthy; returns seconds or null */
+const until = async (pred, ms = 8000) => {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    if (await pred()) return (Date.now() - t0) / 1000;
+    await sleep(100);
+  }
+  return null;
+};
+const fmt = (s) => (s === null ? "not within 8 s" : `${s.toFixed(1)} s`);
+const ok = (s) => s !== null && s <= 3.5;
+const fetchedAfter = (t0, re) => () => requests.some((r) => r.t >= t0 && re.test(r.url));
+const settle = async (url) => {
+  await b.page.goto(url);
+  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await sleep(2000);
+};
+/** Counts the page reloads of B: a realtime change must never navigate. */
+let navigations = 0;
+b.page.on("framenavigated", (frame) => {
+  if (frame === b.page.mainFrame()) navigations += 1;
+});
+const noReload = async (fn) => {
+  const before = navigations;
+  const value = await fn();
+  return { value, reloaded: navigations !== before };
+};
+const issues = async () => (await api(a.context, "GET", `${base}/v2/issues/?per_page=100`)).results;
+
+// ---- 1: display filters of an open workspace view ----
+if (want("1")) {
+  const view = await api(a.context, "POST", `/api/workspaces/${WS}/views/`, {
+    name: `R5 View ${rnd}`,
+    access: 1,
+    display_filters: { layout: "spreadsheet", order_by: "-created_at" },
+  });
+  await settle(`${BASE}/${WS}/workspace-views/${view.id}/`);
+  const t0 = Date.now();
+  const { value: s, reloaded } = await noReload(async () => {
+    await api(a.context, "PATCH", `/api/workspaces/${WS}/views/${view.id}/`, {
+      display_filters: { layout: "spreadsheet", order_by: "priority" },
+    });
+    return until(fetchedAfter(t0, /order_by=priority/));
+  });
+  record("1", "workspace view: a remote display filter change (order) is applied in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  await api(a.context, "DELETE", `/api/workspaces/${WS}/views/${view.id}/`).catch(() => {});
+}
+
+// ---- 2: filters of an open project view ----
+if (want("2")) {
+  const all = await issues();
+  const urgent = all.find((i) => i.priority === "urgent") ?? all[0];
+  if (urgent.priority !== "urgent") await api(a.context, "PATCH", `${base}/issues/${urgent.id}/`, { priority: "urgent" });
+  const other = all.find((i) => i.priority !== "urgent" && i.id !== urgent.id && all.filter((j) => j.name === i.name).length === 1);
+  const view = await api(a.context, "POST", `${base}/views/`, {
+    name: `R5 PView ${rnd}`,
+    rich_filters: { priority__in: other.priority },
+    display_filters: { layout: "list" },
+  });
+  await settle(`${BASE}/${WS}/projects/${P}/views/${view.id}/`);
+  const shownBefore = await hasText(other.name);
+  const { value: s, reloaded } = await noReload(async () => {
+    await api(a.context, "PATCH", `${base}/views/${view.id}/`, { rich_filters: { priority__in: "urgent" } });
+    return until(async () => !(await hasText(other.name)) && (await hasText(urgent.name)));
+  });
+  record(
+    "2",
+    "project view: a remote filter change is applied in B",
+    shownBefore && ok(s) && !reloaded,
+    `${shownBefore ? "" : "row not shown before, "}${fmt(s)}${reloaded ? ", reloaded" : ""}`
+  );
+  await api(a.context, "DELETE", `${base}/views/${view.id}/`).catch(() => {});
+}
+
+// ---- 3: Intake ----
+if (want("3")) {
+  await api(a.context, "PATCH", `${base}/`, { intake_view: true });
+  await settle(`${BASE}/${WS}/projects/${P}/intake/`);
+  const name = `R5 Intake ${rnd}`;
+  const { value: s, reloaded } = await noReload(async () => {
+    await api(a.context, "POST", `${base}/intake-issues/`, { issue: { name, priority: "none" } });
+    return until(() => hasText(name));
+  });
+  record("3a", "Intake: a new intake work item shows in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  const list = await api(a.context, "GET", `${base}/intake-issues/`);
+  const rows = Array.isArray(list) ? list : (list.results ?? []);
+  const row = rows.find((r) => (r.issue?.name ?? r.name) === name);
+  const issueId = row?.issue?.id ?? row?.issue_detail?.id ?? row?.id;
+  if (issueId) {
+    const renamed = `${name} renamed`;
+    await api(a.context, "PATCH", `${base}/intake-issues/${issueId}/`, { issue: { name: renamed } });
+    const r = await until(() => hasText(renamed));
+    record("3b", "Intake: a renamed intake work item follows in B", ok(r), fmt(r));
+    await api(a.context, "DELETE", `${base}/intake-issues/${issueId}/`).catch(() => {});
+    const d = await until(async () => !(await hasText(renamed)));
+    record("3c", "Intake: a deleted intake work item leaves B's list", ok(d), fmt(d));
+  } else record("3b", "Intake: the created item was found through the API", false, JSON.stringify(rows[0]).slice(0, 200));
+}
+
+// ---- 4: project detail ----
+if (want("4")) {
+  await settle(`${BASE}/${WS}/projects/${P}/issues/`);
+  const project = await api(a.context, "GET", `${base}/`);
+  const t0 = Date.now();
+  await api(a.context, "PATCH", `${base}/`, { module_view: !project.module_view });
+  const s = await until(fetchedAfter(t0, new RegExp(`/projects/${P}/(\\?|$)`)));
+  record("4", "project detail: a remote feature toggle makes B fetch the open project's detail", ok(s), fmt(s));
+  await api(a.context, "PATCH", `${base}/`, { module_view: project.module_view });
+}
+
+// ---- 5, 6: Pages list and an open page ----
+if (want("5") || want("6")) {
+  await api(a.context, "PATCH", `${base}/`, { page_view: true });
+  await settle(`${BASE}/${WS}/projects/${P}/pages/`);
+  const name = `R5 Page ${rnd}`;
+  const { value: s, reloaded } = await noReload(async () => {
+    const created = await api(a.context, "POST", `${base}/pages/`, { name, access: 0 });
+    globalThis.r5Page = created;
+    return until(() => hasText(name));
+  });
+  const page = globalThis.r5Page;
+  record("5a", "Pages list: a new public page shows in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  const renamed = `${name} renamed`;
+  await api(a.context, "PATCH", `${base}/pages/${page.id}/`, { name: renamed });
+  let r = await until(() => hasText(renamed));
+  record("5b", "Pages list: a renamed page follows in B", ok(r), fmt(r));
+
+  const secret = `R5 Private ${rnd}`;
+  await api(a.context, "POST", `${base}/pages/`, { name: secret, access: 1 });
+  await sleep(3000);
+  record("5c", "Pages list: A's new private page does not show in B", !(await hasText(secret)));
+
+  if (want("6")) {
+    await settle(`${BASE}/${WS}/projects/${P}/pages/${page.id}/`);
+    await api(a.context, "POST", `${base}/pages/${page.id}/lock/`, {});
+    r = await until(() => b.page.evaluate(() => !document.querySelector('.ProseMirror[contenteditable="true"]')));
+    record("6a", "open page locked by A: B's editor turns read-only", ok(r), fmt(r));
+    await api(a.context, "DELETE", `${base}/pages/${page.id}/lock/`, {}).catch(() => {});
+    await api(a.context, "POST", `${base}/pages/${page.id}/archive/`, {});
+    await sleep(1500);
+    await api(a.context, "DELETE", `${base}/pages/${page.id}/`);
+    r = await until(() => /\/pages\/?$/.test(new URL(b.page.url()).pathname));
+    record("6b", "open page deleted by A: B is taken to the Pages list", ok(r), `${fmt(r)}, at ${new URL(b.page.url()).pathname}`);
+  }
+}
+
+// ---- 7: Home ----
+if (want("7")) {
+  const all = await issues();
+  const x = all.find((i) => all.filter((j) => j.name === i.name).length === 1);
+  // a visit puts the work item into B's recents
+  await settle(`${BASE}/${WS}/projects/${P}/issues/${x.id}/`);
+  await settle(`${BASE}/${WS}/`);
+  const listed = await hasText(x.name);
+  const renamed = `${x.name} ${rnd}`;
+  const { value: s, reloaded } = await noReload(async () => {
+    await api(a.context, "PATCH", `${base}/issues/${x.id}/`, { name: renamed });
+    return until(() => hasText(renamed));
+  });
+  record(
+    "7",
+    "Home: a renamed recent work item follows in B, without reload",
+    listed && ok(s) && !reloaded,
+    `${listed ? "" : "not in recents, "}${fmt(s)}${reloaded ? ", reloaded" : ""}`
+  );
+  await api(a.context, "PATCH", `${base}/issues/${x.id}/`, { name: x.name });
+}
+
+await sleep(1000);
+const relevant = consoleErrors.filter((e) => !isIgnoredConsole(e));
+record("9-console", "no console errors on B", relevant.length === 0, relevant.slice(0, 3).join(" || "));
+console.log(JSON.stringify(results.map((r) => ({ id: r.id, pass: r.pass }))));
+await browser.close();
+process.exit(results.every((r) => r.pass) ? 0 : 1);
