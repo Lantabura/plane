@@ -84,7 +84,8 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 - Guests may receive ids of work items they cannot read (accepted, `SPEC.md`).
 - `lb.4` gaps (workspace view display filters, safety net outside the board) are closed in `lb.5`.
 - `lb.5`: the automatic wake-up of a snoozed intake item (`QuerySet.update`) sends no event (the Open tab
-  already treats a passed `snoozed_till` as pending); page names in Home's Recents do not follow; an open
+  already treats a passed `snoozed_till` as pending); page names in Home's Recents do not follow; a work item made with quick add on a board does not
+  enter Recents (only the create modal records a visit); Recents holds the server's 20 entries by first visit; an open
   intake item may cost up to 6 requests per burst (list, item, four sections).
 
 ## Branches and tags

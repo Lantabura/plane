@@ -91,7 +91,7 @@ for a burst.
 | 7   | Pages list: a new or renamed public page follows; a private page of A never shows in B.                   | script `r5.mjs` `5a`–`5c`; unit `apps/realtime/tests/page-watch.test.ts` |
 | 8   | Open page: locked by A, B's editor turns read-only; deleted by A, B gets a toast and lands on Pages.      | script `r5.mjs` `6a`, `6b`; unit `pages-sync.test.ts`              |
 | 9   | Home: a renamed recent work item follows; stickies and quick links are not synced.                        | script `r5.mjs` `7`; unit `home-core.test.ts`                     |
-| 10  | Home: the work item opened last is first in Recents (upstream sorts by first visit).                      | script `r5.mjs` `7b`                                               |
+| 10  | Home: the work item opened last is first in Recents, at once; a work item B creates shows there.         | script `r5.mjs` `7b`, `7d`, `7e`; unit `home-recents.test.ts`      |
 | 11  | A peek outside its project (Home) shows label names, cycle and module: the project's lists are loaded.    | script `r5.mjs` `7c`; unit `entity-sync.test.ts` ("ensureLoaded") |
 | -   | No console errors in B.                                                                                    | script `r5.mjs` `9-console`                                       |
 
