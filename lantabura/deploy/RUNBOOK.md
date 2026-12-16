@@ -22,7 +22,8 @@ Caddyfile binds removed) and the pending cleanup of the old resources are in
 **Permissions.** Everything under "Laptop" is free. Every push, and every step on the server, needs the user's
 explicit OK, asked per step. An earlier "go ahead" does not cover the next step.
 
-Below, `N` is the new release and `M` the one running now (`N-1` unless a release was skipped):
+Below, `N` is the new release and `M` the one running now (`N-1` unless a release was skipped). A fix of a
+release that was pushed but never deployed gets `<N>.<M>` (`lb.4.1`), because a pushed tag never changes:
 
 ```bash
 N=4; M=3

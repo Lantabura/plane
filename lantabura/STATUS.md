@@ -20,7 +20,7 @@ Last update: 2026-12-16.
 
 The branch `lantabura/v1.5.1-realtime` is ahead of the live commit only with tooling and docs (skill, checks,
 acceptance scripts, runbook): nothing under `apps/` or `packages/` changed, so an image built from it would equal
-`lb.3`. They line up again with `lb.4`.
+`lb.3`. They line up again with `lb.4.1`.
 
 ## Releases
 
@@ -36,8 +36,10 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **`lb.4` = R3 part 1** (scope grilled with the user on 2026-12-16), built on branch `lantabura/lb4`, tested
-   locally, **not deployed yet**:
+1. **`lb.4.1` = R3 part 1** (scope grilled with the user on 2026-12-16), built on branch `lantabura/lb4`,
+   tested locally, **not deployed yet**. `lb.4` (tag and images on GHCR, `7c24f65749`) is never deployed: the
+   user's manual test found Home flickering on every project event (the store's project fetch sets its loader),
+   fixed in `lb.4.1`, the name the user chose. The release scripts accept `lb.<N>.<M>` for such fixes. Content:
    - sidebar project list; the toast and redirect when this user loses a project (`project-sync.ts`);
    - Your Work (assigned, created, subscribed), workspace views (list, filters, work items), the project
      view list (`page-sync.ts`);

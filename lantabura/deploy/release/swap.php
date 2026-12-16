@@ -4,7 +4,7 @@
 $from = getenv('FROM'); $to = getenv('TO');
 $s = App\Models\Service::find(6);
 if ($s === null || $s->uuid !== 'rq9vi9ymq7vqo6yl7iq2qv2g') { echo "ABORT wrong service\n"; return; }
-$re = fn ($t) => '/(ghcr\.io\/lantabura\/plane-(?:web|proxy|realtime)):' . preg_quote($t, '/') . '(?![0-9])/';
+$re = fn ($t) => '/(ghcr\.io\/lantabura\/plane-(?:web|proxy|realtime)):' . preg_quote($t, '/') . '(?![0-9.])/';
 $raw = $s->docker_compose_raw;
 $n = preg_match_all($re($from), $raw); $m = preg_match_all($re($to), $raw);
 if ($n !== 3 || $m !== 0) { echo "ABORT expected 3 x $from and 0 x $to, found $n and $m\n"; return; }

@@ -23,7 +23,8 @@ usage() {
 
 [[ $# -ge 1 && $# -le 2 ]] || usage
 N="$1"
-[[ "$N" =~ ^[1-9][0-9]*$ ]] || usage
+# a fix release of an unreleased lb.<N> is lb.<N>.<M> (lb.4.1)
+[[ "$N" =~ ^[1-9][0-9]*(\.[1-9][0-9]*)?$ ]] || usage
 PUSH=0
 if [[ $# -eq 2 ]]; then
   [[ "$2" == "--push" ]] || usage

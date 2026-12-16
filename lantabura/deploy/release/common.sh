@@ -6,7 +6,7 @@ W="${W:-/root/lantabura-release}"                  # these scripts and the stamp
 G=/data/coolify/services/$P/docker-compose.yml     # the compose Coolify generates from the raw compose
 
 need_tags() {
-  [[ "${FROM:-}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-lb\.[0-9]+$ && "${TO:-}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-lb\.[0-9]+$ ]] || {
+  [[ "${FROM:-}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-lb\.[0-9]+(\.[0-9]+)?$ && "${TO:-}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-lb\.[0-9]+(\.[0-9]+)?$ ]] || {
     echo "set FROM and TO, for example FROM=v1.5.1-lb.3 TO=v1.5.1-lb.4" >&2
     exit 2
   }
