@@ -76,6 +76,8 @@ export type TPageEnv = {
     loadedProjectIds: () => string[];
     refetchProjectViews: (workspaceSlug: string, projectId: string) => Promise<void>;
   };
+  /** Each work item the list now holds as the server has it: the safety net for unknown states or labels. */
+  onApplied?: (issue: TIssue) => void;
   localWrites?: Pick<typeof localWrites, "lastWriteAt" | "latestWriteAt">;
   now?: () => number;
 };
@@ -156,6 +158,7 @@ export const createPageSyncCore = (env: TPageEnv): TPageSync => {
       (item): TBoardChange => ({ issueId: item.issueId, actors: item.actors, deferred: item.deferred })
     );
     if (nowList.apply(changes, issues)) countRefresh.request();
+    if (env.onApplied) for (const issue of issues) env.onApplied(issue);
   };
 
   const run = async (batch: TSyncItem[]) => {

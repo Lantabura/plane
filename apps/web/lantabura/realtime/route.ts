@@ -16,6 +16,10 @@ export type TRealtimeRoute =
   | { kind: "project-views"; projectId: string }
   | { kind: "browse"; workItem: string }
   | { kind: "notifications" }
+  | { kind: "intake"; projectId: string }
+  | { kind: "pages"; projectId: string }
+  | { kind: "page"; projectId: string; pageId: string }
+  | { kind: "home" }
   | { kind: "other" };
 
 // not anchored at the start, so a base path in front of the workspace slug is fine
@@ -27,6 +31,11 @@ const WORKSPACE_VIEW = /\/workspace-views\/([^/]+)\/?$/;
 const WORKSPACE_VIEWS = /\/workspace-views\/?$/;
 // `/views/<id>` is a board of its own (see BOARD)
 const PROJECT_VIEWS = /\/projects\/([^/]+)\/views\/?$/;
+const INTAKE = /\/projects\/([^/]+)\/intake\/?$/;
+const PAGES = /\/projects\/([^/]+)\/pages\/?$/;
+const PAGE = /\/projects\/([^/]+)\/pages\/([^/]+)\/?$/;
+// the workspace root: one path segment, the slug
+const HOME = /^\/[^/]+\/?$/;
 
 const SCOPES: Record<string, TBoardScope> = { cycles: "cycle", modules: "module", views: "view" };
 
@@ -47,5 +56,12 @@ export const parseRoute = (pathname: string): TRealtimeRoute => {
   if (WORKSPACE_VIEWS.test(pathname)) return { kind: "workspace-views" };
   const projectViews = PROJECT_VIEWS.exec(pathname);
   if (projectViews) return { kind: "project-views", projectId: projectViews[1] };
+  const intake = INTAKE.exec(pathname);
+  if (intake) return { kind: "intake", projectId: intake[1] };
+  const pages = PAGES.exec(pathname);
+  if (pages) return { kind: "pages", projectId: pages[1] };
+  const page = PAGE.exec(pathname);
+  if (page) return { kind: "page", projectId: page[1], pageId: page[2] };
+  if (HOME.test(pathname)) return { kind: "home" };
   return { kind: "other" };
 };

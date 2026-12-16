@@ -121,6 +121,7 @@ const setup = (options: { serverIds?: string[]; loaded?: { id: string; projectId
       loadedProjectIds: () => ["p1"],
       refetchProjectViews: vi.fn(async () => undefined),
     },
+    onApplied: vi.fn((_issue: TIssue) => undefined),
     localWrites: writes,
   } satisfies TPageEnv;
 
@@ -194,6 +195,15 @@ describe("which work items are asked for", () => {
     await vi.advanceTimersByTimeAsync(300);
     const [changes] = vi.mocked(list.apply).mock.calls[0];
     expect(changes).toEqual([{ issueId: "i1", actors: new Set(["b", "c"]), deferred: false }]);
+  });
+});
+
+describe("safety net", () => {
+  it("hands every work item the list now holds to the check for unknown states and labels", async () => {
+    const { sync, env } = setup({ serverIds: ["i1", "i2"] });
+    sync.onIssue(issueEvent(["i1", "i2", "gone"]));
+    await vi.advanceTimersByTimeAsync(300);
+    expect(vi.mocked(env.onApplied).mock.calls.map(([applied]) => applied.id)).toEqual(["i1", "i2"]);
   });
 });
 

@@ -23,7 +23,6 @@ describe("parseRoute", () => {
   it("does not take other project pages for a board", () => {
     for (const path of [
       "/acme/projects/p1/cycles/",
-      "/acme/projects/p1/pages/",
       "/acme/projects/p1/archives/issues/",
       "/acme/settings/projects/p1/",
     ]) {
@@ -64,5 +63,13 @@ describe("parseRoute", () => {
 
   it("keeps a single project view a board", () => {
     expect(parseRoute("/acme/projects/p1/views/v1/")).toMatchObject({ kind: "board", scope: "view", scopeId: "v1" });
+  });
+
+  it("recognises Intake, the Pages list, a page and Home", () => {
+    expect(parseRoute("/acme/projects/p1/intake/")).toEqual({ kind: "intake", projectId: "p1" });
+    expect(parseRoute("/acme/projects/p1/pages")).toEqual({ kind: "pages", projectId: "p1" });
+    expect(parseRoute("/acme/projects/p1/pages/g1/")).toEqual({ kind: "page", projectId: "p1", pageId: "g1" });
+    expect(parseRoute("/acme/")).toEqual({ kind: "home" });
+    expect(parseRoute("/acme")).toEqual({ kind: "home" });
   });
 });

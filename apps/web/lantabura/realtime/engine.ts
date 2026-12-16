@@ -21,9 +21,12 @@ import { watchDrag, watchTitleInput } from "./dom-guards";
 import { createEntityAdapters } from "./entity-stores";
 import { createEntitySync, routeEntityEvent } from "./entity-sync";
 import { highlightIssue } from "./highlight";
+import { createHomeSync } from "./home-sync";
+import { createIntakeSync } from "./intake-sync";
 import { localWrites } from "./local-writes";
 import { createNotificationSync } from "./notification-sync";
 import { createPageSync } from "./page-sync";
+import { createPagesSync } from "./pages-sync";
 import { createProjectSync } from "./project-sync";
 import { parseRoute } from "./route";
 import { backoffDelay, createCoalescer, isTabVisible, LOCAL_WRITE_HOLD_MS, SyncScheduler } from "./scheduler";
@@ -312,7 +315,9 @@ export const startRealtime = (rootStore: RootStore) => {
   const handleEntityEvent = (event: TEntityEvent) => {
     sawStream();
     // several modules may care about one event (a view list and the view's work items), so all are asked
-    const handled = [projectSync.onEntity(event), pageSync.onEntity(event)].some(Boolean);
+    const handled = [projectSync.onEntity(event), pageSync.onEntity(event), ...r3.map((m) => m.onEntity(event))].some(
+      Boolean
+    );
     if (!routeEntityEvent(event, rootStore.workspaceRoot.currentWorkspace?.id, entitySync) && !handled) {
       console.debug("[realtime] ignored entity event", event.e);
     }
@@ -322,6 +327,7 @@ export const startRealtime = (rootStore: RootStore) => {
     sawStream();
     if (event.w !== rootStore.workspaceRoot.currentWorkspace?.id) return;
     pageSync.onIssue(event);
+    for (const module of r3) module.onIssue(event);
     const route = currentRoute();
     const open = getOpenIssues(rootStore, route);
     const related = getRelatedIssues(rootStore, open);
@@ -343,6 +349,7 @@ export const startRealtime = (rootStore: RootStore) => {
     entitySync.refreshAll();
     projectSync.catchUp();
     pageSync.catchUp();
+    for (const module of r3) module.catchUp();
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
     if (!workspaceId) return;
     for (const [issueId, projectId] of getOpenIssues(rootStore, currentRoute())) {
@@ -361,7 +368,9 @@ export const startRealtime = (rootStore: RootStore) => {
   });
   const notifications = createNotificationSync(rootStore);
   const projectSync = createProjectSync(rootStore);
-  const pageSync = createPageSync(rootStore);
+  const pageSync = createPageSync(rootStore, { onApplied: entitySync.checkReferences });
+  // R3 part 2: Intake, the Pages list and open page, Home
+  const r3 = [createIntakeSync(rootStore), createPagesSync(rootStore), createHomeSync(rootStore)];
   const connection = new RealtimeConnection({
     onHello: (event) => {
       me = event.me;
@@ -406,6 +415,7 @@ export const startRealtime = (rootStore: RootStore) => {
     notifications.dispose();
     projectSync.dispose();
     pageSync.dispose();
+    for (const module of r3) module.dispose();
     drag.dispose();
     titleInput.dispose();
   };
