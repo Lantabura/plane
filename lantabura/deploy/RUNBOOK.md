@@ -119,11 +119,17 @@ image lines**, the minio bind `/mnt/data/plane/uploads:/export`, and every volum
 `rq9vi9ymq7vqo6yl7iq2qv2g_`. Any other volume name means an empty database after the restart: **do not restart**;
 run the swap back (`FROM=$TO TO=$FROM bash swap.sh`) and report.
 
+A Coolify update since the last release makes the generated compose differ in more than the three image lines,
+because Coolify writes the file anew in its current format. `lb.4.1` (Coolify 4.7.10 → 4.7.11): 14 labels
+`coolify.version` and 14 new `stop_grace_period: 30s`, one per service. That is Coolify's own format, not a change
+of the service: check that nothing else (environment, ports, volumes, binds) differs, report it, then restart.
+
 (The UI way gives the same result: Plane service → **Edit Compose File** → change the three tags → **Save**. The
 script is preferred because it checks the counts and never touches anything else.)
 
 **C.4 Restart:** `bash restart.sh` (the **Restart** button, not "Pull latest images"). Downtime starts: about
-30 seconds for `lb.3`. From the laptop you can watch it come back:
+30 seconds for `lb.3`, about 2 minutes for `lb.4.1` (the API answered only at 08:10:47 UTC after a restart at
+08:08:37; its container reports healthy earlier). From the laptop you can watch it come back:
 
 ```bash
 until curl -sf -m 5 https://<plane-domain>/realtime/health | grep -q '"ok":true'; do sleep 5; done

@@ -4,8 +4,17 @@
 set -uo pipefail
 . "$(dirname "$0")/common.sh"
 STAMP=$(cat "$W/stamp")
+# Coolify stops every container before it starts them again, so "all running ones are healthy" is true early
+# (lb.4.1: two were left). Wait for as many containers as before, all healthy, and for the API itself: its
+# healthcheck passes about a minute before gunicorn answers.
+EXPECTED=$(wc -l < "$B/mounts-before-$STAMP.txt")
 for _ in $(seq 1 100); do
-  [ "$(docker ps --filter "name=$P" --format '{{.Status}}' | grep -vc healthy)" = 0 ] && break
+  RUNNING=$(docker ps --filter "name=$P" --format '{{.Status}}' | wc -l)
+  [ "$RUNNING" -ge "$EXPECTED" ] && [ "$(docker ps --filter "name=$P" --format '{{.Status}}' | grep -vc healthy)" = 0 ] && break
+  sleep 3
+done
+for _ in $(seq 1 60); do
+  docker exec proxy-$P wget -qO /dev/null http://api:8000/api/instances/ 2>/dev/null && { echo "API-OK"; break; }
   sleep 3
 done
 docker ps --format '{{.Names}} {{.Image}} {{.Status}}' | grep -- "-$P " | sort
