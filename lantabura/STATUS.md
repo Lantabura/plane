@@ -38,15 +38,15 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **Staging check by the user** of `lb.4.1` (two accounts): sidebar, removed member, Your Work, a workspace
-   view. If it is stable, delete the oldest release dump `plane-20261211-120344.dump` (the user agreed on that
-   condition, 2026-12-16).
-2. **`lb.5` = R3 part 2:** Intake, project detail, views (filters of an open project view), pages, Home, the
+1. **`lb.5` = R3 part 2:** Intake, project detail, views (filters of an open project view), pages, Home, the
    Pages list. Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
-3. Uploads backup to another place (deferred until after `lb.4`, see below).
+2. Uploads backup to another place (deferred until after `lb.4`, see below).
 
 ## Done
 
+- **Staging check of `lb.4.1` by the user, 2026-12-16:** stable. The oldest release dump
+  `plane-20261211-120344.dump` was deleted with their OK; three are left (`pre-v1.5.1-lb.4.1`, `pre-lb3`,
+  `20261211-123504`).
 - **`lb.4.1` deployed, 2026-12-16** with the `release/` scripts for the first time (C.0–C.5 as root over SSH):
   dump `plane-20261216-080542-pre-v1.5.1-lb.4.1.dump` (4.4 MB, 110 tables), grants C.2 (`estimate_points.key,
 value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 UTC (about 2 min). Coolify had
