@@ -10,6 +10,7 @@ import type { ChangeReader } from "./change-source";
 import { changeRow, type ChecksumReader } from "./checksum-watch";
 import type { MemberReader } from "./member-watch";
 import type { Access } from "./membership";
+import { pageIdOf, pageRow } from "./page-watch";
 import type { LoadParents } from "./parents";
 import type { ChangeRow, SourceTable } from "./types";
 
@@ -80,7 +81,7 @@ export const CHANGES_QUERY = [
     select(table, audited)
   ),
   select("estimate_points", { ...audited, entity: "estimate_id" }),
-  select("project_pages", { ...audited, entity: "page_id" }),
+  // project_pages: see the page checksum below, which also keeps private pages to their owner
   select("project_members", { ...audited, user: "member_id" }),
   select("projects", { actor: "updated_by_id", project: "id" }),
   select("workspace_members", {
@@ -162,6 +163,26 @@ export function createDatabase(url: string): Database {
           return [
             changeRow({ table: "states", id: checksum.split(",")[0] || projectId, ts: nowUs, workspaceId, projectId }),
           ];
+        },
+      },
+      {
+        name: "page",
+        // One key per (page, project). Deleted rows stay in for a day, so that their delete is seen.
+        async checksums() {
+          return sql`
+            SELECT pp.page_id::text || ':' || pp.project_id::text AS key, pp.project_id::text AS "projectId",
+                   pp.workspace_id::text AS "workspaceId",
+                   concat_ws('|', pg.access, pg.owned_by_id,
+                     md5(concat_ws(':', pg.name, pg.is_locked, pg.archived_at, pg.parent_id, pg.deleted_at,
+                                   pp.deleted_at))) AS checksum
+              FROM project_pages pp JOIN pages pg ON pg.id = pp.page_id
+             WHERE (pp.deleted_at IS NULL OR pp.deleted_at > now() - interval '1 day')
+               AND (pg.deleted_at IS NULL OR pg.deleted_at > now() - interval '1 day')`;
+        },
+        async rowsFor(entry, nowUs, previous) {
+          const [page]: { actor: string | null }[] = await sql`
+            SELECT updated_by_id::text AS actor FROM pages WHERE id = ${pageIdOf(entry.key)}::uuid`;
+          return [pageRow(entry, previous, page?.actor ?? null, nowUs)];
         },
       },
     ],

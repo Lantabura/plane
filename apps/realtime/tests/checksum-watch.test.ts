@@ -6,7 +6,7 @@
 
 import { describe, expect, test } from "bun:test";
 import { PollingChangeSource } from "../src/change-source";
-import { changeRow, type Checksum, type ChecksumReader } from "../src/checksum-watch";
+import { changeRow, ChecksumWatcher, type Checksum, type ChecksumReader } from "../src/checksum-watch";
 import { groupRows } from "../src/grouping";
 import type { ChangeRow } from "../src/types";
 import { row } from "./helpers";
@@ -125,5 +125,24 @@ describe("groupRows: a user's own project list", () => {
         data: { v: 1, w: "w1", p: null, e: "project", ids: ["p1"], a: ["alice"] },
       },
     ]);
+  });
+});
+
+describe("previous checksum", () => {
+  test("rowsFor gets the checksum of the last check, undefined for a new key", async () => {
+    const state = { checksums: [entry("k1", "a")] };
+    const seen: (string | undefined)[] = [];
+    const watcher = new ChecksumWatcher({
+      name: "page",
+      checksums: async () => state.checksums,
+      rowsFor: async (_entry, _nowUs, previous) => {
+        seen.push(previous);
+        return [];
+      },
+    });
+    await watcher.check(1n);
+    state.checksums = [entry("k1", "b"), entry("k2", "c")];
+    await watcher.check(2n);
+    expect(seen).toEqual(["a", undefined]);
   });
 });

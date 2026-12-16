@@ -50,6 +50,10 @@ GRANT SELECT (id, estimate_id, project_id, workspace_id, updated_by_id, updated_
   ON estimate_points TO plane_realtime;
 GRANT SELECT (id, page_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON project_pages TO plane_realtime;
+-- pages: a checksum over these (db.ts, page-watch.ts); archiving skips updated_at, saving content moves it.
+GRANT SELECT (id, workspace_id, owned_by_id, access, name, is_locked, archived_at, parent_id, updated_by_id,
+              deleted_at)
+  ON pages TO plane_realtime;
 GRANT SELECT (id, member_id, is_active, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON project_members TO plane_realtime;
 GRANT SELECT (id, workspace_id, updated_by_id, updated_at, deleted_at)

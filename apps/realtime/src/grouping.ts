@@ -18,6 +18,7 @@ const ENTITY_KINDS: Partial<Record<SourceTable, EntityKind>> = {
   project_members: "member",
   projects: "project",
   project_pages: "page",
+  pages: "page",
 };
 
 type IssueDraft = {
@@ -42,6 +43,10 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
   // Someone added to or removed from a project: their own project list changed. A removed member is no
   // longer in the project's audience, so this goes to the user alone.
   const ownProjects = new Map<string, { user: string; w: string; ids: Set<string>; actors: Set<string | null> }>();
+  const ownPages = new Map<
+    string,
+    { user: string; w: string; p: string; ids: Set<string>; actors: Set<string | null> }
+  >();
 
   const addIssue = (row: ChangeRow, issueId: string, topics: readonly Topic[]) => {
     if (!row.projectId) return;
@@ -94,6 +99,19 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
           w: row.workspaceId,
         });
       }
+      continue;
+    }
+
+    // A private page: only its owner hears of it (page-watch.ts).
+    if (row.table === "pages" && row.userId && row.projectId) {
+      const key = `${row.userId}:${row.workspaceId}:${row.projectId}`;
+      let own = ownPages.get(key);
+      if (!own) {
+        own = { user: row.userId, w: row.workspaceId, p: row.projectId, ids: new Set(), actors: new Set() };
+        ownPages.set(key, own);
+      }
+      own.ids.add(row.id);
+      own.actors.add(row.actorId);
       continue;
     }
 
@@ -152,6 +170,9 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
       event: "entity",
       data: { v: 1, w, p: null, e: "project", ids: [...ids], a: [...actors] },
     });
+  }
+  for (const { user, w, p, ids, actors } of ownPages.values()) {
+    deliveries.push({ to: { user }, event: "entity", data: { v: 1, w, p, e: "page", ids: [...ids], a: [...actors] } });
   }
   for (const { user, w } of notifications.values()) {
     deliveries.push({ to: { user }, event: "notification", data: { v: 1, w } });

@@ -16,8 +16,11 @@ export interface ChecksumReader {
   readonly name: string;
   /** One checksum per key (a project, an estimate) over the rows that matter. */
   checksums(): Promise<Checksum[]>;
-  /** The rows to report for a key whose checksum changed. May throw: the key is then tried again. */
-  rowsFor(entry: Checksum, nowUs: bigint): Promise<ChangeRow[]>;
+  /**
+   * The rows to report for a key whose checksum changed. May throw: the key is then tried again.
+   * @param previous the key's checksum of the last check; undefined for a new key
+   */
+  rowsFor(entry: Checksum, nowUs: bigint, previous: string | undefined): Promise<ChangeRow[]>;
 }
 
 /**
@@ -65,7 +68,7 @@ export class ChecksumWatcher {
       if (known.get(entry.key) === entry.checksum) continue;
       let changed: ChangeRow[];
       try {
-        changed = await this.reader.rowsFor(entry, nowUs);
+        changed = await this.reader.rowsFor(entry, nowUs, known.get(entry.key));
       } catch (error) {
         // Keep the old checksum so the next check tries this key again.
         console.log(`${this.reader.name} rows unavailable:`, error);

@@ -58,6 +58,7 @@ export type SourceTable =
   | "project_members"
   | "projects"
   | "project_pages"
+  | "pages"
   | "workspace_members";
 
 /** One changed database row, reduced to IDs. Every change source (polling today, CDC later) produces these. */
