@@ -91,6 +91,15 @@ touchpoints:
       - "the editor accepts a controlled `value` prop (packages/editor)"
     verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text."
 
+  - file: apps/web/components/issues/issue-layouts/roots/project-view-layout-root.tsx
+    markers: 1
+    feature: R3
+    purpose: The view's filters are not fetched again on window focus, which overwrote unsaved layout and order.
+    assumes:
+      - "`ProjectViewLayoutRoot` loads the view's filters with `useSWR(PROJECT_VIEW_ISSUES_..., fetchFilters)`"
+      - "the global SWR config revalidates on focus (`WEB_SWR_CONFIG`)"
+    verify: "Manual R3 part 2 criterion 2: switch a project view to Kanban without saving, focus another window and come back; it stays Kanban."
+
   - file: apps/web/components/inbox/content/issue-root.tsx
     markers: 2
     feature: R3

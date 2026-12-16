@@ -70,7 +70,9 @@ export const ProjectViewLayoutRoot = observer(function ProjectViewLayoutRoot() {
       if (workspaceSlug && projectId && viewId) {
         await issuesFilter?.fetchFilters(workspaceSlug, projectId, viewId);
       }
-    }
+    },
+    // lantabura: no refetch on focus, it overwrote unsaved layout and order; saved changes arrive in realtime
+    { revalidateOnFocus: false }
   );
 
   useEffect(
