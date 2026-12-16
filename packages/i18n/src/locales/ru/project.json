@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "Вы были удалены из проекта {projectName}",
+    "access_lost": "У Вас больше нет доступа к проекту {projectName}"
   }
 }

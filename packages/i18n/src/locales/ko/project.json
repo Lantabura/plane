@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "프로젝트 {projectName}에서 제외되었습니다",
+    "access_lost": "프로젝트 {projectName}에 더 이상 접근할 수 없습니다"
   }
 }

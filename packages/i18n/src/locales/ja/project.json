@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "プロジェクト {projectName} から削除されました",
+    "access_lost": "プロジェクト {projectName} にアクセスできなくなりました"
   }
 }

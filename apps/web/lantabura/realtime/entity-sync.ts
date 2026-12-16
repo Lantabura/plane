@@ -4,17 +4,17 @@
  * See the LICENSE file for details.
  */
 
-// Keeps the project lists a work item refers to (states, labels, cycles, modules, members) up to date.
+// Keeps the project lists a work item refers to (states, labels, cycles, modules, members, estimates) up to date.
 // An `entity` event or a work item that mentions an unknown id refetches the whole list of that project,
 // but only if this tab has loaded that list before. Pure: the stores sit behind `TEntityAdapter`.
 import type { TIssue } from "@plane/types";
 import type { TEntityEvent } from "./contract";
 
-export const ENTITY_KINDS = ["state", "label", "cycle", "module", "member"] as const;
+export const ENTITY_KINDS = ["state", "label", "cycle", "module", "member", "estimate"] as const;
 
 export type TEntityKind = (typeof ENTITY_KINDS)[number];
 
-/** `e` of an entity event -> the kind this tab handles. view, page, estimate and project come later. */
+/** `e` of an entity event -> the project list it refreshes. view, page and project are handled elsewhere. */
 export const toEntityKind = (event: string): TEntityKind | undefined =>
   (ENTITY_KINDS as readonly string[]).includes(event) ? (event as TEntityKind) : undefined;
 
@@ -53,6 +53,8 @@ export const getReferences = (issue: Partial<TIssue>): Record<TEntityKind, strin
   cycle: issue.cycle_id ? [issue.cycle_id] : [],
   module: issue.module_ids ?? [],
   member: issue.assignee_ids ?? [],
+  // a work item names an estimate point, not the estimate: no safety net for estimates
+  estimate: [],
 });
 
 /** @returns kind -> ids missing from the loaded list; kinds that are not loaded are left out */
@@ -217,7 +219,7 @@ export const routeEntityEvent = (
   sync: Pick<TEntitySync, "request">
 ) => {
   const kind = toEntityKind(event.e);
-  // views, pages, estimates and projects are handled in a later phase
+  // views, pages and projects: project-sync.ts and page-sync.ts
   if (event.w !== workspaceId || !kind || !event.p) return false;
   sync.request(kind, event.p);
   return true;

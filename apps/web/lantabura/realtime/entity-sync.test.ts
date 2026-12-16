@@ -56,14 +56,15 @@ const issue = (extra: Partial<TIssue> = {}) =>
 
 describe("toEntityKind", () => {
   it("handles states, labels, cycles, modules and members only", () => {
-    expect(["state", "label", "cycle", "module", "member"].map(toEntityKind)).toEqual([
+    expect(["state", "label", "cycle", "module", "member", "estimate"].map(toEntityKind)).toEqual([
       "state",
       "label",
       "cycle",
       "module",
       "member",
+      "estimate",
     ]);
-    for (const other of ["view", "page", "estimate", "project", "nonsense"]) {
+    for (const other of ["view", "page", "project", "nonsense"]) {
       expect(toEntityKind(other)).toBeUndefined();
     }
   });

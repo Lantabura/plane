@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "{projectName} projesinden çıkarıldınız",
+    "access_lost": "{projectName} projesine artık erişiminiz yok"
   }
 }

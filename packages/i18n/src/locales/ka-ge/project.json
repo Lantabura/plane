@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "თქვენ აღარ ხართ პროექტის {projectName} წევრი",
+    "access_lost": "თქვენ აღარ გაქვთ წვდომა პროექტზე {projectName}"
   }
 }

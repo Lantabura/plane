@@ -142,7 +142,7 @@ describe("B's board when A moves a card into a state B has never seen", () => {
   it("ignores entity events of other workspaces and of kinds for a later phase", () => {
     const board = setupBoardOfB();
     expect(routeEntityEvent({ v: 1, w: "other", p: "p1", e: "state", ids: [], a: [] }, "w1", board.sync)).toBe(false);
-    for (const e of ["view", "page", "estimate", "project"]) {
+    for (const e of ["view", "page", "project"]) {
       expect(routeEntityEvent({ v: 1, w: "w1", p: "p1", e, ids: [], a: [] }, "w1", board.sync)).toBe(false);
     }
     expect(routeEntityEvent({ v: 1, w: "w1", p: null, e: "state", ids: [], a: [] }, "w1", board.sync)).toBe(false);

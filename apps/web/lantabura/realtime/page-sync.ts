@@ -4,22 +4,15 @@
  * See the LICENSE file for details.
  */
 
-// R3: pages outside the project board (Your Work, workspace views, the view lists). Stub, filled in lb.4.
+// R3: pages outside the project board: Your Work, the open workspace view and the view lists.
+// The logic is in page-core.ts, the stores behind it in page-lists.ts.
 import type { RootStore } from "@/store/root.store";
-import type { TEntityEvent, TIssueEvent } from "./contract";
+import { createPageSyncCore } from "./page-core";
+import type { TPageEnv, TPageSync } from "./page-core";
+import { createPageEnv } from "./page-lists";
 
-export type TPageSync = {
-  /** @returns true when the event was handled here */
-  onEntity: (event: TEntityEvent) => boolean;
-  onIssue: (event: TIssueEvent) => void;
-  /** After missed events. */
-  catchUp: () => void;
-  dispose: () => void;
-};
+export type { TPageSync } from "./page-core";
 
-export const createPageSync = (_rootStore: RootStore): TPageSync => ({
-  onEntity: () => false,
-  onIssue: () => {},
-  catchUp: () => {},
-  dispose: () => {},
-});
+/** @param deps replaces parts of the store and DOM access, for tests */
+export const createPageSync = (rootStore: RootStore, deps: Partial<TPageEnv> = {}): TPageSync =>
+  createPageSyncCore({ ...createPageEnv(rootStore), ...deps });

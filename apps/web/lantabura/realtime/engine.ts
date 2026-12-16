@@ -381,13 +381,23 @@ export const startRealtime = (rootStore: RootStore) => {
   const wakeUp = () => {
     if (document.visibilityState === "visible") connection.reconnectNow();
   };
+  // Closing the stream before the page goes keeps Firefox from logging "connection was interrupted".
+  // A page restored from the back-forward cache opens it again; its `hello` catches up like a reconnect.
+  const leave = () => connection.stop();
+  const comeBack = (event: PageTransitionEvent) => {
+    if (event.persisted) connection.start();
+  };
   window.addEventListener("online", wakeUp);
   document.addEventListener("visibilitychange", wakeUp);
+  window.addEventListener("pagehide", leave);
+  window.addEventListener("pageshow", comeBack);
   connection.start();
 
   return () => {
     window.removeEventListener("online", wakeUp);
     document.removeEventListener("visibilitychange", wakeUp);
+    window.removeEventListener("pagehide", leave);
+    window.removeEventListener("pageshow", comeBack);
     connection.stop();
     scheduler.dispose();
     boardRefetch.dispose();

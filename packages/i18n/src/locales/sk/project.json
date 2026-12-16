@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "Boli ste odstránení z projektu {projectName}",
+    "access_lost": "Už nemáte prístup k projektu {projectName}"
   }
 }

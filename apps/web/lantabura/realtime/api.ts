@@ -66,3 +66,19 @@ export const listServer = {
   getCycles: (workspaceSlug: string, projectId: string) => cycleService.getCyclesWithParams(workspaceSlug, projectId),
   getModules: (workspaceSlug: string, projectId: string) => moduleService.getModules(workspaceSlug, projectId),
 };
+
+/**
+ * The given work items of one project in list format, for a page that is not that project's board (Your Work,
+ * workspace views). `params` are the page's own filter params reduced by `toListParams`.
+ */
+export const listForPage = (
+  workspaceSlug: string,
+  projectId: string,
+  issueIds: string[],
+  params: Record<string, string | boolean>
+): Promise<TIssue[]> =>
+  realtimeIssueService
+    .get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/list/`, {
+      params: { ...params, issues: issueIds.join(",") },
+    })
+    .then((response) => response?.data);

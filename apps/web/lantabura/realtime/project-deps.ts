@@ -1,0 +1,95 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+// What the project sync does to the app, behind one type so the tests can replace all of it.
+import { runInAction } from "mobx";
+import type { RootStore } from "@/store/root.store";
+import { getProjectHost } from "./project-host";
+import { snapshotJoined, workspaceIdOf } from "./project-decisions";
+import type { TJoinedProject, TLostProject, TProjectLike } from "./project-decisions";
+
+/** The list this tab has loaded: the store fetches the lite list for the sidebar, the full one for the Projects page. */
+export type TProjectList = "partial" | "complete";
+
+export type TProjectSyncDeps = {
+  debounceMs?: number;
+  retryMs?: number;
+  getWorkspace: () => { slug: string; id: string } | undefined;
+  loadedList: () => TProjectList | undefined;
+  joinedProjects: (workspaceId: string) => Map<string, TJoinedProject>;
+  projectIds: (workspaceId: string) => string[];
+  hasProject: (projectId: string) => boolean;
+  /** Fetches the list into the store, user permissions included. Throws on failure. */
+  fetchList: (workspaceSlug: string, list: TProjectList) => Promise<readonly TProjectLike[]>;
+  removeProjects: (workspaceSlug: string, projectIds: string[]) => void;
+  getPathname: () => string;
+  getPeekProjectId: () => string | undefined;
+  closePeek: () => void;
+  notifyLost: (project: TLostProject) => void;
+  navigate: (path: string) => void;
+};
+
+const NOTICE_KEYS = {
+  removed: "project_realtime.removed_from_project",
+  gone: "project_realtime.access_lost",
+} as const;
+
+const showToast = async (title: string) => {
+  // loaded on demand: the toast module pulls in the UI kit
+  const { setToast } = await import("@plane/blocks/toast");
+  setToast({ type: "warning", title });
+};
+
+export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
+  const store = rootStore.projectRoot.project;
+  const workspaceProjects = (workspaceId: string) =>
+    Object.values(store.projectMap).filter((project) => workspaceIdOf(project) === workspaceId);
+
+  return {
+    getWorkspace: () => {
+      const slug = rootStore.router.workspaceSlug;
+      const id = rootStore.workspaceRoot.currentWorkspace?.id;
+      return slug && id ? { slug, id } : undefined;
+    },
+    loadedList: () => {
+      if (store.fetchStatus === "complete") return "complete";
+      return store.fetchStatus === "partial" ? "partial" : undefined;
+    },
+    joinedProjects: (workspaceId) => snapshotJoined(workspaceProjects(workspaceId), workspaceId),
+    projectIds: (workspaceId) => workspaceProjects(workspaceId).map((project) => project.id),
+    hasProject: (projectId) => !!store.projectMap[projectId],
+    fetchList: async (workspaceSlug, list) => {
+      // the roles are what the permission checks of every page read; the response replaces them all
+      const [projects] = await Promise.all([
+        list === "complete" ? store.fetchProjects(workspaceSlug) : store.fetchPartialProjects(workspaceSlug),
+        rootStore.user.permission.fetchUserProjectPermissions(workspaceSlug),
+      ]);
+      return projects;
+    },
+    removeProjects: (_workspaceSlug, projectIds) => {
+      runInAction(() => {
+        for (const projectId of projectIds) {
+          delete store.projectMap[projectId];
+          if (rootStore.favorite.entityMap[projectId]) rootStore.favorite.removeFavoriteFromStore(projectId);
+        }
+      });
+    },
+    getPathname: () => window.location.pathname,
+    getPeekProjectId: () => rootStore.issue.issueDetail.peekIssue?.projectId,
+    closePeek: () => rootStore.issue.issueDetail.setPeekIssue(undefined),
+    notifyLost: (project) => {
+      const host = getProjectHost();
+      if (!host) return;
+      void showToast(host.t(NOTICE_KEYS[project.reason], { projectName: project.name }));
+    },
+    navigate: (path) => {
+      const host = getProjectHost();
+      if (host) host.navigate(path);
+      // no router yet (the layout has not rendered): a plain navigation still gets the user out
+      else window.location.assign(path);
+    },
+  };
+};

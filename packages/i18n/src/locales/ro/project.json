@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "Nu mai faci parte din proiectul {projectName}",
+    "access_lost": "Nu mai ai acces la proiectul {projectName}"
   }
 }

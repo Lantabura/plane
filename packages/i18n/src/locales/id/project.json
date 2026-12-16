@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "Kamu dikeluarkan dari project {projectName}",
+    "access_lost": "Kamu tidak lagi punya akses ke project {projectName}"
   }
 }

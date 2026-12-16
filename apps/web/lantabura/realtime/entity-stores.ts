@@ -7,6 +7,7 @@
 // Connects entity-sync to the MobX stores. The store fetch functions only ever add to their maps (and
 // do not skip when the list is loaded), so what was deleted elsewhere is dropped here.
 import { runInAction } from "mobx";
+import type { IEstimate } from "@/store/estimates/estimate";
 import type { RootStore } from "@/store/root.store";
 import { reconcileIds } from "./decisions";
 import type { TEntityAdapter, TEntityAdapters } from "./entity-sync";
@@ -166,5 +167,37 @@ export const createEntityAdapters = (rootStore: RootStore, server: TListServer):
     },
   };
 
-  return { state, label, cycle, module, member };
+  const estimates = rootStore.projectEstimate;
+  const estimatesOf = (projectId: string) =>
+    Object.values(estimates.estimates).filter((entry) => entry?.project === projectId);
+  const estimate: TEntityAdapter = {
+    // The store keeps no record of fetched projects. A project of this tab counts: estimate events are rare,
+    // and a first estimate must show in the settings page and the dropdowns that asked for none.
+    isLoaded: (projectId) =>
+      estimatesOf(projectId).length > 0 || !!rootStore.projectRoot.project.getProjectById(projectId),
+    isKnown: (_projectId, id) => !!estimates.estimates[id],
+    // after missed events only the projects whose estimates were actually loaded
+    loadedProjectIds: () => [
+      ...new Set(
+        Object.values(estimates.estimates)
+          .map((entry) => entry?.project)
+          .filter((id): id is string => !!id)
+      ),
+    ],
+    refetch: (workspaceSlug, projectId) =>
+      refetchList(
+        // every stored estimate has its id (the store keys it by id); the points come with the estimate
+        {
+          map: estimates.estimates as Record<string, (IEstimate & { id: string }) | undefined>,
+          projectIdOf: (entry) => entry.project,
+        },
+        projectId,
+        async () =>
+          (await estimates.getProjectEstimates(workspaceSlug, projectId))?.filter((entry) => !!entry.id) as
+            | { id: string }[]
+            | undefined
+      ),
+  };
+
+  return { state, label, cycle, module, member, estimate };
 };

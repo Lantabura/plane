@@ -414,5 +414,9 @@
         }
       }
     }
+  },
+  "project_realtime": {
+    "removed_from_project": "Bạn đã bị xóa khỏi dự án {projectName}",
+    "access_lost": "Bạn không còn quyền truy cập vào dự án {projectName}"
   }
 }
