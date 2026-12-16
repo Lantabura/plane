@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Limita de conținut a fost atinsă, iar sincronizarea live este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
+  },
+  "page_realtime": {
+    "gone": "Această pagină a fost ștearsă sau nu mai ai acces la ea",
+    "locked": "Această pagină a fost blocată și este acum doar pentru citire",
+    "unlocked": "Această pagină a fost deblocată",
+    "archived": "Această pagină a fost arhivată și este acum doar pentru citire",
+    "restored": "Această pagină a fost restaurată din arhivă"
   }
 }

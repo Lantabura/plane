@@ -108,7 +108,7 @@ touchpoints:
     verify: "Acceptance r5.mjs 3b: A renames an intake item; B's row follows with the highlight."
 
   - file: apps/web/components/pages/list/block.tsx
-    markers: 3
+    markers: 2
     feature: R3
     purpose: Short highlight of a Pages list row changed by someone else.
     assumes:
@@ -116,7 +116,7 @@ touchpoints:
     verify: "Pages list: rename or lock a page in A, B's row flashes."
 
   - file: apps/web/components/home/widgets/recents/index.tsx
-    markers: 4
+    markers: 2
     feature: R3
     purpose: Registers the Recents list with the Home sync, which swaps in a fresh list without a loader.
     assumes:

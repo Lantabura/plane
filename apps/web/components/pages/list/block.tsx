@@ -18,6 +18,8 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 // plane web hooks
 import type { EPageStoreType } from "@/hooks/store";
 import { usePage } from "@/hooks/store";
+// lantabura: realtime sync
+import { getRemoteHighlightClass } from "@/lantabura/realtime/highlight";
 
 type TPageListBlock = {
   pageId: string;
@@ -56,6 +58,7 @@ export const PageListBlock = observer(function PageListBlock(props: TPageListBlo
       actionableItems={<BlockItemAction page={page} parentRef={parentRef} storeType={storeType} />}
       isMobile={isMobile}
       parentRef={parentRef}
+      className={getRemoteHighlightClass(pageId)} // lantabura: page changed by someone else
     />
   );
 });

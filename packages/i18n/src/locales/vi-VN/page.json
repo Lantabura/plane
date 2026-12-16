@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
+  },
+  "page_realtime": {
+    "gone": "Trang này đã bị xóa hoặc bạn không còn quyền truy cập",
+    "locked": "Trang này đã bị khóa và hiện chỉ có thể xem",
+    "unlocked": "Trang này đã được mở khóa",
+    "archived": "Trang này đã được lưu trữ và hiện chỉ có thể xem",
+    "restored": "Trang này đã được khôi phục từ kho lưu trữ"
   }
 }

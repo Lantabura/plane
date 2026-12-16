@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Byl dosažen limit obsahu a živá synchronizace je vypnutá. Vytvořte novou stránku nebo použijte vnořené stránky a pokračujte v synchronizaci."
+  },
+  "page_realtime": {
+    "gone": "Tato stránka byla smazána nebo k ní již nemáte přístup",
+    "locked": "Tato stránka byla uzamčena a je nyní pouze pro čtení",
+    "unlocked": "Tato stránka byla odemčena",
+    "archived": "Tato stránka byla archivována a je nyní pouze pro čtení",
+    "restored": "Tato stránka byla obnovena z archivu"
   }
 }

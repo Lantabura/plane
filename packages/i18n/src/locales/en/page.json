@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
+  },
+  "page_realtime": {
+    "gone": "This page was deleted or you no longer have access to it",
+    "locked": "This page was locked and is now read-only",
+    "unlocked": "This page was unlocked",
+    "archived": "This page was archived and is now read-only",
+    "restored": "This page was restored from the archive"
   }
 }

@@ -15,6 +15,8 @@ import type { TActivityEntityData, THomeWidgetProps, TRecentActivityFilterKeys }
 // components
 // plane web services
 import { WorkspaceService } from "@/services/workspace.service";
+// lantabura: realtime sync
+import { useRealtimeRecents } from "@/lantabura/realtime/use-home-recents";
 import { RecentsEmptyState } from "../empty-states";
 import { EWidgetKeys, WidgetLoader } from "../loaders";
 import { FiltersDropdown } from "./filters";
@@ -44,7 +46,11 @@ export const RecentActivityWidget = observer(function RecentActivityWidget(props
   // ref
   const ref = useRef<HTMLDivElement>(null);
 
-  const { data: recents, isLoading } = useSWR(
+  const {
+    data: recents,
+    isLoading,
+    mutate,
+  } = useSWR(
     workspaceSlug ? `WORKSPACE_RECENT_ACTIVITY_${workspaceSlug}_${filter}` : null,
     workspaceSlug
       ? () =>
@@ -59,6 +65,9 @@ export const RecentActivityWidget = observer(function RecentActivityWidget(props
       revalidateOnReconnect: false,
     }
   );
+
+  // lantabura: the list is swapped in when work items or projects in it change
+  useRealtimeRecents({ workspaceSlug: workspaceSlug?.toString(), filter, data: recents, mutate });
 
   const resolveRecent = (activity: TActivityEntityData) => {
     switch (activity.entity_name) {

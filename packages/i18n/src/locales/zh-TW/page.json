@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
+  },
+  "page_realtime": {
+    "gone": "此頁面已被刪除，或您已無權存取",
+    "locked": "此頁面已被鎖定，現為唯讀",
+    "unlocked": "此頁面已解除鎖定",
+    "archived": "此頁面已封存，現為唯讀",
+    "restored": "此頁面已從封存中還原"
   }
 }

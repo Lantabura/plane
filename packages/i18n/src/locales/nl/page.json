@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Inhoudslimiet bereikt en live-synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
+  },
+  "page_realtime": {
+    "gone": "Deze pagina is verwijderd of je hebt er geen toegang meer toe",
+    "locked": "Deze pagina is vergrendeld en is nu alleen-lezen",
+    "unlocked": "Deze pagina is ontgrendeld",
+    "archived": "Deze pagina is gearchiveerd en is nu alleen-lezen",
+    "restored": "Deze pagina is hersteld uit het archief"
   }
 }

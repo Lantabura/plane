@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Inhaltslimit erreicht, Live-Synchronisierung ist deaktiviert. Neue Seite erstellen oder verschachtelte Seiten verwenden, um die Synchronisierung fortzusetzen."
+  },
+  "page_realtime": {
+    "gone": "Diese Seite wurde gelöscht oder Sie haben keinen Zugriff mehr darauf",
+    "locked": "Diese Seite wurde gesperrt und ist jetzt schreibgeschützt",
+    "unlocked": "Diese Seite wurde entsperrt",
+    "archived": "Diese Seite wurde archiviert und ist jetzt schreibgeschützt",
+    "restored": "Diese Seite wurde aus dem Archiv wiederhergestellt"
   }
 }

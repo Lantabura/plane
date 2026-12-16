@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Batas konten tercapai dan sinkronisasi live nonaktif. Buat page baru atau gunakan page bertingkat agar sinkronisasi berlanjut."
+  },
+  "page_realtime": {
+    "gone": "Page ini dihapus atau kamu tidak lagi punya akses ke page ini",
+    "locked": "Page ini dikunci dan sekarang hanya bisa dibaca",
+    "unlocked": "Kunci page ini dibuka",
+    "archived": "Page ini diarsipkan dan sekarang hanya bisa dibaca",
+    "restored": "Page ini dipulihkan dari arsip"
   }
 }

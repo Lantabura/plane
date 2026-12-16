@@ -4,9 +4,13 @@
  * See the LICENSE file for details.
  */
 
-// R3 part 2: stub, filled in for lb.5.
+// R3 part 2: the Pages list and the open page. The logic is in pages-core.ts, the stores behind it in pages-deps.ts.
 import type { RootStore } from "@/store/root.store";
-import { idleSyncModule } from "./sync-module";
+import { createPagesSyncCore } from "./pages-core";
+import type { TPagesSyncDeps } from "./pages-core";
+import { createPagesDeps } from "./pages-deps";
 import type { TSyncModule } from "./sync-module";
 
-export const createPagesSync = (_rootStore: RootStore): TSyncModule => idleSyncModule();
+/** @param deps replaces parts of the store and service access, for tests */
+export const createPagesSync = (rootStore: RootStore, deps: Partial<TPagesSyncDeps> = {}): TSyncModule =>
+  createPagesSyncCore({ ...createPagesDeps(rootStore), ...deps });

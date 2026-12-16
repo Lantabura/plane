@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj zagnieżdżonych stron, aby kontynuować synchronizację."
+  },
+  "page_realtime": {
+    "gone": "Ta strona została usunięta lub nie masz już do niej dostępu",
+    "locked": "Ta strona została zablokowana i jest teraz tylko do odczytu",
+    "unlocked": "Ta strona została odblokowana",
+    "archived": "Ta strona została zarchiwizowana i jest teraz tylko do odczytu",
+    "restored": "Ta strona została przywrócona z archiwum"
   }
 }

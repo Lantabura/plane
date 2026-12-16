@@ -124,5 +124,12 @@
   },
   "page_content_limit_banner": {
     "message": "Limite de contenu atteinte et la synchronisation en direct est désactivée. Créez une nouvelle page ou utilisez des pages imbriquées pour continuer la synchronisation."
+  },
+  "page_realtime": {
+    "gone": "Cette page a été supprimée ou vous n'y avez plus accès",
+    "locked": "Cette page a été verrouillée et est désormais en lecture seule",
+    "unlocked": "Cette page a été déverrouillée",
+    "archived": "Cette page a été archivée et est désormais en lecture seule",
+    "restored": "Cette page a été restaurée depuis les archives"
   }
 }
