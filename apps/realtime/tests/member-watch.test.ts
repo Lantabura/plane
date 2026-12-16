@@ -185,6 +185,12 @@ describe("a re-added member through the polling source", () => {
         event: "entity",
         data: { v: 1, w: "w1", p: "p1", e: "member", ids: ["m1", "m2"], a: [null] },
       },
+      {
+        to: { user: "alice" },
+        event: "entity",
+        data: { v: 1, w: "w1", p: null, e: "project", ids: ["p1"], a: [null] },
+      },
+      { to: { user: "bob" }, event: "entity", data: { v: 1, w: "w1", p: null, e: "project", ids: ["p1"], a: [null] } },
     ]);
   });
 
@@ -195,7 +201,7 @@ describe("a re-added member through the polling source", () => {
     timestamps.push(row("project_members", { id: "m2", userId: "bob", ts: NOW }));
     await source.tick();
 
-    const events = groupRows(batches[0]);
+    const events = groupRows(batches[0]).filter((event) => event.data.e === "member");
     expect(events).toHaveLength(1);
     expect(events[0].data).toMatchObject({ e: "member", ids: ["m2", "m1"] });
   });

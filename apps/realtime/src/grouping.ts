@@ -39,6 +39,9 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
   const issueGroups = new Map<string, IssueGroup>();
   const entityGroups = new Map<string, EntityGroup>();
   const notifications = new Map<string, { user: string; w: string }>();
+  // Someone added to or removed from a project: their own project list changed. A removed member is no
+  // longer in the project's audience, so this goes to the user alone.
+  const ownProjects = new Map<string, { user: string; w: string; ids: Set<string>; actors: Set<string | null> }>();
 
   const addIssue = (row: ChangeRow, issueId: string, topics: readonly Topic[]) => {
     if (!row.projectId) return;
@@ -94,6 +97,17 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
       continue;
     }
 
+    if (row.table === "project_members" && row.userId && row.projectId) {
+      const key = `${row.userId}:${row.workspaceId}`;
+      let own = ownProjects.get(key);
+      if (!own) {
+        own = { user: row.userId, w: row.workspaceId, ids: new Set(), actors: new Set() };
+        ownProjects.set(key, own);
+      }
+      own.ids.add(row.projectId);
+      own.actors.add(row.actorId);
+    }
+
     const kind = ENTITY_KINDS[row.table];
     // workspace_members rows only invalidate the membership cache.
     if (!kind) continue;
@@ -130,6 +144,13 @@ export function groupRows(rows: readonly ChangeRow[]): Delivery[] {
           t: [...draft.topics],
         })),
       },
+    });
+  }
+  for (const { user, w, ids, actors } of ownProjects.values()) {
+    deliveries.push({
+      to: { user },
+      event: "entity",
+      data: { v: 1, w, p: null, e: "project", ids: [...ids], a: [...actors] },
     });
   }
   for (const { user, w } of notifications.values()) {

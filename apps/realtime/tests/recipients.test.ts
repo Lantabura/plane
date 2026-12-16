@@ -74,8 +74,9 @@ describe("Hub recipients", () => {
       row("issues", { id: "i1" }),
     ]);
 
-    expect(bob).toEqual(["entity", "issue"]);
-    expect(carol).toEqual([]);
+    // the last entity event is each user's own project list (e: "project"), which reaches a removed member too
+    expect(bob).toEqual(["entity", "issue", "entity"]);
+    expect(carol).toEqual(["entity"]);
   });
 
   test("resync reaches every client, and a removed client gets nothing", async () => {

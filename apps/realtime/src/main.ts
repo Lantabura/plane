@@ -31,6 +31,7 @@ const parents = new ParentIndex();
 const source = new PollingChangeSource(parents.preload(database, database.parents), {
   pollMs,
   members: database.members,
+  checksums: database.checksums,
   slowPollMs,
 });
 const membership = new MembershipCache((userId) => database.accessFor(userId));

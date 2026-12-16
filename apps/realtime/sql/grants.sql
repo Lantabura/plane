@@ -1,4 +1,5 @@
--- Read-only access for apps/realtime: IDs, times and the activity field name, never content.
+-- Read-only access for apps/realtime: IDs, times and the activity field name, never work item content.
+-- Exceptions, read only as checksums: estimate point key and value, the default flag of states.
 -- Idempotent. Run as the owner of the Plane tables, for example:
 --   psql -v ON_ERROR_STOP=1 -U <plane db user> -d <plane db> -f grants.sql
 --
@@ -31,7 +32,8 @@ GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at,
 GRANT SELECT (id, receiver_id, workspace_id, created_at, updated_at, deleted_at, read_at)
   ON notifications TO plane_realtime;
 
-GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+-- "default": setting the default state uses QuerySet.update(), which skips updated_at (checksum in db.ts).
+GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at, "default")
   ON states TO plane_realtime;
 GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON labels TO plane_realtime;
@@ -43,7 +45,8 @@ GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_a
   ON issue_views TO plane_realtime;
 GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON estimates TO plane_realtime;
-GRANT SELECT (id, estimate_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+-- key, value: editing an estimate uses bulk_update(["key", "value"]), which skips updated_at (checksum in db.ts).
+GRANT SELECT (id, estimate_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at, key, value)
   ON estimate_points TO plane_realtime;
 GRANT SELECT (id, page_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON project_pages TO plane_realtime;

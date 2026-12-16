@@ -7,6 +7,7 @@
 // All SQL of the service. Every column read here is granted in sql/grants.sql.
 import { SQL } from "bun";
 import type { ChangeReader } from "./change-source";
+import { changeRow, type ChecksumReader } from "./checksum-watch";
 import type { MemberReader } from "./member-watch";
 import type { Access } from "./membership";
 import type { LoadParents } from "./parents";
@@ -92,6 +93,8 @@ export type Database = ChangeReader & {
   accessFor(userId: string): Promise<Access>;
   parents: LoadParents;
   members: MemberReader;
+  /** Estimate points (`bulk_update` of key and value) and default states (`QuerySet.update`). */
+  checksums: ChecksumReader[];
 };
 
 export function createDatabase(url: string): Database {
@@ -130,6 +133,38 @@ export function createDatabase(url: string): Database {
            WHERE project_id = ${projectId}::uuid AND deleted_at IS NULL`;
       },
     },
+
+    checksums: [
+      {
+        name: "estimate",
+        async checksums() {
+          return sql`
+            SELECT estimate_id::text AS key, project_id::text AS "projectId", workspace_id::text AS "workspaceId",
+                   md5(string_agg(concat_ws(':', id, key, value), ',' ORDER BY id)) AS checksum
+              FROM estimate_points WHERE deleted_at IS NULL
+             GROUP BY estimate_id, project_id, workspace_id`;
+        },
+        async rowsFor({ key, projectId, workspaceId }, nowUs) {
+          return [changeRow({ table: "estimates", id: key, ts: nowUs, workspaceId, projectId })];
+        },
+      },
+      {
+        name: "default state",
+        // The checksum is the id of the default state itself.
+        async checksums() {
+          return sql`
+            SELECT project_id::text AS key, project_id::text AS "projectId", workspace_id::text AS "workspaceId",
+                   COALESCE(string_agg(id::text, ',' ORDER BY id) FILTER (WHERE "default"), '') AS checksum
+              FROM states WHERE deleted_at IS NULL
+             GROUP BY project_id, workspace_id`;
+        },
+        async rowsFor({ checksum, projectId, workspaceId }, nowUs) {
+          return [
+            changeRow({ table: "states", id: checksum.split(",")[0] || projectId, ts: nowUs, workspaceId, projectId }),
+          ];
+        },
+      },
+    ],
 
     async accessFor(userId) {
       const rows: { kind: "project" | "workspace"; id: string }[] = await sql`

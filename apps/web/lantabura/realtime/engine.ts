@@ -23,6 +23,8 @@ import { createEntitySync, routeEntityEvent } from "./entity-sync";
 import { highlightIssue } from "./highlight";
 import { localWrites } from "./local-writes";
 import { createNotificationSync } from "./notification-sync";
+import { createPageSync } from "./page-sync";
+import { createProjectSync } from "./project-sync";
 import { parseRoute } from "./route";
 import { backoffDelay, createCoalescer, isTabVisible, LOCAL_WRITE_HOLD_MS, SyncScheduler } from "./scheduler";
 import type { TSyncItem } from "./scheduler";
@@ -309,7 +311,9 @@ export const startRealtime = (rootStore: RootStore) => {
 
   const handleEntityEvent = (event: TEntityEvent) => {
     sawStream();
-    if (!routeEntityEvent(event, rootStore.workspaceRoot.currentWorkspace?.id, entitySync)) {
+    // several modules may care about one event (a view list and the view's work items), so all are asked
+    const handled = [projectSync.onEntity(event), pageSync.onEntity(event)].some(Boolean);
+    if (!routeEntityEvent(event, rootStore.workspaceRoot.currentWorkspace?.id, entitySync) && !handled) {
       console.debug("[realtime] ignored entity event", event.e);
     }
   };
@@ -317,6 +321,7 @@ export const startRealtime = (rootStore: RootStore) => {
   const handleIssueEvent = (event: TIssueEvent) => {
     sawStream();
     if (event.w !== rootStore.workspaceRoot.currentWorkspace?.id) return;
+    pageSync.onIssue(event);
     const route = currentRoute();
     const open = getOpenIssues(rootStore, route);
     const related = getRelatedIssues(rootStore, open);
@@ -336,6 +341,8 @@ export const startRealtime = (rootStore: RootStore) => {
     boardRefetch.request();
     notifications.request();
     entitySync.refreshAll();
+    projectSync.catchUp();
+    pageSync.catchUp();
     const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
     if (!workspaceId) return;
     for (const [issueId, projectId] of getOpenIssues(rootStore, currentRoute())) {
@@ -353,6 +360,8 @@ export const startRealtime = (rootStore: RootStore) => {
     getWorkspaceSlug: () => rootStore.router.workspaceSlug,
   });
   const notifications = createNotificationSync(rootStore);
+  const projectSync = createProjectSync(rootStore);
+  const pageSync = createPageSync(rootStore);
   const connection = new RealtimeConnection({
     onHello: (event) => {
       me = event.me;
@@ -385,6 +394,8 @@ export const startRealtime = (rootStore: RootStore) => {
     countRefresh.dispose();
     entitySync.dispose();
     notifications.dispose();
+    projectSync.dispose();
+    pageSync.dispose();
     drag.dispose();
     titleInput.dispose();
   };

@@ -6,7 +6,8 @@
 
 /* oxlint-disable no-await-in-loop -- polls run one after another */
 
-import { MemberWatcher, type MemberReader } from "./member-watch";
+import { ChecksumWatcher, type ChecksumReader } from "./checksum-watch";
+import { memberChecksums, type MemberReader } from "./member-watch";
 import { PollStats, SlowPollWarning } from "./poll-stats";
 import type { ChangeRow } from "./types";
 
@@ -76,6 +77,8 @@ export type PollingOptions = {
   /** Compares membership checksums on every Nth poll. Without it, only `updated_at` is polled. */
   members?: MemberReader;
   memberCheckEvery?: number;
+  /** More checksums (estimate points, default states), on every poll like the members. */
+  checksums?: ChecksumReader[];
   /** A poll slower than this logs a warning, at most once a minute. */
   slowPollMs?: number;
   warn?: (message: string) => void;
@@ -93,7 +96,7 @@ export class PollingChangeSource implements ChangeSource {
   private readonly clock: () => number;
   private readonly timer: () => number;
   private readonly slow: SlowPollWarning;
-  private readonly memberWatcher: MemberWatcher | null;
+  private readonly watchers: ChecksumWatcher[];
   private watermark: Watermark | null = null;
   private healthyAt: number;
   private onBatch: (rows: ChangeRow[]) => void | Promise<void> = () => {};
@@ -107,7 +110,10 @@ export class PollingChangeSource implements ChangeSource {
     this.clock = options.clock ?? Date.now;
     this.timer = options.timer ?? (() => performance.now());
     this.slow = new SlowPollWarning(options.slowPollMs ?? 500, options.warn ?? console.warn, this.clock);
-    this.memberWatcher = options.members ? new MemberWatcher(options.members, options.memberCheckEvery) : null;
+    this.watchers = [
+      ...(options.members ? [new ChecksumWatcher(memberChecksums(options.members), options.memberCheckEvery)] : []),
+      ...(options.checksums ?? []).map((checksums) => new ChecksumWatcher(checksums, options.memberCheckEvery)),
+    ];
     this.healthyAt = this.clock();
   }
 
@@ -188,8 +194,8 @@ export class PollingChangeSource implements ChangeSource {
     this.watermark ??= new Watermark(nowUs, BigInt(this.overlapMs) * 1000n);
     const rows = await this.reader.changesSince(this.watermark.since);
     const fresh = this.watermark.accept(rows, nowUs);
-    // Membership rows go in the same batch, so they share the entity event of the timestamp path.
-    if (this.memberWatcher) fresh.push(...(await this.memberWatcher.check(nowUs)));
+    // Checksum rows go in the same batch, so they share the entity event of the timestamp path.
+    for (const watcher of this.watchers) fresh.push(...(await watcher.check(nowUs)));
     return fresh;
   }
 }

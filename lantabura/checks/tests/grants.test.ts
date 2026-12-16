@@ -65,6 +65,12 @@ COMMIT;`;
     expect(grants).toHaveLength(4);
     expect(grants[0]).toEqual({ table: "states", columns: ["id", "project_id", "deleted_at"], role: "plane_realtime" });
   });
+  test("a quoted column is the plain column", () => {
+    expect(parseGrants(`GRANT SELECT (id, "default") ON states TO plane_realtime;`)[0]?.columns).toEqual([
+      "id",
+      "default",
+    ]);
+  });
   test("reports a missing column, a missing table and a whole-table grant", () => {
     const errors = checkGrants(grants, classes);
     expect(errors).toHaveLength(3);

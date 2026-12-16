@@ -17,7 +17,8 @@ export function parseGrants(sql: string): Grant[] {
   for (const m of noComments.matchAll(re)) {
     const columns = (m[1] ?? "")
       .split(",")
-      .map((c) => c.trim())
+      // a quoted identifier ("default", a keyword) is the same column
+      .map((c) => c.trim().replace(/^"(.*)"$/, "$1"))
       .filter(Boolean);
     grants.push({ table: m[2]!, columns, role: m[3]! });
   }
