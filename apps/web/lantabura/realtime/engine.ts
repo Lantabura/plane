@@ -5,6 +5,7 @@
  */
 
 // Wires the SSE connection to the sync modules; one instance per tab.
+import { reaction } from "mobx";
 import { ALL_ISSUES } from "@plane/constants";
 import type { TIssue } from "@plane/types";
 import type { BaseIssuesStore } from "@/store/issue/helpers/base-issues.store";
@@ -366,6 +367,14 @@ export const startRealtime = (rootStore: RootStore) => {
     adapters: createEntityAdapters(rootStore, listServer),
     getWorkspaceSlug: () => rootStore.router.workspaceSlug,
   });
+  // a peek outside its project (Home, Your Work, views) needs that project's labels, cycles and modules
+  const stopPeekLoad = reaction(
+    () => rootStore.issue.issueDetail.peekIssue?.projectId,
+    (projectId) => {
+      if (projectId) entitySync.ensureLoaded(projectId);
+    },
+    { fireImmediately: true }
+  );
   const notifications = createNotificationSync(rootStore);
   const projectSync = createProjectSync(rootStore);
   const pageSync = createPageSync(rootStore, { onApplied: entitySync.checkReferences });
@@ -412,6 +421,7 @@ export const startRealtime = (rootStore: RootStore) => {
     boardRefetch.dispose();
     countRefresh.dispose();
     entitySync.dispose();
+    stopPeekLoad();
     notifications.dispose();
     projectSync.dispose();
     pageSync.dispose();

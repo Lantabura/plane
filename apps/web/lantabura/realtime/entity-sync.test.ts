@@ -280,3 +280,23 @@ describe("safety net: a work item with an id the store does not know", () => {
     expect(states.refetch).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("ensureLoaded", () => {
+  it("loads the lists a project never had, once, and leaves loaded ones alone", async () => {
+    const loaded = new Set<string>(["label"]);
+    const refetch = vi.fn(async () => undefined);
+    const adapter = (kind: string): TEntityAdapter => ({
+      isLoaded: () => loaded.has(kind),
+      isKnown: () => true,
+      loadedProjectIds: () => [],
+      refetch,
+    });
+    const adapters = Object.fromEntries(ENTITY_KINDS.map((kind) => [kind, adapter(kind)])) as TEntityAdapters;
+    const sync = createEntitySync({ adapters, getWorkspaceSlug: () => "acme" });
+    sync.ensureLoaded("p9", ["state", "label", "cycle"]);
+    sync.ensureLoaded("p9", ["state", "label", "cycle"]);
+    await Promise.resolve();
+    expect(refetch).toHaveBeenCalledTimes(2);
+    expect(refetch).toHaveBeenCalledWith("acme", "p9");
+  });
+});

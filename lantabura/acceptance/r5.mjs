@@ -227,7 +227,8 @@ if (want("5") || want("6")) {
 // ---- 7: Home ----
 if (want("7")) {
   const all = await issues();
-  const x = all.find((i) => all.filter((j) => j.name === i.name).length === 1);
+  // with labels, so that the peek check (7c) has names to show
+  const x = all.find((i) => all.filter((j) => j.name === i.name).length === 1 && i.label_ids?.length > 0);
   // a visit puts the work item into B's recents
   await settle(`${BASE}/${WS}/projects/${P}/issues/${x.id}/`);
   await settle(`${BASE}/${WS}/`);
@@ -244,6 +245,30 @@ if (want("7")) {
     `${listed ? "" : "not in recents, "}${fmt(s)}${reloaded ? ", reloaded" : ""}`
   );
   await api(a.context, "PATCH", `${base}/issues/${x.id}/`, { name: x.name });
+
+  // the work item opened last comes first, also when it was first visited long ago
+  const y = all.find((i) => i.id !== x.id && all.filter((j) => j.name === i.name).length === 1);
+  await settle(`${BASE}/${WS}/projects/${P}/issues/${y.id}/`);
+  await settle(`${BASE}/${WS}/projects/${P}/issues/${x.id}/`);
+  await settle(`${BASE}/${WS}/`);
+  const position = (name) => b.page.evaluate((n) => document.body.innerText.indexOf(n), name);
+  const [px, py] = [await position(x.name), await position(y.name)];
+  record(
+    "7b",
+    "Home: the work item opened last is first in Recents",
+    px >= 0 && py >= 0 && px < py,
+    `x at ${px}, y at ${py}`
+  );
+
+  // a peek from Home: the labels show their names, not ids (the project's lists are loaded for it)
+  await b.page.getByText(x.name, { exact: true }).first().click();
+  const uuids = () =>
+    b.page.evaluate(
+      () =>
+        (document.body.innerText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g) ?? []).length
+    );
+  const named = await until(async () => (await uuids()) === 0 && (await hasText(x.name)), 6000);
+  record("7c", "Home: a peek shows label names, not ids", named !== null, fmt(named));
 }
 
 await sleep(1000);

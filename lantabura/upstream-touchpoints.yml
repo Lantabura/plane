@@ -125,9 +125,10 @@ touchpoints:
     verify: "Pages list: rename or lock a page in A, B's row flashes."
 
   - file: apps/web/components/home/widgets/recents/index.tsx
-    markers: 2
+    markers: 4
     feature: R3
-    purpose: Registers the Recents list with the Home sync, which swaps in a fresh list without a loader.
+    purpose: Registers the Recents list with the Home sync, which swaps in a fresh list without a loader; shows
+      the most recently visited first (the server orders by first visit) and revalidates on mount.
     assumes:
       - "`RecentActivityWidget` reads its list with `useSWR` and gets `mutate` from it"
     verify: "Home: rename a recent work item in A, B's Recents row follows within 3 s."

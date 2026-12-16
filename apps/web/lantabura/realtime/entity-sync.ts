@@ -14,6 +14,9 @@ export const ENTITY_KINDS = ["state", "label", "cycle", "module", "member", "est
 
 export type TEntityKind = (typeof ENTITY_KINDS)[number];
 
+/** What the properties of a work item name: loaded for a peek outside its project. */
+export const PEEK_KINDS: readonly TEntityKind[] = ["state", "label", "cycle", "module", "member"];
+
 /** `e` of an entity event -> the project list it refreshes. view, page and project are handled elsewhere. */
 export const toEntityKind = (event: string): TEntityKind | undefined =>
   (ENTITY_KINDS as readonly string[]).includes(event) ? (event as TEntityKind) : undefined;
@@ -92,6 +95,8 @@ export const createEntitySync = ({
   const states = new Map<string, TKeyState>();
   // ids a refetch did not bring up: do not ask again for them until an entity event says something changed
   const confirmedMissing = new Map<string, Set<string>>();
+  // first loads in flight (ensureLoaded), per kind and project
+  const loading = new Set<string>();
   let isDisposed = false;
 
   const stateOf = (key: string) => {
@@ -173,6 +178,24 @@ export const createEntitySync = ({
   };
 
   return {
+    /**
+     * Loads the lists of a project this tab never fetched: a peek opened outside its project (Home, Your
+     * Work) shows label ids and no cycle or module otherwise. Once loaded, the lists follow events.
+     */
+    ensureLoaded: (projectId: string, kinds: readonly TEntityKind[] = PEEK_KINDS) => {
+      const workspaceSlug = getWorkspaceSlug();
+      if (isDisposed || !workspaceSlug) return;
+      for (const kind of kinds) {
+        const key = keyOf(kind, projectId);
+        if (adapters[kind].isLoaded(projectId) || loading.has(key)) continue;
+        loading.add(key);
+        void adapters[kind]
+          .refetch(workspaceSlug, projectId)
+          .catch((error: unknown) => console.debug("[realtime] first load failed", kind, error))
+          .finally(() => loading.delete(key));
+      }
+    },
+
     /** An entity event: something in this list changed. */
     request: (kind: TEntityKind, projectId: string) => {
       if (!adapters[kind].isLoaded(projectId)) return;

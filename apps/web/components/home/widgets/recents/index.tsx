@@ -17,6 +17,7 @@ import type { TActivityEntityData, THomeWidgetProps, TRecentActivityFilterKeys }
 import { WorkspaceService } from "@/services/workspace.service";
 // lantabura: realtime sync
 import { useRealtimeRecents } from "@/lantabura/realtime/use-home-recents";
+import { sortRecentsByVisit } from "@/lantabura/realtime/home-recents";
 import { RecentsEmptyState } from "../empty-states";
 import { EWidgetKeys, WidgetLoader } from "../loaders";
 import { FiltersDropdown } from "./filters";
@@ -63,6 +64,8 @@ export const RecentActivityWidget = observer(function RecentActivityWidget(props
       revalidateIfStale: false,
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
+      // lantabura: back on Home the cached list shows first and the fresh order follows, without a loader
+      revalidateOnMount: true,
     }
   );
 
@@ -105,7 +108,8 @@ export const RecentActivityWidget = observer(function RecentActivityWidget(props
       <div className="vertical-scrollbar scrollbar-sm flex max-h-[228px] flex-col overflow-y-auto">
         {isLoading && <WidgetLoader widgetKey={WIDGET_KEY} />}
         {!isLoading &&
-          recents
+          // lantabura: most recently visited first
+          sortRecentsByVisit(recents)
             ?.filter((recent) => recent.entity_data)
             .map((activity) => <div key={activity.id}>{resolveRecent(activity)}</div>)}
       </div>

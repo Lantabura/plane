@@ -29,3 +29,10 @@ export const registerRecents = (handle: TRecentsHandle) => {
 };
 
 export const getRegisteredRecents = (): TRecentsHandle[] => [...handles];
+
+/**
+ * Most recently visited first. The server orders by the first visit (`created_at`), so a work item opened
+ * again stayed where it was.
+ */
+export const sortRecentsByVisit = <T extends { visited_at?: string | null }>(recents: readonly T[] | undefined) =>
+  recents ? [...recents].sort((a, b) => Date.parse(b.visited_at ?? "") - Date.parse(a.visited_at ?? "") || 0) : recents;
