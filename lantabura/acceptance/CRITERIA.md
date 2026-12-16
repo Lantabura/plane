@@ -57,6 +57,24 @@ pages that are not loaded (`counts-*`), and no console errors in B (`smoke-conso
 | 8   | Ten rapid changes of one kind cost at most 1-2 GET requests in B.                                                                       | script `r2.mjs` `8-state`, `8-label`, `8-cycle`, `8-module`; unit `entity-sync.test.ts` ("ten rapid events") |
 | -   | No console errors in B during all of it.                                                                                                | script `r2.mjs` `8-console`                                                                                  |
 
+## R3 part 1: outside the project board (`v1.5.1-lb.4`)
+
+| #   | Criterion                                                                                                 | Covered by                                                             |
+| --- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1   | B added to a project: it shows in B's sidebar; a renamed project follows.                                 | script `r3.mjs` `1a`, `1b`; unit `project-sync.test.ts`                |
+| 2   | B removed from a project while inside it: a toast (`id`: "Kamu dikeluarkan ...") and B lands on Projects. | script `r3.mjs` `2`; unit `project-sync.test.ts`                       |
+| 3   | Your Work (assigned): a new assignment appears, a rename follows with the highlight, an unassign leaves.  | script `r3.mjs` `3a`-`3c`; unit `page-sync.test.ts`                    |
+| 4   | All work items (workspace view): a new work item appears; a rename follows with the highlight.            | script `r3.mjs` `4a`, `4b`; unit `page-sync.test.ts`                   |
+| 5   | A new workspace view shows in B's view list.                                                              | script `r3.mjs` `5`                                                    |
+| 6   | An estimate point edited (`bulk_update`, no `updated_at`) makes B refetch the estimates.                  | script `r3.mjs` `6`; unit `apps/realtime/tests/checksum-watch.test.ts` |
+| 7   | A new default state (`QuerySet.update`) makes B refetch the states.                                       | script `r3.mjs` `7`; unit `apps/realtime/tests/checksum-watch.test.ts` |
+| 8   | List layout: a remote change highlights the row.                                                          | script `r3.mjs` `8`                                                    |
+| -   | No console errors in B.                                                                                   | script `r3.mjs` `9-console`                                            |
+
+Manual: created/subscribed tabs, project view list, a remote filter change of the open workspace view,
+the toast for a project deleted by someone else ("Kamu tidak lagi punya akses ..."), and Firefox no longer
+logging "connection interrupted" when the page is left (the stream closes on `pagehide`).
+
 ## Failing criterion
 
 A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work

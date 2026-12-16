@@ -12,7 +12,7 @@
 #   assumes   the upstream names the edit relies on (components, hooks, props, store methods,
 #             Caddy directives). If upstream renames or removes one, the touchpoint must be ported.
 #   verify    how to check the touchpoint after an upstream change
-#   feature   R1 (realtime), R-ID (Indonesian), R2 (project entities), infra
+#   feature   R1 (realtime), R-ID (Indonesian), R2 (project entities), R3 (pages outside a project), infra
 #
 # `dependencies` lists upstream files that fork code only READS (no edit, so no marker). The check
 # fails when the file or one of its `symbols` is gone, because the fork then breaks silently.
@@ -362,3 +362,40 @@ dependencies:
     used_by: apps/web/lantabura/realtime/provider.tsx
     symbols: [useMember]
     purpose: Current member data for recipients and own-change detection.
+
+  # R3 (lb.4): stores outside the project board.
+  - file: apps/web/store/project/project.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/project-deps.ts, entity-stores.ts
+    symbols: [projectMap, fetchStatus, fetchProjects, fetchPartialProjects, getProjectById]
+    purpose: The sidebar project list, refetched on `project` events; lost projects are dropped from the map.
+
+  - file: apps/web/store/estimates/project-estimate.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/entity-stores.ts
+    symbols: [estimates, getProjectEstimates]
+    purpose: Estimates of a project, refetched on `estimate` events.
+
+  - file: apps/web/store/global-view.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/page-lists.ts
+    symbols: [globalViewMap, currentWorkspaceViews, fetchAllGlobalViews, getViewDetailsById]
+    purpose: Workspace views list and the filters of the open workspace view.
+
+  - file: apps/web/store/issue/profile/issue.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/page-lists.ts
+    symbols: [fetchIssuesWithExistingPagination]
+    purpose: Your Work lists, patched in place and refetched after a large gap.
+
+  - file: apps/web/store/issue/workspace/issue.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/page-lists.ts
+    symbols: [fetchIssuesWithExistingPagination]
+    purpose: Work items of the open workspace view.
+
+  - file: apps/web/store/project-view.store.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/page-lists.ts
+    symbols: [viewMap, fetchedMap]
+    purpose: Project view list, refetched on `view` events with a project.

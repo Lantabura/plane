@@ -36,13 +36,19 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **`lb.4` = R3** (pages outside a project), in this priority order: sidebar project list, Your Work, the UX when
-   a member is removed from a project (toast, `en` and `id` strings), workspace views, estimates and the default
-   state, Intake, project detail, views, pages, Home, the Pages list. Carried over from R2: estimates change
-   through `bulk_update` (no `updated_at`, needs a checksum like members), and setting the default state uses
-   `.update()` (skips `updated_at`). Grill the scope with the user before starting.
-2. Release `lb.4` with `deploy/RUNBOOK.md` (first real use of the `release/` scripts; `lb.3` used the same logic
-   from `/root/lb3/` on the server).
+1. **`lb.4` = R3 part 1** (scope grilled with the user on 2026-12-16), built on branch `lantabura/lb4`, tested
+   locally, **not deployed yet**:
+   - sidebar project list; the toast and redirect when this user loses a project (`project-sync.ts`);
+   - Your Work (assigned, created, subscribed), workspace views (list, filters, work items), the project
+     view list (`page-sync.ts`);
+   - estimates and the default state: server checksums (`checksum-watch.ts`), because `bulk_update` and
+     `QuerySet.update` skip `updated_at`. **Needs new grants** (`estimate_points.key, value`,
+     `states."default"`): RUNBOOK C.2 on deploy;
+   - acceptance script `r3.mjs` (includes the List layout highlight); the stream closes on `pagehide`.
+   - Release with `deploy/RUNBOOK.md`: first real use of the `release/` scripts (`lb.3` used the same
+     logic from `/root/lb3/` on the server). Each server step only with the user's permission.
+2. **`lb.5` = R3 part 2:** Intake, project detail, views (filters of an open project view), pages, Home,
+   the Pages list. Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
 
 ## Done
 
@@ -67,10 +73,11 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Known gaps
 
-- No acceptance script covers the List layout highlight (upstream changed the List rows in `v1.5.2-rc1`).
 - R1 criteria 1–9 (`acceptance/CRITERIA.md`) are checked by hand.
 - `deploy/release/*.sh` were rewritten from the `lb.3` scripts and not yet run on the server.
 - Guests may receive ids of work items they cannot read (accepted, `SPEC.md`).
+- `lb.4`: a remote change of a workspace view's display filters (layout, order) is not applied, only its
+  filters; Your Work and workspace views do not run the safety net for unknown states or labels.
 
 ## Branches and tags
 

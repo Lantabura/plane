@@ -62,20 +62,21 @@ A reverse proxy must not buffer the stream (Caddy: `flush_interval -1`).
 
 ## Layout
 
-| File                   | Role                                                          |
-| ---------------------- | ------------------------------------------------------------- |
-| `src/change-source.ts` | `ChangeSource` interface, polling, watermark and de-dup       |
-| `src/db.ts`            | All SQL                                                       |
-| `src/topics.ts`        | Activity field to topics                                      |
-| `src/grouping.ts`      | Changed rows to events and audiences                          |
-| `src/parents.ts`       | Current and previous parent of sub work items                 |
-| `src/membership.ts`    | Membership cache                                              |
-| `src/member-watch.ts`  | Checksum of project members, for changes without `updated_at` |
-| `src/poll-stats.ts`    | Poll durations and the slow poll warning                      |
-| `src/session-watch.ts` | Rechecks the session of an open stream                        |
-| `src/hub.ts`           | Connected clients and delivery                                |
-| `src/auth.ts`          | Session cookie to user                                        |
-| `src/server.ts`        | HTTP and SSE                                                  |
+| File                    | Role                                                                  |
+| ----------------------- | --------------------------------------------------------------------- |
+| `src/change-source.ts`  | `ChangeSource` interface, polling, watermark and de-dup               |
+| `src/db.ts`             | All SQL                                                               |
+| `src/topics.ts`         | Activity field to topics                                              |
+| `src/grouping.ts`       | Changed rows to events and audiences                                  |
+| `src/parents.ts`        | Current and previous parent of sub work items                         |
+| `src/membership.ts`     | Membership cache                                                      |
+| `src/checksum-watch.ts` | Checksums for changes without `updated_at` (estimates, default state) |
+| `src/member-watch.ts`   | Checksum of project members, on top of `checksum-watch.ts`            |
+| `src/poll-stats.ts`     | Poll durations and the slow poll warning                              |
+| `src/session-watch.ts`  | Rechecks the session of an open stream                                |
+| `src/hub.ts`            | Connected clients and delivery                                        |
+| `src/auth.ts`           | Session cookie to user                                                |
+| `src/server.ts`         | HTTP and SSE                                                          |
 
 To replace polling (for example with logical replication), implement `ChangeSource` and have it
 produce `ChangeRow`s. Events and the frontend stay as they are.

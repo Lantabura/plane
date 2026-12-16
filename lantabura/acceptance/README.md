@@ -36,6 +36,7 @@ when any check failed.
 | `rid.mjs`      | R-ID: Indonesian is the default (signed out, profile `en`), glossary words on a work item, language dropdown.                  |
 | `smoke.mjs`    | R1: filters, saved views, swimlanes, calendar, Gantt (highlight, hold while dragging), guest, column counts of unloaded pages. |
 | `r2.mjs`       | R2 core: states, labels, cycles, modules, members, settings pages, burst of 10 changes costs at most 1-2 requests.             |
+| `r3.mjs`       | R3 part 1 (`lb.4`): sidebar, removed member, Your Work, workspace views, estimates, default state, List highlight.             |
 | `repro.mjs`    | The original R2 bug (a card moved into a state B has never seen): before/after screenshots. Evidence, not part of `run.sh`.    |
 | `load.mjs`     | Page load only: counts page errors on B. Handy to compare two images.                                                          |
 | `browsers.mjs` | Pre-flight: Playwright can start each browser. No stack needed; `run.sh` runs it first.                                        |

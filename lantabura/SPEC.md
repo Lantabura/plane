@@ -99,7 +99,13 @@ privileges.
     membership cache every 60 s, and immediately when a `project_members` change concerns that user).
     Re-adding a removed member leaves `updated_at` alone, so a per-project checksum of the live
     `project_members` rows is compared on every poll as well; a changed project is treated like a
-    changed row for each of its members.
+    changed row for each of its members. Since `lb.4` the same checksum logic
+    (`apps/realtime/src/checksum-watch.ts`) also covers estimate points per estimate (`bulk_update` of key
+    and value) and the default state per project (`QuerySet.update`); they send `estimate` and `state`
+    events like a changed row.
+  - A `project_members` change also sends `entity` `e:"project"`, `p:null`, `ids:[projectId]` to that
+    user alone (`lb.4`): their own project list changed, and a removed member is no longer in the
+    project's audience.
   - `notification`: only `receiver_id`.
   - `workspace` events (for example `projects` created/deleted): active workspace members.
 
@@ -221,7 +227,10 @@ No live DB needed (inject rows).
   so entries gone from the response are dropped), debounced 300 ms per kind and project, one request in
   flight plus one trailing, and only for lists this tab has loaded. A work item that names a state,
   label, cycle, module or assignee the loaded list lacks triggers the same refetch, so a lost or late
-  entity event does not leave a card without its column. `view`, `page`, `estimate` and `project`
+  entity event does not leave a card without its column. R3 (`v1.5.1-lb.4`): `estimate` uses the same
+  path; `project` refetches the project list (`project-sync.ts`: sidebar, a project this user lost shows a
+  toast and leaves its pages); `view` and the `issue` events of all projects drive Your Work, the
+  workspace views and the view lists (`page-sync.ts`), patched in place with the highlight. `page`
   events are still only logged.
 - If the realtime service is down, Plane works exactly as upstream; no banner, no error toasts.
 - Rate limit: realtime traffic never hits the `web` container (limit 300/min/IP there); SSE goes to

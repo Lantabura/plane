@@ -184,7 +184,7 @@ Tags on GHCR are never overwritten, so this runs exactly the old build. Across P
 rollback means restoring the dump of C.1: see the upgrade skill's `deploy.md`. Restoring a dump is only for
 damaged data or a cross-version rollback; it discards everything written since the dump.
 
-## Backups
+## Where release files go
 
 Every dump and every other file of a release goes to **`/mnt/data/plane/backups`**, on the separate 3.6 TB disk
 (`/dev/sda1`, the "NAS"), never on the system disk. The directory belongs to `lantabura-staging` (mode 700);
