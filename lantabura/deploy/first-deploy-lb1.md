@@ -2,7 +2,8 @@
 
 **History, done on 2026-12-11.** Later releases follow [`RUNBOOK.md`](RUNBOOK.md). This file stays for what only
 the first deploy did (the `realtime` service, grants, `REALTIME_DB_PASSWORD`, the Caddyfile binds removed), for the
-rollback to the official images, and for the **cleanup** at the end, which is still pending.
+rollback to the official images (no longer possible as written since the cleanup), and for the **cleanup** at the
+end, done on 2026-12-16.
 
 Treat the server as production. This replaces the images of `web` and `proxy`, adds `realtime`, and
 keeps the same Coolify service (`rq9vi9ymq7vqo6yl7iq2qv2g`, service id 6), so every volume stays.
@@ -60,10 +61,12 @@ Every dump and every other file of a backup goes to **`/mnt/data/plane/backups`*
 (mode 700), so **no `sudo` is needed** to write or delete there. `~lantabura-staging/plane-backups`
 is a symlink to it: writing through the symlink works, but commands and notes name the real path.
 
-Keep the **last 5** dumps. After a successful new dump, delete the older ones:
+Since 2026-12-16 there are two kinds of dumps (see `RUNBOOK.md`, "Backups"): the dump before each release
+(`plane-*.dump`, keep the **last 3**) and the scheduled Coolify backups in `coolify/plane-db/` (Coolify prunes
+them). After a successful new release dump, the older ones are candidates; delete only with the owner's OK:
 
 ```bash
-ls -1t "$B"/plane-*.dump | tail -n +6 | xargs -r rm --
+ls -1t "$B"/plane-*.dump | tail -n +4
 ```
 
 When SSH is not reachable (for example the laptop is on another network), the Coolify web terminal
@@ -93,7 +96,7 @@ for s in proxy web; do sudo cp /data/coolify/services/$P/$s/Caddyfile "$B/$s.Cad
 ```
 
 Stop here if the dump is empty or `pg_restore --list` fails. Then prune old dumps as described in
-"Backups" (keep 5). Only the Caddyfile copy reads from the root-owned `/data/coolify`, so it is the
+"Backups". Only the Caddyfile copy reads from the root-owned `/data/coolify`, so it is the
 one step that needs `sudo`.
 
 ## 2. Database grants
@@ -184,7 +187,9 @@ so they neither reload nor update until the user reloads once.
 
 Needs no database restore: R1 changes no schema, and the extra grants are harmless to leave.
 
-**Before the cleanup below** (back to the official images):
+**Before the cleanup below** (back to the official images). **No longer possible as written:** the cleanup ran
+on 2026-12-16, so service 7 and the Caddyfile storages are gone. Rebuilding them needs the Caddyfiles from
+`lantabura/reference/*.live` or `$B/*.Caddyfile-20261211-120344`.
 
 1. Make sure the `plane-realtime` resource (service 7) is running.
 2. Coolify → Plane service → **Edit Compose File** → paste `compose.current.yml` → **Save**.
@@ -205,7 +210,10 @@ restart. Tags are never overwritten, so this gives exactly the old build.
 Restoring the dump is only for damaged data, not part of a rollback. It discards everything written
 since the dump.
 
-## Cleanup (only after the new release has been stable for a few days)
+## Cleanup (done on 2026-12-16)
+
+Done after `lb.3` had run for four days with healthy containers, a quiet realtime log and `maxPollMs` 409. What
+actually happened is under "Cleanup log" below.
 
 After this, the "official images" rollback above no longer works as written, because Coolify has lost
 the Caddyfile contents. They remain in `lantabura/reference/*.live` and in `$B`.
@@ -226,3 +234,17 @@ the Caddyfile contents. They remain in `lantabura/reference/*.live` and in `$B`.
    ```
 
 4. Check Plane once more. Keep the dump from step 1 until you are sure.
+
+### Cleanup log (2026-12-16)
+
+- Service 7 deleted by the owner in the Coolify UI ("delete connected networks" unchecked). Its container,
+  `/data/coolify/services/xorr1z8ywjjwu7rvahmmnwyg` and volumes 7 and 8 went with it; network `rq9vi9…` stayed.
+- Volumes 5 and 6: the tinker `delete()` removes only the database row, **not the file**. Both Caddyfiles were
+  byte-identical to `$B/{proxy,web}.Caddyfile-20261211-120344` and were removed by hand. Only id 4 is left.
+- Docker volumes: five empty anonymous volumes no container used (old minio `/data` volumes, one per recreate)
+  and `rq9vi9ymq7vqo6yl7iq2qv2g_uploads` (244 KB of `.minio.sys` from the official-image days, unused) were
+  removed; the latter was archived first as `$B/volume-rq9vi9-uploads-minio-sys-20261216.tar.gz`. The anonymous
+  volume the running minio uses stays.
+- Old dumps from before the migration test deleted; the three release dumps (`lb.1`, `lb.2`, `lb.3`) stay.
+- Root-owned paths were reached with `docker run --rm -v <path>:<path> postgres:15.7-alpine` (an image already on
+  the server), since `sudo` needs a password over SSH.

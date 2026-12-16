@@ -94,8 +94,9 @@ done
 compose and the running images, stops if the running images are not `$FROM`, and pulls the three `$TO` images.
 It ends with `PRE-OK <stamp>` and lists the dumps. **Stop** if it does not print `PRE-OK`.
 
-The policy keeps the last 5 dumps. Deleting the older ones is its own step: show the list to the user and delete
-only what they confirm (`ls -1t /mnt/data/plane/backups/plane-*.dump | tail -n +6` are the candidates).
+The policy keeps the last 3 release dumps (see "Backups" below). Deleting the older ones is its own step: show the
+list to the user and delete only what they confirm (`ls -1t /mnt/data/plane/backups/plane-*.dump | tail -n +4`
+are the candidates).
 
 **C.2 Grants** (only when A.5 found a change). From the laptop, before the swap:
 
@@ -151,6 +152,22 @@ were open before the restart run the old frontend until reloaded.
 
 **C.6 Record:** tell the user the dump file, the downtime, and the results. Update `lantabura/STATUS.md` ("Live
 on staging", "Releases", "Next") and commit it; pushing that commit is one more push to ask for.
+
+## Backups
+
+Two kinds of dumps, both on the NAS disk `/mnt/data` (`/dev/sda1`), never only on the system disk:
+
+| Kind    | Made by                                   | Where (`/mnt/data/plane/backups/`) | Kept                    |
+| ------- | ----------------------------------------- | ---------------------------------- | ----------------------- |
+| Release | `pre.sh`, before every deploy             | `plane-<stamp>-pre-<tag>.dump`     | last 3, deleted by hand |
+| Daily   | Coolify backup schedule, 00:00 WIB        | `coolify/plane-db/pg-dump-*.dmp`   | 7, pruned by Coolify    |
+| Weekly  | Coolify backup schedule, Sunday 01:00 WIB | `coolify/plane-db/pg-dump-*.dmp`   | 4, pruned by Coolify    |
+
+The schedules are in Coolify → Projects → the Plane project → resource `plane` → `plane-db` → **Backups** (with
+**Backup Now** and each run's log). Coolify writes to
+`/data/coolify/backups/databases/root-team-0/plane-rq9vi9ymq7vqo6yl7iq2qv2g-plane-db-rq9vi9ymq7vqo6yl7iq2qv2g`,
+which is a symlink to `coolify/plane-db` above. Each schedule prunes only its own runs. Uploads
+(`/mnt/data/plane/uploads`) have no backup yet (`STATUS.md`).
 
 ## Rollback
 

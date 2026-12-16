@@ -27,6 +27,6 @@ chown lantabura-staging: "$B"/*"$STAMP"* "$B/LAST"
 
 for i in web proxy realtime; do docker pull -q "ghcr.io/lantabura/plane-$i:$TO"; done
 
-echo "--- dumps on the NAS (policy: keep the last 5; deleting needs the user's OK):"
+echo "--- dumps on the NAS (policy: keep the last 3 release dumps; deleting needs the user's OK):"
 ls -1t "$B"/plane-*.dump
 echo "PRE-OK $STAMP"
