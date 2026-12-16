@@ -76,4 +76,6 @@ export const ISSUE_TABLE_TOPICS: Partial<Record<SourceTable, readonly Topic[]>> 
   issue_comments: ["comments"],
   // Plane writes no activity when only a link's title changes.
   issue_links: ["links"],
+  // deleting an accepted intake item soft-deletes only this row, without an activity
+  intake_issues: ["props"],
 };

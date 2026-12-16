@@ -73,7 +73,15 @@ export const CHANGES_QUERY = [
   }),
   select("issues", { ...audited, parent: "parent_id" }),
   ...(
-    ["cycle_issues", "module_issues", "issue_assignees", "issue_labels", "issue_comments", "issue_links"] as const
+    [
+      "cycle_issues",
+      "module_issues",
+      "issue_assignees",
+      "issue_labels",
+      "issue_comments",
+      "issue_links",
+      "intake_issues",
+    ] as const
   ).map((table) => select(table, { ...audited, issue: "issue_id" })),
   // "Mark all as read" sets read_at with bulk_update, which leaves updated_at alone.
   select("notifications", { user: "receiver_id", times: ["updated_at", "deleted_at", "read_at"] }),

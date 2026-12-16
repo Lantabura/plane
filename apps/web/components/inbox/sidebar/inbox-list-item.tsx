@@ -22,6 +22,8 @@ import { useLabel } from "@/hooks/store/use-label";
 import { useMember } from "@/hooks/store/use-member";
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 import { usePlatformOS } from "@/hooks/use-platform-os";
+// lantabura:
+import { getRemoteHighlightClass } from "@/lantabura/realtime/highlight";
 // local imports
 import { InboxIssueStatus } from "../inbox-issue-status";
 
@@ -69,7 +71,8 @@ export const InboxIssueListItem = observer(function InboxIssueListItem(props: In
         <Row
           className={cn(
             `relative flex cursor-pointer flex-col gap-2 border border-t-transparent border-r-transparent border-b-subtle border-l-transparent py-4 transition-all hover:bg-layer-transparent-hover`,
-            { "border border-subtle bg-layer-transparent-selected": selectedInboxIssueId === issue.id }
+            { "border border-subtle bg-layer-transparent-selected": selectedInboxIssueId === issue.id },
+            getRemoteHighlightClass(inboxIssueId) // lantabura:
           )}
         >
           <div className="space-y-2">

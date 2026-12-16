@@ -91,6 +91,38 @@ touchpoints:
       - "the editor accepts a controlled `value` prop (packages/editor)"
     verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text."
 
+  - file: apps/web/components/inbox/content/issue-root.tsx
+    markers: 2
+    feature: R3
+    purpose: The "changed by X" notice for a remote description change of the open intake work item.
+    assumes:
+      - "`InboxIssueMainContent` has `editorRef` and `isSubmitting` for its description editor"
+    verify: "Manual R3 part 2 criterion 5: A edits the description of the intake item B has open; B sees the notice."
+
+  - file: apps/web/components/inbox/sidebar/inbox-list-item.tsx
+    markers: 2
+    feature: R3
+    purpose: Short highlight of an intake row changed by someone else.
+    assumes:
+      - "`InboxIssueListItem` builds the row's class names with `cn(...)`"
+    verify: "Acceptance r5.mjs 3b: A renames an intake item; B's row follows with the highlight."
+
+  - file: apps/web/components/pages/list/block.tsx
+    markers: 3
+    feature: R3
+    purpose: Short highlight of a Pages list row changed by someone else.
+    assumes:
+      - "`PageListBlock` passes `className` to `ListItem` and has `pageId` in scope"
+    verify: "Pages list: rename or lock a page in A, B's row flashes."
+
+  - file: apps/web/components/home/widgets/recents/index.tsx
+    markers: 4
+    feature: R3
+    purpose: Registers the Recents list with the Home sync, which swaps in a fresh list without a loader.
+    assumes:
+      - "`RecentActivityWidget` reads its list with `useSWR` and gets `mutate` from it"
+    verify: "Home: rename a recent work item in A, B's Recents row follows within 3 s."
+
   - file: apps/web/components/gantt-chart/blocks/block.tsx
     markers: 2
     feature: R1

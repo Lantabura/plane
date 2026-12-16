@@ -195,7 +195,8 @@ const syncDescription = async (context: TDetailContext, item: TSyncItem) => {
   } else setPendingDescription(item.issueId, undefined);
 };
 
-const syncSections = async (context: TDetailContext, item: TSyncItem) => {
+/** Also used by the Intake page for the item open there (intake-deps.ts). */
+export const syncSections = async (context: TDetailContext, item: TSyncItem) => {
   const { workspaceSlug } = context;
   const { issueId, projectId, topics } = item;
   const detail = context.rootStore.issue.issueDetail;

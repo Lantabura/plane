@@ -21,6 +21,8 @@ import type { TIssueOperations } from "@/components/issues/issue-detail";
 import { IssueActivity } from "@/components/issues/issue-detail/issue-activity";
 import { IssueReaction } from "@/components/issues/issue-detail/reactions";
 import { IssueTitleInput } from "@/components/issues/title-input";
+// lantabura:
+import { RemoteDescriptionNotice } from "@/lantabura/realtime/description-notice";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -163,6 +165,8 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
             workspaceSlug={workspaceSlug}
           />
         )}
+        {/* lantabura: remote description changes */}
+        <RemoteDescriptionNotice issueId={issue.id} editorRef={editorRef} isSubmitting={isSubmitting} />
 
         <div className="flex items-center justify-between gap-2">
           {currentUser && (

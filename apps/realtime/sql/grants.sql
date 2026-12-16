@@ -48,6 +48,9 @@ GRANT SELECT (id, project_id, workspace_id, updated_by_id, updated_at, deleted_a
 -- key, value: editing an estimate uses bulk_update(["key", "value"]), which skips updated_at (checksum in db.ts).
 GRANT SELECT (id, estimate_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at, key, value)
   ON estimate_points TO plane_realtime;
+-- intake_issues: deleting an accepted intake item soft-deletes only this row (no activity, no issues change).
+GRANT SELECT (id, issue_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
+  ON intake_issues TO plane_realtime;
 GRANT SELECT (id, page_id, project_id, workspace_id, updated_by_id, updated_at, deleted_at)
   ON project_pages TO plane_realtime;
 -- pages: a checksum over these (db.ts, page-watch.ts); archiving skips updated_at, saving content moves it.
