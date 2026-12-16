@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "Je bent verwijderd uit het project {projectName}",
-    "access_lost": "Je hebt geen toegang meer tot het project {projectName}"
+    "access_lost": "Je hebt geen toegang meer tot het project {projectName}",
+    "view_changed_by": "{name} heeft deze weergave gewijzigd. Je niet-opgeslagen wijzigingen zijn behouden."
   }
 }

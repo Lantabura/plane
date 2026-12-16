@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "您已被移出專案 {projectName}",
-    "access_lost": "您已無法再存取專案 {projectName}"
+    "access_lost": "您已無法再存取專案 {projectName}",
+    "view_changed_by": "{name} 變更了此檢視。你尚未儲存的變更已保留。"
   }
 }

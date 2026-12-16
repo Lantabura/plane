@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "您已被移出项目 {projectName}",
-    "access_lost": "您已无法再访问项目 {projectName}"
+    "access_lost": "您已无法再访问项目 {projectName}",
+    "view_changed_by": "{name} 更改了此视图。你未保存的更改已保留。"
   }
 }

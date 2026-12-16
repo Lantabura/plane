@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "Бяхте премахнати от проекта {projectName}",
-    "access_lost": "Вече нямате достъп до проекта {projectName}"
+    "access_lost": "Вече нямате достъп до проекта {projectName}",
+    "view_changed_by": "{name} промени този изглед. Незаписаните ви промени са запазени."
   }
 }

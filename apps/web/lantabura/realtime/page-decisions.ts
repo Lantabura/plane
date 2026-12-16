@@ -62,14 +62,15 @@ export const countIds = (ids: ReadonlyMap<string, readonly string[]>) =>
 type TFilters = object | null | undefined;
 
 /**
- * The filters of the open workspace view changed on the server: show them, unless the user is working
- * with filters of their own that were never saved to the view.
- * @param saved the view's filters before the refetch
- * @param next the view's filters now
- * @param current the filters the page applies
+ * The open view (filters, display filters, display properties) changed on the server: show it, unless the
+ * user is working with changes of their own that were never saved to the view. Then they keep them and are
+ * told ("notify").
+ * @param saved the view before the refetch
+ * @param next the view now
+ * @param current what the page applies
  */
 export const decideViewFilters = (input: { saved: TFilters; next: TFilters; current: TFilters }) => {
   const [saved, next, current] = [input.saved ?? {}, input.next ?? {}, input.current ?? {}];
   if (isEqual(saved, next) || isEqual(current, next)) return "keep";
-  return isEqual(current, saved) ? "apply" : "keep";
+  return isEqual(current, saved) ? "apply" : "notify";
 };

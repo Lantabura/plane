@@ -413,3 +413,40 @@ describe("createProjectSync", () => {
     sync.dispose();
   });
 });
+
+describe("project detail", () => {
+  it("fetches the detail of the open project when an event names it, and only then", async () => {
+    const fetchDetails = vi.fn(async () => undefined);
+    const { sync, world, settle } = setup([project("p1"), project("p2")], { fetchDetails });
+    world.pathname = `/${SLUG}/projects/p1/issues/`;
+    sync.onEntity(event({ ids: ["p2"] }));
+    await settle();
+    expect(fetchDetails).not.toHaveBeenCalled();
+
+    sync.onEntity(event({ ids: ["p1"] }));
+    await settle();
+    expect(fetchDetails).toHaveBeenCalledWith(SLUG, "p1");
+  });
+
+  it("fetches it after missed events, and not for a page outside any project", async () => {
+    const fetchDetails = vi.fn(async () => undefined);
+    const { sync, world, settle } = setup([project("p1")], { fetchDetails });
+    sync.catchUp();
+    await settle();
+    expect(fetchDetails).not.toHaveBeenCalled();
+
+    world.pathname = `/${SLUG}/settings/projects/p1/`;
+    sync.catchUp();
+    await settle();
+    expect(fetchDetails).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks again for the same project after a failure", async () => {
+    const fetchDetails = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue(undefined);
+    const { sync, world } = setup([project("p1")], { fetchDetails, retryMs: 1_000 });
+    world.pathname = `/${SLUG}/projects/p1/pages/`;
+    sync.onEntity(event({ ids: ["p1"] }));
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(fetchDetails).toHaveBeenCalledTimes(2);
+  });
+});

@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "프로젝트 {projectName}에서 제외되었습니다",
-    "access_lost": "프로젝트 {projectName}에 더 이상 접근할 수 없습니다"
+    "access_lost": "프로젝트 {projectName}에 더 이상 접근할 수 없습니다",
+    "view_changed_by": "{name}님이 이 보기를 변경했습니다. 저장하지 않은 변경 사항은 유지됩니다."
   }
 }

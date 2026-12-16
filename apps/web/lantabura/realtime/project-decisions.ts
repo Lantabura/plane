@@ -80,3 +80,6 @@ export const isInsideProject = (pathname: string, project: Pick<TJoinedProject, 
 
 export const shouldRedirect = (pathname: string, lost: readonly TLostProject[]) =>
   lost.some((project) => isInsideProject(pathname, project));
+
+/** The project whose pages (or settings) are open, from the path. */
+export const openProjectId = (pathname: string) => /\/projects\/([^/]+)/.exec(pathname)?.[1];

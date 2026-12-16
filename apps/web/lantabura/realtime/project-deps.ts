@@ -27,6 +27,8 @@ export type TProjectSyncDeps = {
   /** Fetches the list into the store, user permissions included. Throws on failure. */
   fetchList: (workspaceSlug: string, list: TProjectList) => Promise<readonly TProjectLike[]>;
   removeProjects: (workspaceSlug: string, projectIds: string[]) => void;
+  /** Project detail: the full project (features, description, cover) into the store, without a loader. */
+  fetchDetails?: (workspaceSlug: string, projectId: string) => Promise<void>;
   getPathname: () => string;
   getPeekProjectId: () => string | undefined;
   closePeek: () => void;
@@ -95,6 +97,9 @@ export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
           if (rootStore.favorite.entityMap[projectId]) rootStore.favorite.removeFavoriteFromStore(projectId);
         }
       });
+    },
+    fetchDetails: async (workspaceSlug, projectId) => {
+      await store.fetchProjectDetails(workspaceSlug, projectId);
     },
     getPathname: () => window.location.pathname,
     getPeekProjectId: () => rootStore.issue.issueDetail.peekIssue?.projectId,

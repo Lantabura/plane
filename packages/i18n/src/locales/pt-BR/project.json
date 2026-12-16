@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "Você não faz mais parte do projeto {projectName}",
-    "access_lost": "Você não tem mais acesso ao projeto {projectName}"
+    "access_lost": "Você não tem mais acesso ao projeto {projectName}",
+    "view_changed_by": "{name} alterou esta visualização. Suas alterações não salvas foram mantidas."
   }
 }

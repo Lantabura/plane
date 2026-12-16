@@ -10,7 +10,7 @@
 // behind `TPageEnv` (page-lists.ts), which keeps this file unit testable.
 import type { TIssue } from "@plane/types";
 import type { TBoardChange } from "./board-sync";
-import type { TEntityEvent, TIssueEvent } from "./contract";
+import type { TActorId, TEntityEvent, TIssueEvent } from "./contract";
 import { chunk } from "./decisions";
 import { collectCatchUpIds, countIds, groupByProject, hasListTopic, MAX_CATCH_UP_IDS } from "./page-decisions";
 import type { TListParams } from "./page-decisions";
@@ -66,15 +66,25 @@ export type TPageEnv = {
   views: {
     /** this tab has the workspace's view list (or shows a page that needs it) */
     isWorkspaceListLoaded: (route: TRealtimeRoute) => boolean;
-    /** Fetches the list again and drops what is gone; shows the filters of the open view when they changed. */
+    /**
+     * Fetches the list again and drops what is gone; shows the open view as it is now when it changed.
+     * @param actors who changed the views, to name them when the open view keeps the user's unsaved changes
+     */
     refetchWorkspaceViews: (
       workspaceSlug: string,
       workspaceId: string,
-      openViewId: string | undefined
+      openViewId: string | undefined,
+      actors: readonly TActorId[]
     ) => Promise<void>;
-    isProjectListLoaded: (projectId: string) => boolean;
+    /** the project's view list is loaded, or one of its views is open */
+    isProjectListLoaded: (projectId: string, route: TRealtimeRoute) => boolean;
     loadedProjectIds: () => string[];
-    refetchProjectViews: (workspaceSlug: string, projectId: string) => Promise<void>;
+    refetchProjectViews: (
+      workspaceSlug: string,
+      projectId: string,
+      openViewId: string | undefined,
+      actors: readonly TActorId[]
+    ) => Promise<void>;
   };
   /** Each work item the list now holds as the server has it: the safety net for unknown states or labels. */
   onApplied?: (issue: TIssue) => void;
@@ -276,19 +286,30 @@ export const createPageSyncCore = (env: TPageEnv): TPageSync => {
     }
   };
 
+  // who changed the views of a key since its last refetch
+  const viewActors = new Map<string, Set<TActorId>>();
+
   const refreshViews = async (key: string) => {
     const workspace = env.getWorkspace();
     if (!workspace) return;
+    const actors = [...(viewActors.get(key) ?? [])];
+    viewActors.delete(key);
+    const route = currentRoute();
     if (key === WORKSPACE_VIEWS_KEY) {
-      const route = currentRoute();
-      await env.views.refetchWorkspaceViews(
-        workspace.slug,
-        workspace.id,
-        route.kind === "workspace-view" ? route.viewId : undefined
-      );
+      const openViewId = route.kind === "workspace-view" ? route.viewId : undefined;
+      await env.views.refetchWorkspaceViews(workspace.slug, workspace.id, openViewId, actors);
     } else if (key.startsWith(PROJECT_VIEWS_KEY)) {
-      await env.views.refetchProjectViews(workspace.slug, key.slice(PROJECT_VIEWS_KEY.length));
+      const projectId = key.slice(PROJECT_VIEWS_KEY.length);
+      const isOpen = route.kind === "board" && route.scope === "view" && route.projectId === projectId;
+      await env.views.refetchProjectViews(workspace.slug, projectId, isOpen ? route.scopeId : undefined, actors);
     }
+  };
+
+  const requestViews = (key: string, actors: readonly TActorId[]) => {
+    const known = viewActors.get(key) ?? new Set<TActorId>();
+    for (const actor of actors) known.add(actor);
+    viewActors.set(key, known);
+    views.request(key);
   };
 
   const titleInput = env.watchTitleInput();
@@ -316,11 +337,11 @@ export const createPageSyncCore = (env: TPageEnv): TPageSync => {
 
       if (event.p === null) {
         if (!env.views.isWorkspaceListLoaded(currentRoute())) return false;
-        views.request(WORKSPACE_VIEWS_KEY);
+        requestViews(WORKSPACE_VIEWS_KEY, event.a);
         return true;
       }
-      if (!env.views.isProjectListLoaded(event.p)) return false;
-      views.request(PROJECT_VIEWS_KEY + event.p);
+      if (!env.views.isProjectListLoaded(event.p, currentRoute())) return false;
+      requestViews(PROJECT_VIEWS_KEY + event.p, event.a);
       return true;
     },
 
@@ -329,8 +350,11 @@ export const createPageSyncCore = (env: TPageEnv): TPageSync => {
       missedSince = Math.min(missedSince ?? lastSeenAt, lastSeenAt);
       gaps += 1;
       listCatchUp.request();
-      if (env.views.isWorkspaceListLoaded(currentRoute())) views.request(WORKSPACE_VIEWS_KEY);
-      for (const projectId of env.views.loadedProjectIds()) views.request(PROJECT_VIEWS_KEY + projectId);
+      const route = currentRoute();
+      if (env.views.isWorkspaceListLoaded(route)) views.request(WORKSPACE_VIEWS_KEY);
+      const projectIds = new Set(env.views.loadedProjectIds());
+      if (route.kind === "board" && route.scope === "view") projectIds.add(route.projectId);
+      for (const projectId of projectIds) views.request(PROJECT_VIEWS_KEY + projectId);
     },
 
     dispose: () => {

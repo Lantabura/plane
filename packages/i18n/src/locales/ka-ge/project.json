@@ -417,6 +417,7 @@
   },
   "project_realtime": {
     "removed_from_project": "თქვენ აღარ ხართ პროექტის {projectName} წევრი",
-    "access_lost": "თქვენ აღარ გაქვთ წვდომა პროექტზე {projectName}"
+    "access_lost": "თქვენ აღარ გაქვთ წვდომა პროექტზე {projectName}",
+    "view_changed_by": "{name}-მა შეცვალა ეს ხედი. თქვენი შეუნახავი ცვლილებები შენარჩუნებულია."
   }
 }

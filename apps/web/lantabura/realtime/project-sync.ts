@@ -10,7 +10,7 @@
 import type { RootStore } from "@/store/root.store";
 import type { TEntityEvent } from "./contract";
 import { reconcileIds } from "./decisions";
-import { findLostProjects, projectsListPath, shouldRedirect } from "./project-decisions";
+import { findLostProjects, openProjectId, projectsListPath, shouldRedirect } from "./project-decisions";
 import type { TProjectLike } from "./project-decisions";
 import { createProjectDeps } from "./project-deps";
 import type { TProjectSyncDeps } from "./project-deps";
@@ -28,9 +28,22 @@ export const createProjectSync = (
   rootStore: RootStore,
   deps: TProjectSyncDeps = createProjectDeps(rootStore)
 ): TProjectSync => {
+  // the projects named by events since the last refresh; "all" after missed events
+  let changed: Set<string> | "all" = new Set();
+
+  /** The open project changed: its detail too, which the list does not carry in full. */
+  const refreshOpenProject = async (workspaceSlug: string, names: Set<string> | "all") => {
+    const projectId = openProjectId(deps.getPathname());
+    if (!projectId || !deps.fetchDetails || !deps.hasProject(projectId)) return;
+    if (names !== "all" && !names.has(projectId)) return;
+    await deps.fetchDetails(workspaceSlug, projectId);
+  };
+
   const refresh = async () => {
     const workspace = deps.getWorkspace();
     const list = deps.loadedList();
+    const names = changed;
+    changed = new Set();
     if (!workspace || !list) return;
 
     const joinedBefore = deps.joinedProjects(workspace.id);
@@ -45,7 +58,10 @@ export const createProjectSync = (
     // the store only merges. What was deleted elsewhere is dropped; projects added meanwhile by this tab stay.
     const { removed } = reconcileIds(idsBefore, deps.projectIds(workspace.id), [...server.keys()]);
     if (removed.length > 0) deps.removeProjects(workspace.slug, removed);
-    if (lost.length === 0) return;
+    if (lost.length === 0) {
+      await refreshOpenProject(workspace.slug, names);
+      return;
+    }
 
     const peeked = deps.getPeekProjectId();
     if (peeked && lost.some((project) => project.id === peeked)) deps.closePeek();
@@ -54,15 +70,32 @@ export const createProjectSync = (
     for (const project of lost) deps.notifyLost(project);
   };
 
-  const queue = createRefetchQueue({ run: refresh, debounceMs: deps.debounceMs, retryMs: deps.retryMs });
+  /** A failed refresh is tried again by the queue, with the same projects. */
+  const run = async () => {
+    const names = changed;
+    try {
+      await refresh();
+    } catch (error) {
+      if (names === "all" || changed === "all") changed = "all";
+      else for (const id of names) changed.add(id);
+      throw error;
+    }
+  };
+
+  const queue = createRefetchQueue({ run, debounceMs: deps.debounceMs, retryMs: deps.retryMs });
 
   return {
     onEntity: (event) => {
       if (event.e !== "project") return false;
-      if (event.w === deps.getWorkspace()?.id) queue.request();
+      if (event.w !== deps.getWorkspace()?.id) return true;
+      if (changed !== "all") for (const id of event.ids) changed.add(id);
+      queue.request();
       return true;
     },
-    catchUp: queue.request,
+    catchUp: () => {
+      changed = "all";
+      queue.request();
+    },
     dispose: queue.dispose,
   };
 };

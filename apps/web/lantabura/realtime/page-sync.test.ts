@@ -499,7 +499,15 @@ describe("catch-up after missed events", () => {
     sync.catchUp();
     await vi.advanceTimersByTimeAsync(1_000);
     expect(env.views.refetchWorkspaceViews).toHaveBeenCalledTimes(1);
-    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p1");
+    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p1", undefined, []);
+  });
+
+  it("refreshes the open project view even when its project's list was never loaded", async () => {
+    const { sync, env, state } = setup();
+    state.path = "/acme/projects/p2/views/v2/";
+    sync.catchUp();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p2", "v2", []);
   });
 });
 
@@ -510,14 +518,14 @@ describe("view events", () => {
     for (let index = 0; index < 10; index += 1) expect(sync.onEntity(entityEvent())).toBe(true);
     await vi.advanceTimersByTimeAsync(5_000);
     expect(env.views.refetchWorkspaceViews).toHaveBeenCalledTimes(1);
-    expect(env.views.refetchWorkspaceViews).toHaveBeenCalledWith("acme", "w1", "v1");
+    expect(env.views.refetchWorkspaceViews).toHaveBeenCalledWith("acme", "w1", "v1", ["b"]);
   });
 
   it("refetches the project's view list for a project view, and only if it was loaded", async () => {
     const { sync, env, state } = setup();
     expect(sync.onEntity(entityEvent({ p: "p1" }))).toBe(true);
     await vi.advanceTimersByTimeAsync(300);
-    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p1");
+    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p1", undefined, ["b"]);
     expect(env.views.refetchWorkspaceViews).not.toHaveBeenCalled();
 
     state.isLoaded = false;
@@ -525,6 +533,15 @@ describe("view events", () => {
     expect(sync.onEntity(entityEvent())).toBe(false);
     await vi.advanceTimersByTimeAsync(5_000);
     expect(env.views.refetchProjectViews).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the open project view and everyone who changed views in the burst", async () => {
+    const { sync, env, state } = setup();
+    state.path = "/acme/projects/p1/views/v1/";
+    sync.onEntity(entityEvent({ p: "p1", a: ["b"] }));
+    sync.onEntity(entityEvent({ p: "p1", a: ["c", "b"] }));
+    await vi.advanceTimersByTimeAsync(300);
+    expect(env.views.refetchProjectViews).toHaveBeenCalledWith("acme", "p1", "v1", ["b", "c"]);
   });
 
   it("leaves other kinds and other workspaces to the others", async () => {
@@ -620,8 +637,8 @@ describe("page-decisions", () => {
       expect(decideViewFilters({ saved: undefined, next, current: {} })).toBe("apply");
     });
 
-    it("keeps the unsaved filters the user is working with", () => {
-      expect(decideViewFilters({ saved, next, current: { and: [{ state: "x" }] } })).toBe("keep");
+    it("keeps the unsaved changes the user is working with, and tells them", () => {
+      expect(decideViewFilters({ saved, next, current: { and: [{ state: "x" }] } })).toBe("notify");
     });
 
     it("does nothing when the filters did not change, or the page shows them already", () => {

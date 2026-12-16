@@ -6,11 +6,17 @@
 
 // Connects page-core.ts to the MobX stores of the pages it keeps current: the profile tabs (Your Work), the
 // workspace views and the view lists.
-import { cloneDeep, set } from "lodash-es";
+import { cloneDeep, isEqual, pickBy, set } from "lodash-es";
 import { runInAction, toJS } from "mobx";
 import { ALL_ISSUES } from "@plane/constants";
-import { EIssuesStoreType } from "@plane/types";
-import type { TIssue, TIssuesResponse } from "@plane/types";
+import { EIssueFilterType, EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
+import type {
+  IIssueDisplayFilterOptions,
+  IIssueDisplayProperties,
+  TIssue,
+  TIssuesResponse,
+  TWorkItemFilterExpression,
+} from "@plane/types";
 import { UserService } from "@/services/user.service";
 import { ViewService } from "@/services/view.service";
 import { WorkspaceService } from "@/services/workspace.service";
@@ -20,6 +26,7 @@ import { listForPage, realtimeIssueService } from "./api";
 import { applyBoardResults } from "./board-sync";
 import type { TBoardStore } from "./board-sync";
 import { syncGroupCounts } from "./counts-sync";
+import type { TActorId } from "./contract";
 import { collectIds } from "./decisions";
 import { watchDrag, watchTitleInput } from "./dom-guards";
 import { getOpenIssues } from "./detail-sync";
@@ -27,7 +34,9 @@ import { refetchList } from "./entity-stores";
 import { highlightIssue } from "./highlight";
 import type { TPageEnv, TPageList } from "./page-core";
 import { decideViewFilters, toListParams } from "./page-decisions";
+import { getProjectHost } from "./project-host";
 import type { TProfileTab, TRealtimeRoute } from "./route";
+import { parseRoute } from "./route";
 
 const userService = new UserService();
 const workspaceService = new WorkspaceService();
@@ -158,20 +167,176 @@ export const createPageEnv = (rootStore: RootStore): TPageEnv => {
     return undefined;
   };
 
-  /** Shows the filters the open view has now, unless the user works with unsaved filters of their own. */
-  const applyOpenViewFilters = (workspaceSlug: string, viewId: string, saved: object | undefined) => {
-    const view = rootStore.globalView.getViewDetailsById(viewId);
-    if (!view) return;
-    const current = toJS(root().workspaceIssuesFilter.filters[viewId]?.richFilters);
-    if (decideViewFilters({ saved, next: toJS(view.rich_filters), current }) !== "apply") return;
+  /** What a view shows: its filters, display filters and display properties. */
+  type TViewState = {
+    filters: TWorkItemFilterExpression | undefined;
+    display: IIssueDisplayFilterOptions | undefined;
+    properties: IIssueDisplayProperties | undefined;
+  };
 
-    const { workItemFilters } = rootStore;
-    // the filter row of the page: resetting it fetches the work items through the store's filter callback
-    if (workItemFilters.getFilter(EIssuesStoreType.GLOBAL, viewId)) {
-      workItemFilters.resetExpression(EIssuesStoreType.GLOBAL, viewId, view.rich_filters);
-    } else {
-      void root().workspaceIssuesFilter.updateFilterExpression(workspaceSlug, viewId, view.rich_filters);
+  /** Someone saved the open view while this user works with unsaved changes of their own: they keep them. */
+  const notifyViewChanged = async (actors: readonly TActorId[]) => {
+    const host = getProjectHost();
+    if (!host) return;
+    const actor = actors.find((id) => id && id !== me());
+    const name =
+      (actor && rootStore.memberRoot.getUserDetails(actor)?.display_name) || host.t("lantabura.realtime.someone");
+    const { setToast } = await import("@plane/blocks/toast");
+    setToast({ type: "info", title: host.t("project_realtime.view_changed_by", { name }) });
+  };
+
+  /** Shows the open view as it is now, unless the user works with unsaved changes; then tells them. */
+  const applyOpenView = (input: {
+    saved: TViewState | undefined;
+    next: TViewState;
+    current: TViewState;
+    actors: readonly TActorId[];
+    setFilters: (filters: TWorkItemFilterExpression) => void;
+    setDisplay: (changed: IIssueDisplayFilterOptions) => void;
+    setProperties: (properties: IIssueDisplayProperties) => void;
+  }) => {
+    const { next, current } = input;
+    const decision = decideViewFilters({ saved: input.saved, next, current });
+    if (decision === "keep") return;
+    if (decision === "notify") {
+      void notifyViewChanged(input.actors);
+      return;
     }
+    if (!isEqual(current.filters ?? {}, next.filters ?? {})) input.setFilters(next.filters ?? {});
+    const display = pickBy(
+      next.display ?? {},
+      (value, key) => !isEqual(current.display?.[key as keyof IIssueDisplayFilterOptions], value)
+    );
+    if (Object.keys(display).length > 0) input.setDisplay(display);
+    if (!isEqual(current.properties, next.properties) && next.properties) input.setProperties(next.properties);
+  };
+
+  /** The workspace views normalise like their filter store does when it loads a view. */
+  const workspaceViewState = (
+    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | undefined
+  ): TViewState | undefined => {
+    if (!view) return undefined;
+    const filterStore = root().workspaceIssuesFilter;
+    const display = filterStore.computedDisplayFilters(
+      cloneDeep(toJS(view.display_filters ?? {})) as IIssueDisplayFilterOptions,
+      {
+        layout: EIssueLayoutTypes.SPREADSHEET,
+        order_by: "-created_at",
+      }
+    );
+    if (display.order_by === "sort_order") display.order_by = "-created_at";
+    return {
+      filters: cloneDeep(toJS(view.rich_filters)) as TWorkItemFilterExpression | undefined,
+      display,
+      properties: filterStore.computedDisplayProperties(
+        cloneDeep(toJS(view.display_properties ?? {})) as IIssueDisplayProperties
+      ),
+    };
+  };
+
+  const projectViewState = (
+    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | undefined
+  ): TViewState | undefined => {
+    if (!view) return undefined;
+    const filterStore = root().projectViewIssuesFilter;
+    return {
+      filters: cloneDeep(toJS(view.rich_filters)) as TWorkItemFilterExpression | undefined,
+      display: filterStore.computedDisplayFilters(
+        cloneDeep(toJS(view.display_filters ?? {})) as IIssueDisplayFilterOptions
+      ),
+      properties: filterStore.computedDisplayProperties(
+        cloneDeep(toJS(view.display_properties ?? {})) as IIssueDisplayProperties
+      ),
+    };
+  };
+
+  /** What the page applies now; the display filters go through the same normalisation as the view's. */
+  const currentState = (
+    filters: { richFilters?: unknown; displayFilters?: unknown; displayProperties?: unknown } | undefined,
+    normalise: (view: {
+      rich_filters?: unknown;
+      display_filters?: unknown;
+      display_properties?: unknown;
+    }) => TViewState | undefined
+  ) =>
+    normalise({
+      rich_filters: filters?.richFilters,
+      display_filters: filters?.displayFilters,
+      display_properties: filters?.displayProperties,
+    }) as TViewState;
+
+  const applyOpenWorkspaceView = (
+    workspaceSlug: string,
+    viewId: string,
+    saved: TViewState | undefined,
+    actors: readonly TActorId[]
+  ) => {
+    const view = rootStore.globalView.getViewDetailsById(viewId);
+    const next = workspaceViewState(view);
+    if (!view || !next) return;
+    const filterStore = root().workspaceIssuesFilter;
+    applyOpenView({
+      saved,
+      next,
+      current: currentState(toJS(filterStore.filters[viewId]), workspaceViewState),
+      actors,
+      setFilters: (filters) => {
+        const { workItemFilters } = rootStore;
+        // the filter row of the page: resetting it fetches the work items through the store's filter callback
+        if (workItemFilters.getFilter(EIssuesStoreType.GLOBAL, viewId)) {
+          workItemFilters.resetExpression(EIssuesStoreType.GLOBAL, viewId, filters);
+        } else {
+          void filterStore.updateFilterExpression(workspaceSlug, viewId, filters);
+        }
+      },
+      setDisplay: (changed) =>
+        void filterStore.updateFilters(workspaceSlug, undefined, EIssueFilterType.DISPLAY_FILTERS, changed, viewId),
+      setProperties: (properties) =>
+        void filterStore.updateFilters(
+          workspaceSlug,
+          undefined,
+          EIssueFilterType.DISPLAY_PROPERTIES,
+          properties,
+          viewId
+        ),
+    });
+  };
+
+  const applyOpenProjectView = (
+    workspaceSlug: string,
+    projectId: string,
+    viewId: string,
+    saved: TViewState | undefined,
+    actors: readonly TActorId[]
+  ) => {
+    const view = rootStore.projectView.viewMap[viewId];
+    const next = projectViewState(view);
+    if (!view || !next) return;
+    const filterStore = root().projectViewIssuesFilter;
+    applyOpenView({
+      saved,
+      next,
+      current: currentState(toJS(filterStore.filters[viewId]), projectViewState),
+      actors,
+      setFilters: (filters) => {
+        const { workItemFilters } = rootStore;
+        if (workItemFilters.getFilter(EIssuesStoreType.PROJECT_VIEW, viewId)) {
+          workItemFilters.resetExpression(EIssuesStoreType.PROJECT_VIEW, viewId, filters);
+        } else {
+          void filterStore.updateFilterExpression(workspaceSlug, projectId, viewId, filters);
+        }
+      },
+      setDisplay: (changed) =>
+        void filterStore.updateFilters(workspaceSlug, projectId, EIssueFilterType.DISPLAY_FILTERS, changed, viewId),
+      setProperties: (properties) =>
+        void filterStore.updateFilters(
+          workspaceSlug,
+          projectId,
+          EIssueFilterType.DISPLAY_PROPERTIES,
+          properties,
+          viewId
+        ),
+    });
   };
 
   const views: TPageEnv["views"] = {
@@ -179,20 +344,23 @@ export const createPageEnv = (rootStore: RootStore): TPageEnv => {
       route.kind === "workspace-view" ||
       route.kind === "workspace-views" ||
       (rootStore.globalView.currentWorkspaceViews?.length ?? 0) > 0,
-    refetchWorkspaceViews: async (workspaceSlug, workspaceId, openViewId) => {
+    refetchWorkspaceViews: async (workspaceSlug, workspaceId, openViewId, actors) => {
       const { globalView } = rootStore;
-      const saved = openViewId ? cloneDeep(toJS(globalView.getViewDetailsById(openViewId)?.rich_filters)) : undefined;
+      const saved = openViewId ? workspaceViewState(globalView.getViewDetailsById(openViewId)) : undefined;
       // the fetch only adds, so views that are gone from the response are dropped
       await refetchList({ map: globalView.globalViewMap, projectIdOf: (view) => view.workspace }, workspaceId, () =>
         globalView.fetchAllGlobalViews(workspaceSlug)
       );
-      if (openViewId) applyOpenViewFilters(workspaceSlug, openViewId, saved);
+      if (openViewId) applyOpenWorkspaceView(workspaceSlug, openViewId, saved, actors);
     },
-    isProjectListLoaded: (projectId) => !!rootStore.projectView.fetchedMap[projectId],
+    isProjectListLoaded: (projectId, route) =>
+      !!rootStore.projectView.fetchedMap[projectId] ||
+      (route.kind === "board" && route.scope === "view" && route.projectId === projectId),
     loadedProjectIds: () =>
       Object.keys(rootStore.projectView.fetchedMap).filter((id) => rootStore.projectView.fetchedMap[id]),
-    refetchProjectViews: async (workspaceSlug, projectId) => {
+    refetchProjectViews: async (workspaceSlug, projectId, openViewId, actors) => {
       const { projectView } = rootStore;
+      const saved = openViewId ? projectViewState(projectView.viewMap[openViewId]) : undefined;
       // the store's own fetch returns nothing and only adds
       await refetchList({ map: projectView.viewMap, projectIdOf: (view) => view.project }, projectId, async () => {
         const list = await viewService.getViews(workspaceSlug, projectId);
@@ -201,6 +369,11 @@ export const createPageEnv = (rootStore: RootStore): TPageEnv => {
         });
         return list;
       });
+      // the user may have moved on meanwhile
+      const route = parseRoute(window.location.pathname);
+      if (openViewId && route.kind === "board" && route.scope === "view" && route.scopeId === openViewId) {
+        applyOpenProjectView(workspaceSlug, projectId, openViewId, saved, actors);
+      }
     },
   };
 
