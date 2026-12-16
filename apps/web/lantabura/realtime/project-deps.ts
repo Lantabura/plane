@@ -5,7 +5,9 @@
  */
 
 // What the project sync does to the app, behind one type so the tests can replace all of it.
+import { update } from "lodash-es";
 import { runInAction } from "mobx";
+import { ProjectService } from "@/services/project";
 import type { RootStore } from "@/store/root.store";
 import { getProjectHost } from "./project-host";
 import { snapshotJoined, workspaceIdOf } from "./project-decisions";
@@ -43,6 +45,8 @@ const showToast = async (title: string) => {
   setToast({ type: "warning", title });
 };
 
+const projectService = new ProjectService();
+
 export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
   const store = rootStore.projectRoot.project;
   const workspaceProjects = (workspaceId: string) =>
@@ -62,11 +66,17 @@ export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
     projectIds: (workspaceId) => workspaceProjects(workspaceId).map((project) => project.id),
     hasProject: (projectId) => !!store.projectMap[projectId],
     fetchList: async (workspaceSlug, list) => {
-      // the roles are what the permission checks of every page read; the response replaces them all
+      // The store's own fetch sets `loader` to "init-loader", and pages that wait for the projects (Home)
+      // then unmount and fetch their widgets again: a visible flicker. The same requests and the same
+      // merge, without the loader.
       const [projects] = await Promise.all([
-        list === "complete" ? store.fetchProjects(workspaceSlug) : store.fetchPartialProjects(workspaceSlug),
+        list === "complete" ? projectService.getProjects(workspaceSlug) : projectService.getProjectsLite(workspaceSlug),
+        // the roles are what the permission checks of every page read; the response replaces them all
         rootStore.user.permission.fetchUserProjectPermissions(workspaceSlug),
       ]);
+      runInAction(() => {
+        for (const project of projects) update(store.projectMap, [project.id], (p) => ({ ...p, ...project }));
+      });
       return projects;
     },
     removeProjects: (_workspaceSlug, projectIds) => {

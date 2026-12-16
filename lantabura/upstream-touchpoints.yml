@@ -367,8 +367,16 @@ dependencies:
   - file: apps/web/store/project/project.store.ts
     feature: R3
     used_by: apps/web/lantabura/realtime/project-deps.ts, entity-stores.ts
-    symbols: [projectMap, fetchStatus, fetchProjects, fetchPartialProjects, getProjectById]
-    purpose: The sidebar project list, refetched on `project` events; lost projects are dropped from the map.
+    symbols: [projectMap, fetchStatus, loader, getProjectById]
+    purpose: >-
+      The sidebar project list, refetched on `project` events and merged into `projectMap` like the store's
+      fetch does, without its `loader` (Home would remount); lost projects are dropped from the map.
+
+  - file: apps/web/services/project/project.service.ts
+    feature: R3
+    used_by: apps/web/lantabura/realtime/project-deps.ts
+    symbols: [getProjects, getProjectsLite]
+    purpose: The two project list requests of the store, called directly.
 
   - file: apps/web/store/estimates/project-estimate.store.ts
     feature: R3
