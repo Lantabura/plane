@@ -32,7 +32,8 @@ const consoleErrors = [];
 const requests = [];
 const watch = (page, who) => {
   page.on("console", (m) => {
-    if (m.type() === "error") consoleErrors.push(`${who}: ${m.text().slice(0, 200)}`);
+    // filtered before the prefix, so that the anchored patterns of isIgnoredConsole match
+    if (m.type() === "error" && !isIgnoredConsole(m.text())) consoleErrors.push(`${who}: ${m.text().slice(0, 200)}`);
   });
   page.on("pageerror", (e) => consoleErrors.push(`${who} pageerror: ${String(e).slice(0, 200)}`));
   page.on("request", (r) => {

@@ -49,8 +49,9 @@ const settle = async (url) => {
 };
 /** Counts the page reloads of B: a realtime change must never navigate. */
 let navigations = 0;
-b.page.on("framenavigated", (frame) => {
-  if (frame === b.page.mainFrame()) navigations += 1;
+// a full load only: the Intake page selects its first item through the URL (same document), which is fine
+b.page.on("load", () => {
+  navigations += 1;
 });
 const noReload = async (fn) => {
   const before = navigations;
@@ -74,7 +75,12 @@ if (want("1")) {
     });
     return until(fetchedAfter(t0, /order_by=priority/));
   });
-  record("1", "workspace view: a remote display filter change (order) is applied in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  record(
+    "1",
+    "workspace view: a remote display filter change (order) is applied in B",
+    ok(s) && !reloaded,
+    `${fmt(s)}${reloaded ? ", reloaded" : ""}`
+  );
   await api(a.context, "DELETE", `/api/workspaces/${WS}/views/${view.id}/`).catch(() => {});
 }
 
@@ -82,8 +88,11 @@ if (want("1")) {
 if (want("2")) {
   const all = await issues();
   const urgent = all.find((i) => i.priority === "urgent") ?? all[0];
-  if (urgent.priority !== "urgent") await api(a.context, "PATCH", `${base}/issues/${urgent.id}/`, { priority: "urgent" });
-  const other = all.find((i) => i.priority !== "urgent" && i.id !== urgent.id && all.filter((j) => j.name === i.name).length === 1);
+  if (urgent.priority !== "urgent")
+    await api(a.context, "PATCH", `${base}/issues/${urgent.id}/`, { priority: "urgent" });
+  const other = all.find(
+    (i) => i.priority !== "urgent" && i.id !== urgent.id && all.filter((j) => j.name === i.name).length === 1
+  );
   const view = await api(a.context, "POST", `${base}/views/`, {
     name: `R5 PView ${rnd}`,
     rich_filters: { priority__in: other.priority },
@@ -106,14 +115,19 @@ if (want("2")) {
 
 // ---- 3: Intake ----
 if (want("3")) {
-  await api(a.context, "PATCH", `${base}/`, { intake_view: true });
+  await api(a.context, "PATCH", `${base}/`, { inbox_view: true });
   await settle(`${BASE}/${WS}/projects/${P}/intake/`);
   const name = `R5 Intake ${rnd}`;
   const { value: s, reloaded } = await noReload(async () => {
     await api(a.context, "POST", `${base}/intake-issues/`, { issue: { name, priority: "none" } });
     return until(() => hasText(name));
   });
-  record("3a", "Intake: a new intake work item shows in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  record(
+    "3a",
+    "Intake: a new intake work item shows in B",
+    ok(s) && !reloaded,
+    `${fmt(s)}${reloaded ? ", reloaded" : ""}`
+  );
   const list = await api(a.context, "GET", `${base}/intake-issues/`);
   const rows = Array.isArray(list) ? list : (list.results ?? []);
   const row = rows.find((r) => (r.issue?.name ?? r.name) === name);
@@ -126,7 +140,8 @@ if (want("3")) {
     await api(a.context, "DELETE", `${base}/intake-issues/${issueId}/`).catch(() => {});
     const d = await until(async () => !(await hasText(renamed)));
     record("3c", "Intake: a deleted intake work item leaves B's list", ok(d), fmt(d));
-  } else record("3b", "Intake: the created item was found through the API", false, JSON.stringify(rows[0]).slice(0, 200));
+  } else
+    record("3b", "Intake: the created item was found through the API", false, JSON.stringify(rows[0]).slice(0, 200));
 }
 
 // ---- 4: project detail ----
@@ -151,7 +166,12 @@ if (want("5") || want("6")) {
     return until(() => hasText(name));
   });
   const page = globalThis.r5Page;
-  record("5a", "Pages list: a new public page shows in B", ok(s) && !reloaded, `${fmt(s)}${reloaded ? ", reloaded" : ""}`);
+  record(
+    "5a",
+    "Pages list: a new public page shows in B",
+    ok(s) && !reloaded,
+    `${fmt(s)}${reloaded ? ", reloaded" : ""}`
+  );
   const renamed = `${name} renamed`;
   await api(a.context, "PATCH", `${base}/pages/${page.id}/`, { name: renamed });
   let r = await until(() => hasText(renamed));
@@ -172,7 +192,12 @@ if (want("5") || want("6")) {
     await sleep(1500);
     await api(a.context, "DELETE", `${base}/pages/${page.id}/`);
     r = await until(() => /\/pages\/?$/.test(new URL(b.page.url()).pathname));
-    record("6b", "open page deleted by A: B is taken to the Pages list", ok(r), `${fmt(r)}, at ${new URL(b.page.url()).pathname}`);
+    record(
+      "6b",
+      "open page deleted by A: B is taken to the Pages list",
+      ok(r),
+      `${fmt(r)}, at ${new URL(b.page.url()).pathname}`
+    );
   }
 }
 

@@ -38,8 +38,13 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **`lb.5` = R3 part 2:** Intake, project detail, views (filters of an open project view), pages, Home, the
-   Pages list. Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
+1. **`lb.5` = R3 part 2** (branch `lantabura/lb5`, local only, images `v1.5.1-lb.5` built locally, not pushed):
+   Intake, project detail, open views (filters, display, properties; unsaved changes kept with a toast),
+   Pages list and open page, Home recents, the safety net on Your Work and workspace views. Server: page
+   checksum (private pages to the owner only) and an `intake_issues` poll, so **C.2 needs new grants on
+   `pages` and `intake_issues`**. Acceptance on the clean stack `plane-lb5-test` (:8091) passed in Chromium
+   and Firefox (`r5.mjs` new). Waiting: the user's manual test on the local stack, then the release.
+   Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
 2. Uploads backup to another place (deferred until after `lb.4`, see below).
 
 ## Done
@@ -77,8 +82,10 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 
 - R1 criteria 1–9 (`acceptance/CRITERIA.md`) are checked by hand.
 - Guests may receive ids of work items they cannot read (accepted, `SPEC.md`).
-- `lb.4`: a remote change of a workspace view's display filters (layout, order) is not applied, only its
-  filters; Your Work and workspace views do not run the safety net for unknown states or labels.
+- `lb.4` gaps (workspace view display filters, safety net outside the board) are closed in `lb.5`.
+- `lb.5`: the automatic wake-up of a snoozed intake item (`QuerySet.update`) sends no event (the Open tab
+  already treats a passed `snoozed_till` as pending); page names in Home's Recents do not follow; an open
+  intake item may cost up to 6 requests per burst (list, item, four sections).
 
 ## Branches and tags
 

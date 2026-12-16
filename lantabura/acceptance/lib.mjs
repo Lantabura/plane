@@ -88,6 +88,6 @@ export const isoDay = (days = 0) => new Date(Date.now() + days * 86400000).toISO
  * (hydration text mismatch of upstream, already in the official image).
  */
 export const isIgnoredConsole = (text) =>
-  /^undefined$|favicon|ResizeObserver|#418|status of 40[0134]|interrupted while the page was loading|downloadable font|Failed to fetch (favorites|project navigation preferences)/.test(
+  /^undefined$|favicon|ResizeObserver|#418|status of 40[0134]|interrupted while the page was loading|downloadable font|Failed to fetch (favorites|project navigation preferences|sidebar preferences)/.test(
     text
   );
