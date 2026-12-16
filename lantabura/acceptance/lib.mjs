@@ -85,9 +85,11 @@ export const isoDay = (days = 0) => new Date(Date.now() + days * 86400000).toISO
 /**
  * Console messages that are not a defect of the fork: Firefox reports a closed event stream on navigation,
  * fonts that need the internet, 40x answers a guest gets for features it may not use, and React #418 on load
- * (hydration text mismatch of upstream, already in the official image).
+ * (hydration text mismatch of upstream, already in the official image). Firefox also logs a tiptap "editor view
+ * is not available" when a peek closes (the description editor unmounts; same in lb.4.1), and an empty-state
+ * illustration whose lazy chunk is left behind by a quick navigation (packages/blocks).
  */
 export const isIgnoredConsole = (text) =>
-  /^undefined$|favicon|ResizeObserver|#418|status of 40[0134]|interrupted while the page was loading|downloadable font|Failed to fetch (favorites|project navigation preferences|sidebar preferences)/.test(
+  /^undefined$|favicon|ResizeObserver|#418|status of 40[0134]|interrupted while the page was loading|downloadable font|editor view is not available|failed to resolve from its chunk|Failed to fetch (favorites|project navigation preferences|sidebar preferences)/.test(
     text
   );

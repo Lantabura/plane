@@ -91,6 +91,15 @@ touchpoints:
       - "the editor accepts a controlled `value` prop (packages/editor)"
     verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text."
 
+  - file: apps/web/components/issues/issue-modal/base.tsx
+    markers: 2
+    feature: R3
+    purpose: A work item created in the modal counts as a visit (one read of its detail), so it shows in Recents.
+    assumes:
+      - "`CreateUpdateIssueModalBase.handleCreateIssue` gets the created work item as `response`"
+      - "the work item detail endpoint records a recent visit (`recent_visited_task`)"
+    verify: "Acceptance r5.mjs 7d: B creates a work item; it is first in B's Recents."
+
   - file: apps/web/components/issues/issue-layouts/roots/project-view-layout-root.tsx
     markers: 1
     feature: R3

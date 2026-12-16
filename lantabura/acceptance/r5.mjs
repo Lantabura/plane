@@ -43,7 +43,11 @@ const fmt = (s) => (s === null ? "not within 8 s" : `${s.toFixed(1)} s`);
 const ok = (s) => s !== null && s <= 3.5;
 const fetchedAfter = (t0, re) => () => requests.some((r) => r.t >= t0 && re.test(r.url));
 const settle = async (url) => {
-  await b.page.goto(url);
+  // Firefox reports NS_ERROR_FAILURE when the app redirects during the load (work item URLs): the page loads anyway
+  await b.page.goto(url).catch(async (error) => {
+    if (!String(error).includes("NS_ERROR_FAILURE")) throw error;
+    await b.page.waitForLoadState("load").catch(() => {});
+  });
   await b.page.waitForLoadState("networkidle").catch(() => {});
   await sleep(2000);
 };
@@ -68,6 +72,8 @@ if (want("1")) {
     display_filters: { layout: "spreadsheet", order_by: "-created_at" },
   });
   await settle(`${BASE}/${WS}/workspace-views/${view.id}/`);
+  // the first check after login: give the event stream of a fresh tab time to connect
+  await sleep(2000);
   const t0 = Date.now();
   const { value: s, reloaded } = await noReload(async () => {
     await api(a.context, "PATCH", `/api/workspaces/${WS}/views/${view.id}/`, {
@@ -269,6 +275,43 @@ if (want("7")) {
     );
   const named = await until(async () => (await uuids()) === 0 && (await hasText(x.name)), 6000);
   record("7c", "Home: a peek shows label names, not ids", named !== null, fmt(named));
+  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await sleep(3000);
+
+  // opening a work item from Recents moves it to the top at once, while Home stays open
+  await b.page.keyboard.press("Escape");
+  await settle(`${BASE}/${WS}/`);
+  const shown = (await api(b.context, "GET", `/api/workspaces/${WS}/recent-visits/?entity_name=issue`))
+    .map((r) => r.entity_data?.name)
+    .filter(Boolean);
+  const byPosition = async () => {
+    const text = await b.page.evaluate(() => document.body.innerText);
+    return shown.filter((n) => text.includes(n)).sort((p, q) => text.indexOf(p) - text.indexOf(q));
+  };
+  const last = (await byPosition()).at(-1);
+  await b.page.getByText(last, { exact: true }).first().click();
+  // the peek loads fully before it is closed: closing at once aborts its requests (upstream logs them)
+  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await sleep(3000);
+  await b.page.keyboard.press("Escape");
+  const top = await until(async () => (await byPosition())[0] === last, 4000);
+  record(
+    "7e",
+    "Home: a work item opened from Recents goes to the top without reload",
+    top !== null,
+    `${last}: ${fmt(top)}`
+  );
+
+  // a work item B creates in the modal shows in B's Recents
+  const created = `R5 Created ${rnd}`;
+  await b.page
+    .getByText(/^(Work item baru|New work item)$/)
+    .first()
+    .click();
+  await b.page.locator('[role="dialog"] input[name="name"]').first().fill(created);
+  await b.page.locator('[role="dialog"] button[type="submit"]').first().click();
+  const appear = await until(() => hasText(created), 8000);
+  record("7d", "Home: a work item B creates shows in B's Recents", appear !== null, fmt(appear));
 }
 
 await sleep(1000);

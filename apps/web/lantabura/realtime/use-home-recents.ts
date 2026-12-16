@@ -13,7 +13,7 @@ type TInput = {
   filter: string;
   data: TActivityEntityData[] | undefined;
   /** the bound `mutate` of the widget's `useSWR` */
-  mutate: (data: TActivityEntityData[], options: { revalidate: boolean }) => unknown;
+  mutate: (data?: TActivityEntityData[], options?: { revalidate: boolean }) => unknown;
 };
 
 /** Tells the Home sync what the Recents widget shows and how to replace it. */
@@ -30,6 +30,7 @@ export const useRealtimeRecents = ({ workspaceSlug, filter, data, mutate }: TInp
       filter,
       getData: () => latest.current.data,
       replace: (next) => void latest.current.mutate(next, { revalidate: false }),
+      revalidate: () => void latest.current.mutate(),
     });
   }, [workspaceSlug, filter]);
 };

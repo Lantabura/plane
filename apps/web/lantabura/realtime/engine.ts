@@ -22,6 +22,7 @@ import { watchDrag, watchTitleInput } from "./dom-guards";
 import { createEntityAdapters } from "./entity-stores";
 import { createEntitySync, routeEntityEvent } from "./entity-sync";
 import { highlightIssue } from "./highlight";
+import { noteVisit } from "./home-recents";
 import { createHomeSync } from "./home-sync";
 import { createIntakeSync } from "./intake-sync";
 import { localWrites } from "./local-writes";
@@ -375,6 +376,13 @@ export const startRealtime = (rootStore: RootStore) => {
     },
     { fireImmediately: true }
   );
+  // opening a work item is a visit: Recents on Home put it first at once (the server sorts by first visit)
+  const stopVisitNote = reaction(
+    () => rootStore.issue.issueDetail.peekIssue?.issueId,
+    (issueId) => {
+      if (issueId) noteVisit(issueId);
+    }
+  );
   const notifications = createNotificationSync(rootStore);
   const projectSync = createProjectSync(rootStore);
   const pageSync = createPageSync(rootStore, { onApplied: entitySync.checkReferences });
@@ -422,6 +430,7 @@ export const startRealtime = (rootStore: RootStore) => {
     countRefresh.dispose();
     entitySync.dispose();
     stopPeekLoad();
+    stopVisitNote();
     notifications.dispose();
     projectSync.dispose();
     pageSync.dispose();

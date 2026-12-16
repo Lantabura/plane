@@ -16,6 +16,8 @@ import type { TBaseIssue, TIssue } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 // hooks
 import { useIssueModal } from "@/hooks/context/use-issue-modal";
+// lantabura:
+import { recordCreatedVisit } from "@/lantabura/realtime/home-recents";
 import { useCycle } from "@/hooks/store/use-cycle";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useIssues } from "@/hooks/store/use-issues";
@@ -198,6 +200,9 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
       }
 
       if (!response) throw new Error();
+      // lantabura: the new work item counts as a visit, so it shows in Recents on Home
+      if (!is_draft_issue)
+        void recordCreatedVisit(workspaceSlug.toString(), response.project_id ?? payload.project_id, response.id);
 
       // check if we should add issue to cycle/module
       if (!is_draft_issue) {
