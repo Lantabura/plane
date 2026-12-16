@@ -8,8 +8,8 @@
 // workspace views and the view lists.
 import { cloneDeep, isEqual, pickBy, set } from "lodash-es";
 import { runInAction, toJS } from "mobx";
-import { ALL_ISSUES } from "@plane/constants";
-import { EIssueFilterType, EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
+import { ALL_ISSUES, EIssueFilterType } from "@plane/constants";
+import { EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
 import type {
   IIssueDisplayFilterOptions,
   IIssueDisplayProperties,
@@ -213,7 +213,7 @@ export const createPageEnv = (rootStore: RootStore): TPageEnv => {
 
   /** The workspace views normalise like their filter store does when it loads a view. */
   const workspaceViewState = (
-    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | undefined
+    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | null | undefined
   ): TViewState | undefined => {
     if (!view) return undefined;
     const filterStore = root().workspaceIssuesFilter;
@@ -235,10 +235,11 @@ export const createPageEnv = (rootStore: RootStore): TPageEnv => {
   };
 
   const projectViewState = (
-    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | undefined
+    view: { rich_filters?: unknown; display_filters?: unknown; display_properties?: unknown } | null | undefined
   ): TViewState | undefined => {
     if (!view) return undefined;
-    const filterStore = root().projectViewIssuesFilter;
+    // the same normalisation; the project view store does not expose it in its interface
+    const filterStore = root().workspaceIssuesFilter;
     return {
       filters: cloneDeep(toJS(view.rich_filters)) as TWorkItemFilterExpression | undefined,
       display: filterStore.computedDisplayFilters(
