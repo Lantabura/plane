@@ -7,7 +7,7 @@
 // What the project sync does to the app, behind one type so the tests can replace all of it.
 import { update } from "lodash-es";
 import { runInAction } from "mobx";
-import { ProjectService } from "@/services/project";
+import type { ProjectService } from "@/services/project";
 import type { RootStore } from "@/store/root.store";
 import { getProjectHost } from "./project-host";
 import { snapshotJoined, workspaceIdOf } from "./project-decisions";
@@ -45,7 +45,15 @@ const showToast = async (title: string) => {
   setToast({ type: "warning", title });
 };
 
-const projectService = new ProjectService();
+// loaded on demand, like the toast: the unit tests import this file without the app's path aliases
+let projectService: ProjectService | undefined;
+const getProjectService = async () => {
+  if (!projectService) {
+    const { ProjectService: Service } = await import("@/services/project");
+    projectService = new Service();
+  }
+  return projectService;
+};
 
 export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
   const store = rootStore.projectRoot.project;
@@ -69,8 +77,9 @@ export const createProjectDeps = (rootStore: RootStore): TProjectSyncDeps => {
       // The store's own fetch sets `loader` to "init-loader", and pages that wait for the projects (Home)
       // then unmount and fetch their widgets again: a visible flicker. The same requests and the same
       // merge, without the loader.
+      const service = await getProjectService();
       const [projects] = await Promise.all([
-        list === "complete" ? projectService.getProjects(workspaceSlug) : projectService.getProjectsLite(workspaceSlug),
+        list === "complete" ? service.getProjects(workspaceSlug) : service.getProjectsLite(workspaceSlug),
         // the roles are what the permission checks of every page read; the response replaces them all
         rootStore.user.permission.fetchUserProjectPermissions(workspaceSlug),
       ]);
