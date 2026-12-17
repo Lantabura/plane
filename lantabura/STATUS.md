@@ -2,25 +2,23 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-16 (lb.4.1 live).
+Last update: 2026-12-17 (lb.5 live).
 
 ## Live on staging
 
-| What            | Value                                                                                            |
-| --------------- | ------------------------------------------------------------------------------------------------ |
-| Release         | `v1.5.1-lb.4.1`, since 2026-12-16 08:10 UTC                                                      |
-| Source commit   | `3090551dfb`, git tag `v1.5.1-lb.4.1`                                                            |
-| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.4.1` (public packages)                   |
-| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                    |
-| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                      |
-| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`                 |
-| Last dump       | `/mnt/data/plane/backups/plane-20261216-080542-pre-v1.5.1-lb.4.1.dump` (mounts, images, compose) |
-| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4          |
-| Rollback        | `lb.4.1` → `lb.3` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
+| What            | Value                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Release         | `v1.5.1-lb.5`, since 2026-12-17 01:18 UTC                                                      |
+| Source commit   | `27209c3953`, git tag `v1.5.1-lb.5`                                                            |
+| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.5` (public packages)                   |
+| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                  |
+| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                    |
+| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`               |
+| Last dump       | `/mnt/data/plane/backups/plane-20261217-011536-pre-v1.5.1-lb.5.dump` (mounts, images, compose) |
+| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
+| Rollback        | `lb.5` → `lb.4.1` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed               |
 
-The branch `lantabura/v1.5.1-realtime` is ahead of the live commit with docs, `release/post.sh`, and one change
-under `apps/`: `project-deps.ts` loads `ProjectService` on demand (`5b092846b4`, for the unit tests in CI). The app
-behaves the same; the next release carries it.
+The branch `lantabura/v1.5.1-realtime` is at the live commit plus docs only.
 
 ## Releases
 
@@ -31,6 +29,7 @@ behaves the same; the next release carries it.
 | `lb.3`   | `b346a00f6a` | 2026-12-12 ~09:05 UTC | R2 core: states, labels, cycles, modules, members; session recheck, counts, Gantt, CI    |
 | `lb.4`   | `7c24f65749` | never                 | R3 part 1; replaced by `lb.4.1` before deploy (Home flickered on project events)         |
 | `lb.4.1` | `3090551dfb` | 2026-12-16 08:10 UTC  | R3 part 1: sidebar, removed member, Your Work, workspace views, estimates, default state |
+| `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -38,18 +37,21 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **`lb.5` = R3 part 2** (branch `lantabura/lb5`; compose names `v1.5.1-lb.5`; the user's manual test passed
-   2026-12-17; release in progress, RUNBOOK B and C ask per step):
-   Intake, project detail, open views (filters, display, properties; unsaved changes kept with a toast),
-   Pages list and open page, Home recents, the safety net on Your Work and workspace views. Server: page
-   checksum (private pages to the owner only) and an `intake_issues` poll, so **C.2 needs new grants on
-   `pages` and `intake_issues`**. Acceptance on the clean stack `plane-lb5-test` (:8091) passed in Chromium
-   and Firefox (`r5.mjs` new). Waiting: the user's manual test on the local stack, then the release.
+1. The user's check of `lb.5` on staging; then deleting the oldest release dump (`plane-20261211-123504.dump`,
+   four are kept now) with their OK.
    Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
 2. Uploads backup to another place (deferred until after `lb.4`, see below).
 
 ## Done
 
+- **`lb.5` deployed, 2026-12-17** (R3 part 2: Intake, project detail, open views with unsaved changes kept and a
+  toast, Pages list and open page, Home recents by last visit, the safety net on Your Work and workspace views;
+  server: page checksum with private pages to the owner only, `intake_issues` poll). Acceptance on the clean
+  stack `plane-lb5-test` passed in Chromium and Firefox (124 checks, `r5.mjs` new); the user's manual test
+  passed. C.0–C.5 as root over SSH: dump `plane-20261217-011536-pre-v1.5.1-lb.5.dump` (4.4 MB, 110 tables),
+  grants C.2 (`pages`, `intake_issues`; 22 grants, SELECT only), swap diff only the three image lines,
+  restart 01:16:22 UTC, API and realtime answering 01:18:30 UTC (about 2 min). `post.sh`: 13 containers
+  healthy, 3 images on `v1.5.1-lb.5`; the error lines were the health polling during the API start.
 - **Staging check of `lb.4.1` by the user, 2026-12-16:** stable. The oldest release dump
   `plane-20261211-120344.dump` was deleted with their OK; three are left (`pre-v1.5.1-lb.4.1`, `pre-lb3`,
   `20261211-123504`).
