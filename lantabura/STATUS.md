@@ -38,7 +38,8 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. **`lb.5` = R3 part 2** (branch `lantabura/lb5`, local only, images `v1.5.1-lb.5` built locally, not pushed):
+1. **`lb.5` = R3 part 2** (branch `lantabura/lb5`; compose names `v1.5.1-lb.5`; the user's manual test passed
+   2026-12-17; release in progress, RUNBOOK B and C ask per step):
    Intake, project detail, open views (filters, display, properties; unsaved changes kept with a toast),
    Pages list and open page, Home recents, the safety net on Your Work and workspace views. Server: page
    checksum (private pages to the owner only) and an `intake_issues` poll, so **C.2 needs new grants on
