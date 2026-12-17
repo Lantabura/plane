@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-17 (lb.5 live).
+Last update: 2026-12-17 (lb.5 live; next: UI/UX feedback).
 
 ## Live on staging
 
@@ -37,8 +37,20 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. Uploads backup to another place (deferred until after `lb.4`, see below).
-2. Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
+All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
+
+1. **UI/UX feedback from a colleague of the user** (2026-12-17): urgent, comes first; handled in its own thread
+   and branch, cut from `lantabura/v1.5.1-realtime`.
+2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
+   (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
+
+Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
+
+- **Uploads backup to another place:** `/mnt/data/plane/uploads` (about 6.5 GB) and every dump sit on the same
+  NAS disk (see Known gaps).
+- **Automating the R1 criteria 1–9** (`acceptance/CRITERIA.md`), deferred since 2026-12-16; checked by hand now.
+- **The `lb.5` gaps** listed under Known gaps (snoozed intake wake-up, page names in Recents, quick add and
+  Recents, Recents' 20 entries, requests per burst on an open intake item).
 
 ## Done
 
