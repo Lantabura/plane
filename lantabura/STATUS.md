@@ -37,13 +37,14 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-1. The user's check of `lb.5` on staging; then deleting the oldest release dump (`plane-20261211-123504.dump`,
-   four are kept now) with their OK.
-   Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
-2. Uploads backup to another place (deferred until after `lb.4`, see below).
+1. Uploads backup to another place (deferred until after `lb.4`, see below).
+2. Deferred (user, 2026-12-16): automating the R1 criteria 1–9.
 
 ## Done
 
+- **Staging check of `lb.5` by the user, 2026-12-17:** fine. The manual dump `plane-20261211-123504.dump`
+  (before `lb.2`, not a Coolify dump) was deleted with their OK; three release dumps are left (`pre-v1.5.1-lb.5`,
+  `pre-v1.5.1-lb.4.1`, `pre-lb3`). Coolify's own dumps (`coolify/plane-db/`, 7 files) are separate and untouched.
 - **`lb.5` deployed, 2026-12-17** (R3 part 2: Intake, project detail, open views with unsaved changes kept and a
   toast, Pages list and open page, Home recents by last visit, the safety net on Your Work and workspace views;
   server: page checksum with private pages to the owner only, `intake_issues` poll). Acceptance on the clean
