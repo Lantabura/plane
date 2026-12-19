@@ -21,6 +21,20 @@ These hold for every person and every coding agent working on the fork.
   tooling (`chore(lantabura): ...`), the app's scope for code (`feat(web): ...`, `fix(realtime): ...`).
 - **Upstream files:** keep every edit small, mark it with a `lantabura:` comment, and list it in
   `lantabura/upstream-touchpoints.yml` in the same commit (`bun run lantabura/checks/touchpoints.ts` checks it).
+- **Changing an upstream component:** pick the first option that works.
+  1. **Wrap it.** A component in `apps/web/lantabura/` renders the upstream one and adds props, markup around it,
+     or hooks. Upstream fixes keep flowing in.
+  2. **Copy it and swap one import.** When wrapping cannot do it, copy the component into `apps/web/lantabura/`,
+     change the copy, and point the upstream caller at it with a single import line marked `lantabura:`. The
+     upstream component file stays untouched. Record the copy's origin in `upstream-touchpoints.yml` (which
+     upstream file, copied at which tag, why) so an upgrade shows when the original changed; the first copy adds
+     that section and the check for it.
+  3. **A bundler alias** (`resolve.alias` in `apps/web/vite.config.ts`) only when one component is imported in many
+     places, because the swap is invisible in the code.
+
+  Never comment out upstream code to replace it: the commented block still conflicts on merge, and it hides
+  upstream fixes and prop changes from the typecheck.
+
 - **Before a release:** the unit tests, the four checks, `pnpm check`, and acceptance on Chromium and Firefox pass
   locally. A failure is reported, never worked around or hidden by weakening a check.
 - **Subagents:** ask the owner how many and which model. The original owner allows at most two (Sonnet 5.5, high
