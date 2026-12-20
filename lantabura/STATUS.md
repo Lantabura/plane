@@ -53,6 +53,12 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
 
 ## Done
 
+- **Faster acceptance, 2026-12-20** (`430d0a18dd`, `0b79358559`): `acceptance/fresh-run.sh` runs both browsers in
+  parallel, each on its own fresh stack, and waits for the seed with `docker wait`; the scripts wait for a quiet
+  network instead of Playwright's `networkidle`. That wait never came (the `/realtime/events` stream stays open)
+  and so ran its 30 s every time. Result: about 9 minutes instead of about 39, all scripts on both browsers. The
+  owner decided the full set always runs on both browsers: no tiers, no skipped scripts. A rare flake (a request
+  cut off while the page changes) is handled by the existing rule: repeat that script once.
 - **Staging check of `lb.6` by the user, 2026-12-20:** fine. The oldest release dump
   `plane-20261212-090312-pre-lb3.dump` was deleted with their OK; three are left (`pre-v1.5.1-lb.6`,
   `pre-v1.5.1-lb.5`, `pre-v1.5.1-lb.4.1`). Coolify is at 4.7.13 (noted in RUNBOOK C.3).
