@@ -85,6 +85,11 @@ Clicking any attachment opens a modal instead of `window.open` (which downloads,
   bugs they missed: the drag state reset at the start of the drop removed the attachments stand-in zone before
   its handler ran, and a capture-phase `preventDefault` on the description made ProseMirror ignore the drop.
   `r6-drop.mjs` section R now drops through CDP `Input.dispatchDragEvent` (Chromium), which runs like a real drop.
+- Second manual test (2026-12-20), owner's decisions: an image dropped anywhere in the description zone goes on
+  its own line, under the line under the pointer, or at the end when the pointer is below the text (upstream
+  split the line at the exact point, and dropped nothing outside the text). Several images go one under the
+  other. The "N% done" row of an upload must not stay once the upload ended (upstream bug, fixed in
+  `attachment.store.ts`); the success toast of the batch upload reports the result.
 - `bun run lantabura/checks/{touchpoints,grants,topics,locales}.ts`, `pnpm check`, `pnpm --filter=@plane/i18n
 sync:check` pass.
 - Release `lb.6` per `lantabura/deploy/RUNBOOK.md`; every push and every server step waits for the owner's OK.
