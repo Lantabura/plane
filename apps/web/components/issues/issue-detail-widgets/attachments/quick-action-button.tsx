@@ -17,6 +17,8 @@ import type { TIssueServiceType } from "@plane/types";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // plane web hooks
 import { useFileSize } from "@/hooks/use-file-size";
+// lantabura: several files per pick or drop
+import { useAttachmentBatchUpload } from "@/lantabura/drop-zone/use-batch-upload";
 // local imports
 import { useAttachmentOperations } from "./helper";
 
@@ -91,10 +93,17 @@ export const IssueAttachmentActionButton = observer(function IssueAttachmentActi
     [attachmentOperations, maxFileSize, workspaceSlug, handleFetchPropertyActivities, setLastWidgetAction]
   );
 
+  // lantabura: every picked or dropped file goes to the batch uploader; `onDrop` above stays as the fallback
+  const { uploadFiles } = useAttachmentBatchUpload({ workspaceSlug, projectId, issueId, issueServiceType });
+  const onBatchDrop = (accepted: File[], rejected: FileRejection[]) =>
+    accepted.length + rejected.length > 0
+      ? uploadFiles([...accepted, ...rejected.map((r) => r.file)])
+      : onDrop(accepted, rejected);
+
   const { getRootProps, getInputProps, open } = useDropzone({
-    onDrop,
+    onDrop: onBatchDrop, // lantabura: batch drop
     maxSize: maxFileSize,
-    multiple: false,
+    multiple: true, // lantabura: several files
     disabled: isLoading || disabled,
     // A custom button opens the picker itself, so the drop zone around it stays out of the tab order.
     noClick: !!customButton,
@@ -113,6 +122,7 @@ export const IssueAttachmentActionButton = observer(function IssueAttachmentActi
   }
 
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- lantabura: upstream's own warning; the pre-commit hook denies warnings in any file it commits
     <div
       onClick={(e) => {
         // TODO: Remove extra div and move event propagation to button

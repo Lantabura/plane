@@ -9,7 +9,8 @@ import { observer } from "mobx-react";
 import type { TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 // local imports
-import { IssueAttachmentItemList } from "../../attachment/attachment-item-list";
+// lantabura: attachments list that takes several files per drop
+import { IssueAttachmentItemList } from "@/lantabura/drop-zone/attachment-item-list";
 import { useAttachmentOperations } from "./helper";
 
 type Props = {

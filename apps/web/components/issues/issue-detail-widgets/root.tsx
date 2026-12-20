@@ -7,6 +7,8 @@
 import React from "react";
 // plane imports
 import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
+// lantabura: drop target for the first attachment
+import { EmptyAttachmentsDropZone } from "@/lantabura/drop-zone/empty-attachments-drop-zone";
 // local imports
 import { IssueDetailWidgetActionButtons } from "./action-buttons";
 import { IssueDetailWidgetCollapsibles } from "./issue-detail-widget-collapsibles";
@@ -51,6 +53,15 @@ export function IssueDetailWidgets(props: Props) {
           disabled={disabled}
           issueServiceType={issueServiceType}
           hideWidgets={hideWidgets}
+        />
+        {/* lantabura: the first attachment has no section to drop on */}
+        <EmptyAttachmentsDropZone
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          disabled={disabled}
+          issueServiceType={issueServiceType}
+          hidden={hideWidgets?.includes("attachments")}
         />
       </div>
       {renderWidgetModals && (
