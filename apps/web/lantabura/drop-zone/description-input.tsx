@@ -14,16 +14,16 @@ import { DescriptionInput as UpstreamDescriptionInput } from "@/components/edito
 // local imports
 import { DropOverlay } from "./drop-overlay";
 import { isPointerIn, useFileDrag } from "./drag-state";
+import { editorIn, insertDroppedImages } from "./editor-drop";
 import { hasFiles, splitByDescriptionType } from "./files";
 import type { TDropOverlayTone } from "./drop-overlay";
 
 type Props = ComponentProps<typeof UpstreamDescriptionInput>;
 
 /**
- * The work item description editor with a drop overlay. The editor inserts images only and ignores any other
- * file without a word (packages/editor/src/plugins/drop.ts), so this says what it accepts while a file is
- * dragged, and after a drop of other files says where they belong. It only observes the drag events: the
- * editor still handles its own drop.
+ * The work item description editor with a drop overlay. It says what the description accepts while a file is
+ * dragged, takes the drop itself (anywhere in the zone, see editor-drop.ts) and puts the images on their own line,
+ * and after a drop of other files says where they belong.
  */
 export function DescriptionInput(props: Props) {
   const { disabled } = props;
@@ -36,17 +36,20 @@ export function DescriptionInput(props: Props) {
   const isActive = drag.active && !disabled;
   const isOver = isActive && isPointerIn(containerRef.current, drag);
 
-  // Both run in the bubble phase, after the editor: ProseMirror ignores an event whose default is already
-  // prevented, so a capture-phase preventDefault kept it from inserting the dropped images.
   const handleDragOver = (event: DragEvent) => {
     // a drop outside the editor's own content would make the browser open the file
     if (!disabled && hasFiles(event.dataTransfer?.types)) event.preventDefault();
   };
 
+  // Capture phase, before the editor: a prevented drop is one ProseMirror leaves alone, so the images are not
+  // inserted twice. Without the editor (still loading) the drop goes on to it unchanged.
   const handleDrop = (event: DragEvent) => {
     if (disabled || !hasFiles(event.dataTransfer?.types)) return;
+    const editor = editorIn(containerRef.current);
+    if (!editor) return;
     event.preventDefault();
-    const { others } = splitByDescriptionType(Array.from(event.dataTransfer.files));
+    const { images, others } = splitByDescriptionType(Array.from(event.dataTransfer.files));
+    if (images.length > 0) insertDroppedImages(editor, images, { left: event.clientX, top: event.clientY });
     if (others.length === 0) return;
     setToast({
       type: "warning",
@@ -71,7 +74,7 @@ export function DescriptionInput(props: Props) {
       ref={containerRef}
       className={cn("relative", { "min-h-24": isActive })}
       onDragOver={handleDragOver}
-      onDrop={handleDrop}
+      onDropCapture={handleDrop}
     >
       <UpstreamDescriptionInput {...props} />
       {isActive && <DropOverlay target="description" {...overlay} />}

@@ -207,6 +207,9 @@ await overlaysOf("page");
   // the section lists them (the work item has attachments now)
   const rows = await until(async () => (await hasText(/f1\.png/)) && (await hasText(/f3\.png/)), 8000);
   record("B1b", "the three files show in the Attachments section", rows !== null);
+  // upstream left a nameless "100% done" row when a debounced progress update came after the upload ended
+  await sleep(2000);
+  record("B1c", "no upload row is left once the uploads end", !(await hasText(/\d+% done/)));
 }
 
 {
@@ -313,7 +316,7 @@ if (BROWSER === "chromium") {
     await drag("dragEnter", start, files);
     await drag("dragOver", start, files);
     await until(async () => (await overlay("attachments")) !== null, 3000);
-    const at = await centerOf(selector);
+    const at = typeof selector === "function" ? await selector() : await centerOf(selector);
     await drag("dragOver", at, files);
     await sleep(200);
     await drag("drop", at, files);
@@ -331,16 +334,42 @@ if (BROWSER === "chromium") {
       )
       .then((r) => r.ok())
       .catch(() => false);
-  /** Drops `pngPath` on the description; true when the image is in the editor and its upload finished. */
-  const realImageDrop = async () => {
+  /**
+   * Drops `pngPath` at `target` (a selector, or a function giving the point); true when the editor has `expected`
+   * images and the upload finished.
+   */
+  const realImageDrop = async (target = `${EDITOR} p`, expected = 1) => {
     const uploaded = assetUploaded();
-    await realDrop(`${EDITOR} p`, [pngPath]);
-    const inserted = await until(async () => (await imagesInEditor()) > 0, 15000);
+    await realDrop(target, [pngPath]);
+    const inserted = await until(async () => (await imagesInEditor()) === expected, 15000);
     return inserted !== null && (await uploaded);
+  };
+  const LINE = "Lantabura drop line";
+  /** The text of the editor's blocks in order, an image as `[image]`. */
+  const blocks = () =>
+    page.evaluate(
+      (sel) =>
+        Array.from(document.querySelector(sel)?.children ?? []).map((el) =>
+          el.classList.contains("node-imageComponent") ? "[image]" : (el.textContent ?? "")
+        ),
+      EDITOR
+    );
+  /** A point inside the description's drop zone, below the text: the editor has no position there. */
+  const belowText = async () => {
+    const zone = await page.locator(OVERLAY("description")).first().boundingBox();
+    const text = await page.locator(EDITOR).first().boundingBox();
+    if (!zone || !text) throw new Error("no description zone");
+    return {
+      x: Math.round(zone.x + zone.width / 2),
+      y: Math.round(Math.max(text.y + text.height + 8, zone.y + zone.height - 8)),
+    };
   };
 
   const fresh = async (label) => {
-    const created = await api(a.context, "POST", `${base}/issues/`, { name: `R6 Real drag ${label} ${rnd}` });
+    const created = await api(a.context, "POST", `${base}/issues/`, {
+      name: `R6 Real drag ${label} ${rnd}`,
+      description_html: `<p>${LINE}</p>`,
+    });
     realDropIssues.push(created);
     return created;
   };
@@ -351,7 +380,22 @@ if (BROWSER === "chromium") {
 
   const onPage = await fresh("page");
   await settle(`${BASE}/${WS}/projects/${P}/issues/${onPage.id}/`);
-  record("page-R1", "a real drop of an image on the description inserts and uploads it", await realImageDrop());
+  const r1 = await realImageDrop();
+  const afterR1 = await blocks();
+  record(
+    "page-R1",
+    "a real drop of an image on a line of the description puts it on its own line under that line, and uploads it",
+    r1 && afterR1[0] === LINE && afterR1[1] === "[image]",
+    JSON.stringify(afterR1)
+  );
+  const r3 = await realImageDrop(belowText, 2);
+  const afterR3 = await blocks();
+  record(
+    "page-R3",
+    "a real drop below the text, still in the description zone, adds the image at the end",
+    r3 && afterR3.filter((b) => b === "[image]").length === 2 && afterR3.at(-1) !== LINE,
+    JSON.stringify(afterR3)
+  );
 
   // no attachment yet: the stand-in zone takes the drop
   await realDrop(OVERLAY("attachments"), [pngPath, txtPath]);

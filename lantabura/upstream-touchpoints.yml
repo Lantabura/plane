@@ -321,7 +321,7 @@ touchpoints:
       (packages/services/src/file/lantabura/text-type.ts) instead of "", so TXT, CSV, MD, JSON, SQL and XML files
       can be uploaded; the API still checks its ATTACHMENT_MIME_TYPES.
     assumes:
-      - "`validateAndDetectFileType` returns the `file-type` signature type, else a fallback (upstream: `\"\"`)"
+      - '`validateAndDetectFileType` returns the `file-type` signature type, else a fallback (upstream: `""`)'
       - "`getFileMetaDataForUpload` sends that type as `type` to the API"
     verify: "`pnpm --filter=@plane/services test` (`text-type.test.ts`); acceptance r6-drop `B5` (a .txt and a .csv drop upload)."
 
@@ -378,6 +378,16 @@ touchpoints:
       - "`IssueAttachmentsDetail` renders the card's name as a next/link `<Link href={fileURL}>` with `attachment.issue_id` and `attachmentId` in scope"
       - "the attachment widgets use the work item detail store (`useIssueDetail()` without a service type)"
     verify: "Acceptance r6-preview.mjs d1-d5 (the full work item page)."
+
+  - file: apps/web/store/issue/issue-details/attachment.store.ts
+    markers: 1
+    feature: UX
+    purpose: >-
+      The debounced progress update skips an upload that already ended. Upstream re-created the finished upload's
+      row with only `progress: 100`, so a nameless "100% done" row stayed in the attachments list.
+    assumes:
+      - "`createAttachment` deletes `attachmentsUploadStatusMap[issueId][tempId]` in `finally`, and `debouncedUpdateProgress` sets its progress"
+    verify: "Acceptance r6-drop.mjs B1c: no upload row is left once the uploads end."
 
 # Upstream files and symbols the fork's code READS. No edit, no marker.
 dependencies:
@@ -586,7 +596,17 @@ dependencies:
     feature: UX
     used_by: apps/web/lantabura/drop-zone/description-input.tsx
     symbols: [handleDrop, ACCEPTED_IMAGE_MIME_TYPES]
-    purpose: The editor drops only images and ignores other files silently; the overlay and the toast say so. If the editor starts to take other files, revisit the description overlay.
+    purpose: The editor drops only images and ignores other files silently; the overlay and the toast say so. The fork's wrapper takes file drops before it (a prevented drop is left alone by ProseMirror), so this handler no longer runs for them. If the editor starts to take other files, revisit the description overlay.
+
+  - file: packages/editor/src/extensions/custom-image/extension.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/editor-drop.ts
+    symbols: [insertImageComponent]
+    purpose: >-
+      The wrapper inserts the dropped images with `insertImageComponent({ file, pos, event: "drop" })` after the
+      block under the pointer (or at the end), as `insertFilesSafely` in drop.ts does at the exact point. It finds
+      the editor on the `.ProseMirror` element (tiptap sets `editor` on it); a falsy `pos` means the cursor, so the
+      fork never passes 0.
 
   - file: apps/web/components/editor/rich-text/description-input/root.tsx
     feature: UX
@@ -603,7 +623,15 @@ dependencies:
   - file: apps/web/store/issue/issue-details/attachment.store.ts
     feature: UX
     used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/attachment-preview/attachment-preview.tsx
-    symbols: [createAttachment, getAttachmentsCountByIssueId, getAttachmentsUploadStatusByIssueId, getAttachmentById, getAttachmentsByIssueId, attachments]
+    symbols:
+      [
+        createAttachment,
+        getAttachmentsCountByIssueId,
+        getAttachmentsUploadStatusByIssueId,
+        getAttachmentById,
+        getAttachmentsByIssueId,
+        attachments,
+      ]
     purpose: The batch uploader calls `createAttachment` once per file (a progress row per temp id); the empty zone reads the counts. The lightbox finds the work item of an attachment in `attachments` (the attachment itself does not name it reliably) and walks `getAttachmentsByIssueId` for previous/next; a deleted attachment (undefined in `getAttachmentById`) closes it.
 
   - file: apps/web/store/issue/issue-details/root.store.ts

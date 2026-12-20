@@ -135,6 +135,8 @@ export class IssueAttachmentStore implements IIssueAttachmentStore {
 
   private debouncedUpdateProgress = debounce((issueId: string, tempId: string, progress: number) => {
     runInAction(() => {
+      // lantabura: a progress update debounced past the end of the upload re-created its row ("100% done", forever)
+      if (!this.attachmentsUploadStatusMap[issueId]?.[tempId]) return;
       set(this.attachmentsUploadStatusMap, [issueId, tempId, "progress"], progress);
     });
   }, 16);
