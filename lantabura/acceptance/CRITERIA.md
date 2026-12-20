@@ -80,23 +80,41 @@ logging "connection interrupted" when the page is left (the stream closes on `pa
 Every change reaches B within 3 s, without a reload, a loader or a flicker; at most 1–2 requests per kind
 for a burst.
 
-| #   | Criterion                                                                                                  | Covered by                                                       |
-| --- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 1   | Open workspace view (spreadsheet only in v1.5.1): a remote change of its order or properties is applied. | script `r5.mjs` `1`; unit `page-sync.test.ts`                     |
-| 2   | Open project view: a saved remote change of its filters is applied; unsaved local layout survives focus.  | script `r5.mjs` `2`, `2b`; unit `page-sync.test.ts`               |
-| 3   | B has unsaved filter changes in the open view: they stay, and a toast names who changed the view.         | manual; unit `page-sync.test.ts` (`decideViewFilters`)            |
-| 4   | Your Work and workspace views: a work item with an unknown state or label makes B refetch that list.      | unit `page-sync.test.ts` ("safety net")                           |
-| 5   | Intake: a new, renamed or deleted intake work item follows in B's list; accept/decline/snooze follow.     | script `r5.mjs` `3a`–`3c`; unit `intake-sync.test.ts`; manual     |
-| 6   | Project detail: a remote change of the open project (features, name) is fetched.                          | script `r5.mjs` `4`; unit `project-sync.test.ts`                  |
-| 7   | Pages list: a new or renamed public page follows; a private page of A never shows in B.                   | script `r5.mjs` `5a`–`5c`; unit `apps/realtime/tests/page-watch.test.ts` |
-| 8   | Open page: locked by A, B's editor turns read-only; deleted by A, B gets a toast and lands on Pages.      | script `r5.mjs` `6a`, `6b`; unit `pages-sync.test.ts`              |
-| 9   | Home: a renamed recent work item follows; stickies and quick links are not synced.                        | script `r5.mjs` `7`; unit `home-core.test.ts`                     |
-| 10  | Home: the work item opened last is first in Recents, at once; a work item B creates shows there.         | script `r5.mjs` `7b`, `7d`, `7e`; unit `home-recents.test.ts`      |
-| 11  | A peek outside its project (Home) shows label names, cycle and module: the project's lists are loaded.    | script `r5.mjs` `7c`; unit `entity-sync.test.ts` ("ensureLoaded") |
-| -   | No console errors in B.                                                                                    | script `r5.mjs` `9-console`                                       |
+| #   | Criterion                                                                                                | Covered by                                                               |
+| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | Open workspace view (spreadsheet only in v1.5.1): a remote change of its order or properties is applied. | script `r5.mjs` `1`; unit `page-sync.test.ts`                            |
+| 2   | Open project view: a saved remote change of its filters is applied; unsaved local layout survives focus. | script `r5.mjs` `2`, `2b`; unit `page-sync.test.ts`                      |
+| 3   | B has unsaved filter changes in the open view: they stay, and a toast names who changed the view.        | manual; unit `page-sync.test.ts` (`decideViewFilters`)                   |
+| 4   | Your Work and workspace views: a work item with an unknown state or label makes B refetch that list.     | unit `page-sync.test.ts` ("safety net")                                  |
+| 5   | Intake: a new, renamed or deleted intake work item follows in B's list; accept/decline/snooze follow.    | script `r5.mjs` `3a`–`3c`; unit `intake-sync.test.ts`; manual            |
+| 6   | Project detail: a remote change of the open project (features, name) is fetched.                         | script `r5.mjs` `4`; unit `project-sync.test.ts`                         |
+| 7   | Pages list: a new or renamed public page follows; a private page of A never shows in B.                  | script `r5.mjs` `5a`–`5c`; unit `apps/realtime/tests/page-watch.test.ts` |
+| 8   | Open page: locked by A, B's editor turns read-only; deleted by A, B gets a toast and lands on Pages.     | script `r5.mjs` `6a`, `6b`; unit `pages-sync.test.ts`                    |
+| 9   | Home: a renamed recent work item follows; stickies and quick links are not synced.                       | script `r5.mjs` `7`; unit `home-core.test.ts`                            |
+| 10  | Home: the work item opened last is first in Recents, at once; a work item B creates shows there.         | script `r5.mjs` `7b`, `7d`, `7e`; unit `home-recents.test.ts`            |
+| 11  | A peek outside its project (Home) shows label names, cycle and module: the project's lists are loaded.   | script `r5.mjs` `7c`; unit `entity-sync.test.ts` ("ensureLoaded")        |
+| -   | No console errors in B.                                                                                  | script `r5.mjs` `9-console`                                              |
 
 Manual: archive and unarchive in the Pages list, a page turned private (it leaves B's list), accept, decline
 and snooze in Intake, layout change of a project view, criterion 3 in both views.
+
+## UI/UX feedback round 1 (`v1.5.1-lb.6`)
+
+Scope: [`lantabura/ui-ux/FEEDBACK-1.md`](../ui-ux/FEEDBACK-1.md). Work item peek and full page.
+
+| #   | Criterion                                                                                                     | Covered by                                                |
+| --- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1   | A file dragged in shows both drop targets with what they accept; the one under the pointer says "Drop here".  | script `r6-drop.mjs` `A1`–`A6` (page and peek)            |
+| 2   | A non-image over the description warns; dropped anyway, a toast points to Attachments.                        | script `r6-drop.mjs` `A7`, `A8`                           |
+| 3   | Up to 10 files per drop upload one after another; too large or beyond 10 are skipped with one toast.          | script `r6-drop.mjs` `B1`–`B3b`; unit `files.test.ts`     |
+| 4   | Text files (TXT, CSV, MD, JSON, SQL) can be attached; every file picker of the work item takes several files. | script `r6-drop.mjs` `B4`, `B5`; unit `text-type.test.ts` |
+| 5   | A click on an attachment opens the lightbox (image, PDF, text, "not available"); no download starts.          | script `r6-preview.mjs` `p1`–`p5`, `d1`–`d5`              |
+| 6   | Esc closes only the lightbox; ‹ › and the arrow keys walk all attachments; Download and new tab work.         | script `r6-preview.mjs` `p6`–`p9`                         |
+| -   | No console errors.                                                                                            | scripts `r6-drop.mjs` `9-console`, `r6-preview.mjs` `c1`  |
+
+Manual: a real drag from the file manager (the scripts use synthetic events) of images, a PDF and a folder of
+mixed files onto both targets; a video and an audio file in the lightbox; dark and light theme; Indonesian and
+English.
 
 ## Failing criterion
 

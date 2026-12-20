@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-17 (lb.5 live; next: UI/UX feedback).
+Last update: 2026-12-20 (lb.5 live; lb.6 ready locally, not pushed).
 
 ## Live on staging
 
@@ -39,8 +39,11 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **UI/UX feedback from a colleague of the user** (2026-12-17): urgent, comes first; handled in its own thread
-   and branch, cut from `lantabura/v1.5.1-realtime`.
+1. **`lb.6` = UI/UX feedback round 1** (branch `lantabura/ui-ux-feedback`, cut from `lantabura/v1.5.1-realtime`;
+   scope `ui-ux/FEEDBACK-1.md`; compose names `v1.5.1-lb.6`; images built locally, not pushed; acceptance on a
+   fresh local stack passed in Chromium and Firefox, 204 checks, 2026-12-20): drop overlays on the work item
+   description and attachments, up to 10 files per drop, text files can be attached, attachment preview in a
+   lightbox. No server change (no new grants). Waiting for the user's manual test, then RUNBOOK B and C per step.
 2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
