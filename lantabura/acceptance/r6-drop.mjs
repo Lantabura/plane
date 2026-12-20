@@ -3,7 +3,21 @@
 // several files per drop. Synthetic DataTransfer drag events (no real OS drag), one user, one work item created for
 // the run. Ids are in lantabura/ui-ux/FEEDBACK-1.md (sections A and B). The UI language is not fixed (Indonesian by
 // default), so texts are matched in both languages and overlays by `data-lantabura-drop-*` attributes.
-import { launch, login, api, useProject, isIgnoredConsole, WS, P, BASE, OUT, sleep } from "./lib.mjs";
+import {
+  launch,
+  login,
+  api,
+  useProject,
+  setLayout,
+  openPeekFromList,
+  LIST_DEFAULT,
+  isIgnoredConsole,
+  WS,
+  P,
+  BASE,
+  OUT,
+  sleep,
+} from "./lib.mjs";
 
 const rnd = Math.random().toString(36).slice(2, 6);
 const results = [];
@@ -258,18 +272,8 @@ await overlaysOf("page");
 
 // ---- A again in the peek ----
 {
-  // `?peekId=` does not open a peek in v1.5.1: click the work item in the list, scrolling to it (the list renders
-  // only the rows in view)
-  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`);
-  await page.waitForLoadState("networkidle").catch(() => {});
-  await sleep(1500);
-  const title = page.getByText(issue.name, { exact: true });
-  await page.mouse.move(700, 500);
-  for (let i = 0; i < 60 && (await title.count()) === 0; i++) {
-    await page.mouse.wheel(0, 800);
-    await sleep(250);
-  }
-  await title.first().click();
+  // `?peekId=` does not open a peek in v1.5.1: open it from the list, as a user does
+  await openPeekFromList(page, a.context, issue.name);
   await page.waitForSelector(EDITOR, { timeout: 30000 });
   await sleep(1500);
   await overlaysOf("peek");
@@ -281,5 +285,6 @@ const relevant = consoleErrors.filter((e) => !isIgnoredConsole(e));
 record("9-console", "no console errors", relevant.length === 0, relevant.slice(0, 3).join(" || "));
 await api(a.context, "DELETE", `${base}/issues/${issue.id}/`).catch(() => {});
 console.log(JSON.stringify(results.map((r) => ({ id: r.id, pass: r.pass }))));
+await setLayout(a.context, LIST_DEFAULT).catch(() => {});
 await browser.close();
 process.exit(results.every((r) => r.pass) ? 0 : 1);

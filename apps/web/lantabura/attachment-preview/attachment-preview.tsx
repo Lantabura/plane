@@ -22,7 +22,7 @@ import { convertBytesToSize, getFileExtension, getFileURL } from "@plane/utils";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
-import { getPreviewKind, wrapIndex } from "./kind";
+import { findIssueIdOfAttachment, getPreviewKind, wrapIndex } from "./kind";
 import { PreviewBody } from "./preview-body";
 import type { TPreviewTarget } from "./state";
 import { closeAttachmentPreview, getPreviewTarget, openAttachmentPreview, subscribePreview } from "./state";
@@ -31,18 +31,18 @@ import { closeAttachmentPreview, getPreviewTarget, openAttachmentPreview, subscr
 const OWN_ARROW_KEYS_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT", "VIDEO", "AUDIO"]);
 
 type TAttachmentWithType = { attributes: { name: string; size: number; type?: string } };
-type TAttachmentWithIssue = { issue?: string };
 
 const PreviewDialog = observer(function PreviewDialog({ target }: { target: TPreviewTarget }) {
   const { t } = useTranslation();
   const { attachmentId, serviceType } = target;
   const {
-    attachment: { getAttachmentById, getAttachmentsByIssueId },
+    attachment: { attachments, getAttachmentById, getAttachmentsByIssueId },
   } = useIssueDetail(serviceType);
   // derived values
   const attachment = getAttachmentById(attachmentId);
-  // The API sends the work item id as `issue`; `issue_id` of TIssueAttachment is empty at runtime (v1.5.1).
-  const issueId = (attachment as TAttachmentWithIssue | undefined)?.issue ?? attachment?.issue_id ?? target.issueId;
+  // The attachment does not reliably name its work item (v1.5.1): the list endpoint sends `issue`, the work item
+  // detail (`expand=issue_attachments`) sends neither `issue` nor `issue_id`. The store's id lists always know it.
+  const issueId = findIssueIdOfAttachment(attachments, attachmentId) ?? target.issueId;
   const attachmentIds = (issueId && getAttachmentsByIssueId(issueId)) || [];
   const index = attachmentIds.indexOf(attachmentId);
   const total = attachmentIds.length;

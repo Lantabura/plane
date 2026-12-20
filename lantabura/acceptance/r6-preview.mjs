@@ -3,7 +3,20 @@
 // API; the script clicks each one in the peek view and on the full work item page and checks what the lightbox
 // shows, that no download starts, that Esc closes it (and leaves the peek open), and that the arrow keys walk
 // through the attachments. Ids p1..p9.
-import { launch, login, api, useProject, setLayout, isIgnoredConsole, WS, P, BASE, boardUrl, sleep } from "./lib.mjs";
+import {
+  launch,
+  login,
+  api,
+  useProject,
+  setLayout,
+  openPeekFromList,
+  LIST_DEFAULT,
+  isIgnoredConsole,
+  WS,
+  P,
+  BASE,
+  sleep,
+} from "./lib.mjs";
 
 const rnd = Math.random().toString(36).slice(2, 6);
 const results = [];
@@ -161,19 +174,9 @@ const checkPage = async (where, prefix) => {
 };
 
 // ---- p1-p5: the peek view (opened from the work item list) ----
-await setLayout(a.context, { layout: "list" }).catch(() => {});
-await page.goto(boardUrl);
-await page.waitForLoadState("networkidle").catch(() => {});
 let peekOpened = true;
 try {
-  // the list renders only the rows in view: scroll to the new work item
-  const title = page.getByText(issue.name, { exact: true });
-  await page.mouse.move(700, 500);
-  for (let i = 0; i < 60 && (await title.count()) === 0; i++) {
-    await page.mouse.wheel(0, 800);
-    await sleep(250);
-  }
-  await title.first().click({ timeout: 20000 });
+  await openPeekFromList(page, a.context, issue.name);
   await row(files[0]).waitFor({ timeout: 20000 });
 } catch {
   peekOpened = false;
@@ -264,5 +267,6 @@ record("c1", "no console errors", relevant.length === 0, relevant.slice(0, 3).jo
 
 await api(a.context, "DELETE", `${base}/issues/${issue.id}/`).catch(() => {});
 console.log(JSON.stringify(results.map((r) => ({ id: r.id, pass: r.pass }))));
+await setLayout(a.context, LIST_DEFAULT).catch(() => {});
 await browser.close();
 process.exit(results.every((r) => r.pass) ? 0 : 1);

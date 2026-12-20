@@ -5,7 +5,16 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { getPreviewKind, getPreviewMime, imageNeedsBlob, stepZoom, wrapIndex, ZOOM_MAX, ZOOM_MIN } from "./kind";
+import {
+  findIssueIdOfAttachment,
+  getPreviewKind,
+  getPreviewMime,
+  imageNeedsBlob,
+  stepZoom,
+  wrapIndex,
+  ZOOM_MAX,
+  ZOOM_MIN,
+} from "./kind";
 
 describe("getPreviewKind", () => {
   it("takes the kind from the MIME type", () => {
@@ -123,5 +132,17 @@ describe("stepZoom", () => {
   it("stays within the limits", () => {
     expect(stepZoom(ZOOM_MAX, 1)).toBe(ZOOM_MAX);
     expect(stepZoom(ZOOM_MIN, -1)).toBe(ZOOM_MIN);
+  });
+});
+
+describe("findIssueIdOfAttachment", () => {
+  const lists = { "issue-a": ["att-1", "att-2"], "issue-b": ["att-3"], "issue-c": undefined };
+  it("finds the work item that lists the attachment", () => {
+    expect(findIssueIdOfAttachment(lists, "att-2")).toBe("issue-a");
+    expect(findIssueIdOfAttachment(lists, "att-3")).toBe("issue-b");
+  });
+  it("is undefined for an attachment no list holds", () => {
+    expect(findIssueIdOfAttachment(lists, "att-9")).toBeUndefined();
+    expect(findIssueIdOfAttachment({}, "att-1")).toBeUndefined();
   });
 });

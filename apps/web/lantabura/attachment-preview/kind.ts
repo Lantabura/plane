@@ -106,3 +106,9 @@ export const stepZoom = (scale: number, direction: 1 | -1): number => {
   const next = direction === 1 ? scale * ZOOM_STEP : scale / ZOOM_STEP;
   return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, next));
 };
+
+/** The work item whose attachment id list (the store's `attachments`) holds `attachmentId`. */
+export const findIssueIdOfAttachment = (
+  lists: Record<string, string[] | undefined>,
+  attachmentId: string
+): string | undefined => Object.keys(lists).find((issueId) => lists[issueId]?.includes(attachmentId));

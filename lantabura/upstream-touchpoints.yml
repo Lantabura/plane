@@ -603,8 +603,8 @@ dependencies:
   - file: apps/web/store/issue/issue-details/attachment.store.ts
     feature: UX
     used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/attachment-preview/attachment-preview.tsx
-    symbols: [createAttachment, getAttachmentsCountByIssueId, getAttachmentsUploadStatusByIssueId, getAttachmentById, getAttachmentsByIssueId]
-    purpose: The batch uploader calls `createAttachment` once per file (a progress row per temp id); the empty zone reads the counts. The lightbox walks `getAttachmentsByIssueId` for previous/next; a deleted attachment (undefined in `getAttachmentById`) closes it.
+    symbols: [createAttachment, getAttachmentsCountByIssueId, getAttachmentsUploadStatusByIssueId, getAttachmentById, getAttachmentsByIssueId, attachments]
+    purpose: The batch uploader calls `createAttachment` once per file (a progress row per temp id); the empty zone reads the counts. The lightbox finds the work item of an attachment in `attachments` (the attachment itself does not name it reliably) and walks `getAttachmentsByIssueId` for previous/next; a deleted attachment (undefined in `getAttachmentById`) closes it.
 
   - file: apps/web/store/issue/issue-details/root.store.ts
     feature: UX

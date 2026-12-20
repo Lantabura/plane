@@ -79,6 +79,19 @@ export async function setLayout(context, display) {
   return api(context, "PATCH", `/api/workspaces/${WS}/projects/${P}/user-properties/`, { display_filters: display });
 }
 
+/**
+ * Opens the peek of work item `name` from the project's list, as a user does. The list renders only the rows in
+ * view, so it is ordered newest first (the user's own display filters) and the new work item is the first row.
+ * Restore with `setLayout(context, LIST_DEFAULT)` at the end of the script.
+ */
+export const LIST_DEFAULT = { layout: "list", order_by: "sort_order" };
+export async function openPeekFromList(page, context, name) {
+  await setLayout(context, { layout: "list", order_by: "-created_at" });
+  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.getByText(name, { exact: true }).first().click({ timeout: 20000 });
+}
+
 /** YYYY-MM-DD, `days` from today (the seed's dates are relative to the day it ran). */
 export const isoDay = (days = 0) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 
