@@ -319,6 +319,25 @@ if (BROWSER === "chromium") {
     await drag("drop", at, files);
   };
   const imagesInEditor = () => page.locator(`${EDITOR} .node-imageComponent`).count();
+  // the editor marks the image's asset uploaded with a PATCH on it; leaving before that destroys the editor
+  // mid-upload, which upstream reports as console errors
+  const assetUploaded = () =>
+    page
+      .waitForResponse(
+        (r) =>
+          r.request().method() === "PATCH" &&
+          /^\/api\/assets\/v2\/workspaces\/[^/]+\/projects\/[^/]+\/[0-9a-f-]{36}\/$/.test(new URL(r.url()).pathname),
+        { timeout: 20000 }
+      )
+      .then((r) => r.ok())
+      .catch(() => false);
+  /** Drops `pngPath` on the description; true when the image is in the editor and its upload finished. */
+  const realImageDrop = async () => {
+    const uploaded = assetUploaded();
+    await realDrop(`${EDITOR} p`, [pngPath]);
+    const inserted = await until(async () => (await imagesInEditor()) > 0, 15000);
+    return inserted !== null && (await uploaded);
+  };
 
   const fresh = async (label) => {
     const created = await api(a.context, "POST", `${base}/issues/`, { name: `R6 Real drag ${label} ${rnd}` });
@@ -332,10 +351,7 @@ if (BROWSER === "chromium") {
 
   const onPage = await fresh("page");
   await settle(`${BASE}/${WS}/projects/${P}/issues/${onPage.id}/`);
-  await realDrop(`${EDITOR} p`, [pngPath]);
-  const inserted = await until(async () => (await imagesInEditor()) > 0, 15000);
-  record("page-R1", "a real drop of an image on the description inserts it", inserted !== null);
-  await sleep(1500);
+  record("page-R1", "a real drop of an image on the description inserts and uploads it", await realImageDrop());
 
   // no attachment yet: the stand-in zone takes the drop
   await realDrop(OVERLAY("attachments"), [pngPath, txtPath]);
@@ -359,9 +375,12 @@ if (BROWSER === "chromium") {
     peekUploaded !== null,
     `${await countOf(inPeek.id)} attachments (expected 2)`
   );
-  await realDrop(`${EDITOR} p`, [pngPath]);
-  const peekInserted = await until(async () => (await imagesInEditor()) > 0, 15000);
-  record("peek-R1", "in the peek, a real drop of an image on the description inserts it", peekInserted !== null);
+  record(
+    "peek-R1",
+    "in the peek, a real drop of an image on the description inserts and uploads it",
+    await realImageDrop()
+  );
+  await sleep(1000);
   await page.keyboard.press("Escape");
   await cdp.detach();
 }
