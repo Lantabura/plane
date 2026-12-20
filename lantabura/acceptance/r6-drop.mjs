@@ -1,8 +1,9 @@
 /* oxlint-disable eslint/no-await-in-loop, eslint/no-shadow -- sequential browser script: awaits in loops are the point, and page.evaluate callbacks repeat names on purpose */
 // UI/UX feedback round 1 (lb.6), parts A and B: the drop overlays of the work item description and attachments, and
-// several files per drop. Synthetic DataTransfer drag events (no real OS drag), one user, one work item created for
-// the run. Ids are in lantabura/ui-ux/FEEDBACK-1.md (sections A and B). The UI language is not fixed (Indonesian by
-// default), so texts are matched in both languages and overlays by `data-lantabura-drop-*` attributes.
+// several files per drop. Synthetic DataTransfer drag events, then (Chromium) drags dispatched by the browser itself
+// through CDP, which catch what synthetic events cannot (section R). One user, work items created for the run. Ids
+// are in lantabura/ui-ux/FEEDBACK-1.md (sections A and B). The UI language is not fixed (Indonesian by default), so
+// texts are matched in both languages and overlays by `data-lantabura-drop-*` attributes.
 import {
   launch,
   login,
@@ -16,8 +17,11 @@ import {
   P,
   BASE,
   OUT,
+  BROWSER,
   sleep,
 } from "./lib.mjs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const rnd = Math.random().toString(36).slice(2, 6);
 const results = [];
@@ -280,10 +284,93 @@ await overlaysOf("page");
   await page.keyboard.press("Escape");
 }
 
+// ---- R: drags dispatched by the browser itself (Chromium only, CDP `Input.dispatchDragEvent`) ----
+// A synthetic `dispatchEvent` runs every listener in one task, so the page cannot re-render in between; a real
+// drop runs the microtasks between listeners. Both bugs found with a real drag on Linux passed the synthetic checks
+// above: the stand-in zone was gone before its drop handler ran, and the description never inserted the image.
+const realDropIssues = [];
+if (BROWSER === "chromium") {
+  const dir = join(OUT, `r6-real-drag-${rnd}`);
+  mkdirSync(dir, { recursive: true });
+  const onDisk = (name, bytes) => {
+    const path = join(dir, name);
+    writeFileSync(path, bytes);
+    return path;
+  };
+  const pngPath = onDisk("photo.png", Buffer.from(PNG_1X1, "base64"));
+  const txtPath = onDisk("notes.txt", "notes of the real drag\n");
+  const cdp = await page.context().newCDPSession(page);
+  const centerOf = async (selector) => {
+    const box = await page.locator(selector).first().boundingBox();
+    if (!box) throw new Error(`no box for ${selector}`);
+    return { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + Math.min(box.height / 2, 12)) };
+  };
+  const drag = (type, at, files) =>
+    cdp.send("Input.dispatchDragEvent", { type, ...at, data: { items: [], files, dragOperationsMask: 1 } });
+  /** Enters over the editor, moves to `selector` (found once the overlays show) and drops there. */
+  const realDrop = async (selector, files) => {
+    const start = await centerOf(`${EDITOR} p`);
+    await drag("dragEnter", start, files);
+    await drag("dragOver", start, files);
+    await until(async () => (await overlay("attachments")) !== null, 3000);
+    const at = await centerOf(selector);
+    await drag("dragOver", at, files);
+    await sleep(200);
+    await drag("drop", at, files);
+  };
+  const imagesInEditor = () => page.locator(`${EDITOR} .node-imageComponent`).count();
+
+  const fresh = async (label) => {
+    const created = await api(a.context, "POST", `${base}/issues/`, { name: `R6 Real drag ${label} ${rnd}` });
+    realDropIssues.push(created);
+    return created;
+  };
+  const countOf = async (id) => {
+    const list = await api(a.context, "GET", `/api/assets/v2/workspaces/${WS}/projects/${P}/issues/${id}/attachments/`);
+    return (Array.isArray(list) ? list : (list.results ?? [])).length;
+  };
+
+  const onPage = await fresh("page");
+  await settle(`${BASE}/${WS}/projects/${P}/issues/${onPage.id}/`);
+  await realDrop(`${EDITOR} p`, [pngPath]);
+  const inserted = await until(async () => (await imagesInEditor()) > 0, 15000);
+  record("page-R1", "a real drop of an image on the description inserts it", inserted !== null);
+  await sleep(1500);
+
+  // no attachment yet: the stand-in zone takes the drop
+  await realDrop(OVERLAY("attachments"), [pngPath, txtPath]);
+  const uploaded = await until(async () => (await countOf(onPage.id)) === 2, 30000);
+  record(
+    "page-R2",
+    "a real drop of 2 files on the attachments stand-in zone uploads both",
+    uploaded !== null,
+    `${await countOf(onPage.id)} attachments (expected 2)`
+  );
+
+  const inPeek = await fresh("peek");
+  await openPeekFromList(page, a.context, inPeek.name);
+  await page.waitForSelector(EDITOR, { timeout: 30000 });
+  await sleep(1500);
+  await realDrop(OVERLAY("attachments"), [pngPath, txtPath]);
+  const peekUploaded = await until(async () => (await countOf(inPeek.id)) === 2, 30000);
+  record(
+    "peek-R2",
+    "in the peek, a real drop of 2 files on the attachments stand-in zone uploads both",
+    peekUploaded !== null,
+    `${await countOf(inPeek.id)} attachments (expected 2)`
+  );
+  await realDrop(`${EDITOR} p`, [pngPath]);
+  const peekInserted = await until(async () => (await imagesInEditor()) > 0, 15000);
+  record("peek-R1", "in the peek, a real drop of an image on the description inserts it", peekInserted !== null);
+  await page.keyboard.press("Escape");
+  await cdp.detach();
+}
+
 await sleep(1000);
 const relevant = consoleErrors.filter((e) => !isIgnoredConsole(e));
 record("9-console", "no console errors", relevant.length === 0, relevant.slice(0, 3).join(" || "));
 await api(a.context, "DELETE", `${base}/issues/${issue.id}/`).catch(() => {});
+for (const extra of realDropIssues) await api(a.context, "DELETE", `${base}/issues/${extra.id}/`).catch(() => {});
 console.log(JSON.stringify(results.map((r) => ({ id: r.id, pass: r.pass }))));
 await setLayout(a.context, LIST_DEFAULT).catch(() => {});
 await browser.close();

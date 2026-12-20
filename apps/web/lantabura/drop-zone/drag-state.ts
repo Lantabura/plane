@@ -78,17 +78,27 @@ const onDragStart = () => {
   startedHere = true;
 };
 
+// This listener runs first (window, capture phase), and when the browser itself dispatches a drop, the microtasks
+// run between listeners: a synchronous reset re-rendered React before the drop reached the targets, which removed
+// the attachments stand-in zone and shrank the description, so the drop was lost. Reset once the drop is handled.
+let dropTimer: ReturnType<typeof setTimeout> | undefined;
+const onDrop = () => {
+  clearTimeout(dropTimer);
+  dropTimer = setTimeout(reset, 0);
+};
+
 const EVENTS: [string, EventListener][] = [
   ["dragstart", onDragStart],
   ["dragenter", enter as EventListener],
   ["dragover", over as EventListener],
   ["dragleave", leave as EventListener],
-  ["drop", reset],
+  ["drop", onDrop],
   ["dragend", reset],
   ["keydown", onKeyDown as EventListener],
 ];
 
-function subscribe(listener: () => void) {
+/** Exported for the tests; components use `useFileDrag`. */
+export function subscribeFileDrag(listener: () => void) {
   if (listeners.size === 0) EVENTS.forEach(([name, handler]) => window.addEventListener(name, handler, true));
   listeners.add(listener);
   return () => {
@@ -100,12 +110,10 @@ function subscribe(listener: () => void) {
   };
 }
 
+export const getFileDragState = (): TFileDragState => state;
+
 export function useFileDrag(): TFileDragState {
-  return useSyncExternalStore(
-    subscribe,
-    () => state,
-    () => IDLE
-  );
+  return useSyncExternalStore(subscribeFileDrag, getFileDragState, () => IDLE);
 }
 
 /** True while the pointer is over `container` or something inside it. */

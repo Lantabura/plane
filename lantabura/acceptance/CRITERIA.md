@@ -105,6 +105,7 @@ Scope: [`lantabura/ui-ux/FEEDBACK-1.md`](../ui-ux/FEEDBACK-1.md). Work item peek
 | #   | Criterion                                                                                                     | Covered by                                                |
 | --- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | 1   | A file dragged in shows both drop targets with what they accept; the one under the pointer says "Drop here".  | script `r6-drop.mjs` `A1`–`A6` (page and peek)            |
+| 1b  | A drop dispatched by the browser itself lands: the image goes into the description, the files upload.         | script `r6-drop.mjs` `R1`, `R2` (page and peek, Chromium) |
 | 2   | A non-image over the description warns; dropped anyway, a toast points to Attachments.                        | script `r6-drop.mjs` `A7`, `A8`                           |
 | 3   | Up to 10 files per drop upload one after another; too large or beyond 10 are skipped with one toast.          | script `r6-drop.mjs` `B1`–`B3b`; unit `files.test.ts`     |
 | 4   | Text files (TXT, CSV, MD, JSON, SQL) can be attached; every file picker of the work item takes several files. | script `r6-drop.mjs` `B4`, `B5`; unit `text-type.test.ts` |
@@ -112,7 +113,7 @@ Scope: [`lantabura/ui-ux/FEEDBACK-1.md`](../ui-ux/FEEDBACK-1.md). Work item peek
 | 6   | Esc closes only the lightbox; ‹ › and the arrow keys walk all attachments; Download and new tab work.         | script `r6-preview.mjs` `p6`–`p9`                         |
 | -   | No console errors.                                                                                            | scripts `r6-drop.mjs` `9-console`, `r6-preview.mjs` `c1`  |
 
-Manual: a real drag from the file manager (the scripts use synthetic events) of images, a PDF and a folder of
+Manual: a real drag from the file manager (the scripts use synthetic and CDP drags, not an OS drag) of images, a PDF and a folder of
 mixed files onto both targets; a video and an audio file in the lightbox; dark and light theme; Indonesian and
 English.
 

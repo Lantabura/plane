@@ -36,6 +36,8 @@ export function DescriptionInput(props: Props) {
   const isActive = drag.active && !disabled;
   const isOver = isActive && isPointerIn(containerRef.current, drag);
 
+  // Both run in the bubble phase, after the editor: ProseMirror ignores an event whose default is already
+  // prevented, so a capture-phase preventDefault kept it from inserting the dropped images.
   const handleDragOver = (event: DragEvent) => {
     // a drop outside the editor's own content would make the browser open the file
     if (!disabled && hasFiles(event.dataTransfer?.types)) event.preventDefault();
@@ -68,8 +70,8 @@ export function DescriptionInput(props: Props) {
     <div
       ref={containerRef}
       className={cn("relative", { "min-h-24": isActive })}
-      onDragOverCapture={handleDragOver}
-      onDropCapture={handleDrop}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
     >
       <UpstreamDescriptionInput {...props} />
       {isActive && <DropOverlay target="description" {...overlay} />}
