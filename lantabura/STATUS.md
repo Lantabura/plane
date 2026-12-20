@@ -2,21 +2,21 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-20 (lb.5 live; lb.6 ready locally, not pushed).
+Last update: 2026-12-20 (lb.6 live).
 
 ## Live on staging
 
 | What            | Value                                                                                          |
 | --------------- | ---------------------------------------------------------------------------------------------- |
-| Release         | `v1.5.1-lb.5`, since 2026-12-17 01:18 UTC                                                      |
-| Source commit   | `27209c3953`, git tag `v1.5.1-lb.5`                                                            |
-| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.5` (public packages)                   |
+| Release         | `v1.5.1-lb.6`, since 2026-12-20 ~08:30 UTC                                                     |
+| Source commit   | `871420ecd8`, git tag `v1.5.1-lb.6`                                                            |
+| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.6` (public packages)                   |
 | Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                  |
 | Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                    |
 | URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`               |
-| Last dump       | `/mnt/data/plane/backups/plane-20261217-011536-pre-v1.5.1-lb.5.dump` (mounts, images, compose) |
+| Last dump       | `/mnt/data/plane/backups/plane-20261220-082511-pre-v1.5.1-lb.6.dump` (mounts, images, compose) |
 | Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
-| Rollback        | `lb.5` → `lb.4.1` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed               |
+| Rollback        | `lb.6` → `lb.5` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
 
 The branch `lantabura/v1.5.1-realtime` is at the live commit plus docs only.
 
@@ -30,6 +30,7 @@ The branch `lantabura/v1.5.1-realtime` is at the live commit plus docs only.
 | `lb.4`   | `7c24f65749` | never                 | R3 part 1; replaced by `lb.4.1` before deploy (Home flickered on project events)         |
 | `lb.4.1` | `3090551dfb` | 2026-12-16 08:10 UTC  | R3 part 1: sidebar, removed member, Your Work, workspace views, estimates, default state |
 | `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
+| `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -39,14 +40,9 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **`lb.6` = UI/UX feedback round 1** (branch `lantabura/ui-ux-feedback`, cut from `lantabura/v1.5.1-realtime`;
-   scope `ui-ux/FEEDBACK-1.md`; compose names `v1.5.1-lb.6`; images built locally, not pushed; acceptance on a
-   fresh local stack passed in Chromium and Firefox, 211 checks, images of `115c07c76e`, 2026-12-20): drop
-   overlays on the work item description and attachments, up to 10 files per drop, text files can be attached,
-   attachment preview in a lightbox. No server change (no new grants). The user's manual tests found that real OS
-   drops did not land, that dropped images split the line or were lost, and a stuck "100% done" upload row (all
-   fixed, with CDP drag checks in `r6-drop.mjs` section R). Waiting for the rest of the manual test, then RUNBOOK
-   B and C per step.
+1. **Staging check of `lb.6` by the user and colleagues** (UI/UX feedback round 1). Then the oldest release
+   dump `plane-20261212-090312-pre-lb3.dump` is the candidate to delete (four are on the NAS now), only with the
+   user's OK.
 2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
@@ -59,6 +55,18 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
   Recents, Recents' 20 entries, requests per burst on an open intake item).
 
 ## Done
+
+- **`lb.6` deployed, 2026-12-20** (UI/UX feedback round 1, `ui-ux/FEEDBACK-1.md`: drop overlays on the work item
+  description and attachments, up to 10 files per drop, dropped images on their own line, text files can be
+  attached, attachment preview in a lightbox, no stuck upload row). Acceptance on the clean stack `plane-lb6-fresh`
+  passed in Chromium and Firefox (211 checks, `r6-drop.mjs` and `r6-preview.mjs` new, with CDP drags); the user's
+  manual test passed after three rounds of fixes. CI green on `871420ecd8`. C.0–C.5 as root through the Coolify
+  web terminal (the user was at home, no SSH; driven over the Chrome DevTools protocol): dump
+  `plane-20261220-082511-pre-v1.5.1-lb.6.dump` (4.4 MB, 110 tables), no grants (C.2 skipped), swap diff the three
+  image lines plus 14 `coolify.version` labels (Coolify 4.7.11 → 4.7.13, nothing else), restart dispatched
+  08:28:39 UTC, about 2 min until all healthy (not timed exactly). `post.sh`: 13 containers healthy, 3 images on
+  `v1.5.1-lb.6`, mounts differ only in minio's anonymous `/data`; the realtime error lines were the API start.
+  Checked in the browser on staging: both drop overlays, the lightbox (1/11, no download), no console errors.
 
 - **Staging check of `lb.5` by the user, 2026-12-17:** fine. The manual dump `plane-20261211-123504.dump`
   (before `lb.2`, not a Coolify dump) was deleted with their OK; three release dumps are left (`pre-v1.5.1-lb.5`,
@@ -116,7 +124,8 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 | -------------------------------- | ---------- | -------------------------------------------------------------------- |
 | `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
 | `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
-| tags `v1.5.1-lb.1` to `lb.3`     | origin     | Source commit of each release; `lb.3` is live                        |
+| `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6`; equal to the fork at `871420ecd8`             |
+| tags `v1.5.1-lb.1` to `lb.6`     | origin     | Source commit of each release; `lb.6` is live                        |
 | `lantabura/v1.5.2-rc1-realtime`  | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
 | `lantabura/r2`, `lantabura/r2-*` | one laptop | Old work branches, merged into the fork                              |
 
