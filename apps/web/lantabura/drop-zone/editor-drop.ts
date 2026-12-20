@@ -38,14 +38,16 @@ export function blockInsertPos(editor: TDropEditor, point: { left: number; top: 
 
 /** Inserts `images` one under the other at the drop point; returns how many the editor took. */
 export function insertDroppedImages(editor: TDropEditor, images: File[], point: { left: number; top: number }): number {
-  const insert = editor.commands.insertImageComponent;
-  if (!insert || !editor.isEditable) return 0;
+  if (!editor.commands.insertImageComponent || !editor.isEditable) return 0;
   let pos = blockInsertPos(editor, point);
   let inserted = 0;
   for (const file of images) {
     // the image component is a leaf block of size 1
     pos = Math.min(pos, editor.state.doc.content.size);
-    if (insert({ file, pos, event: "drop" })) {
+    // `editor.commands` is read again for each image: its commands share one transaction built from the state
+    // at the time it was read, so a second call through the same object dispatched a stale transaction and
+    // the first image was lost
+    if (editor.commands.insertImageComponent?.({ file, pos, event: "drop" })) {
       inserted += 1;
       pos += 1;
     }

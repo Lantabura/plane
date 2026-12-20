@@ -32,11 +32,18 @@ const fakeEditor = (hit: number | null, insert = vi.fn<TInsert>(() => true), isE
       },
     },
     view: { posAtCoords: () => (hit === null ? null : { pos: hit }) },
-    commands: {
-      insertImageComponent: (props) => {
-        size += 1;
-        return insert(props);
-      },
+    // like tiptap, each read of `commands` is bound to the state of that moment: a second command through the
+    // same object would dispatch a stale transaction, so the fake refuses it
+    get commands() {
+      let used = false;
+      return {
+        insertImageComponent: (props: Parameters<TInsert>[0]) => {
+          if (used) throw new Error("stale commands object");
+          used = true;
+          size += 1;
+          return insert(props);
+        },
+      };
     },
   };
 };

@@ -301,6 +301,7 @@ if (BROWSER === "chromium") {
     return path;
   };
   const pngPath = onDisk("photo.png", Buffer.from(PNG_1X1, "base64"));
+  const png2Path = onDisk("photo-2.png", Buffer.from(PNG_1X1, "base64"));
   const txtPath = onDisk("notes.txt", "notes of the real drag\n");
   const cdp = await page.context().newCDPSession(page);
   const centerOf = async (selector) => {
@@ -335,12 +336,12 @@ if (BROWSER === "chromium") {
       .then((r) => r.ok())
       .catch(() => false);
   /**
-   * Drops `pngPath` at `target` (a selector, or a function giving the point); true when the editor has `expected`
+   * Drops `files` (default the PNG) at `target` (a selector, or a function giving the point); true when the editor has `expected`
    * images and the upload finished.
    */
-  const realImageDrop = async (target = `${EDITOR} p`, expected = 1) => {
+  const realImageDrop = async (target = `${EDITOR} p`, expected = 1, files = [pngPath]) => {
     const uploaded = assetUploaded();
-    await realDrop(target, [pngPath]);
+    await realDrop(target, files);
     const inserted = await until(async () => (await imagesInEditor()) === expected, 15000);
     return inserted !== null && (await uploaded);
   };
@@ -359,10 +360,10 @@ if (BROWSER === "chromium") {
     const zone = await page.locator(OVERLAY("description")).first().boundingBox();
     const text = await page.locator(EDITOR).first().boundingBox();
     if (!zone || !text) throw new Error("no description zone");
-    return {
-      x: Math.round(zone.x + zone.width / 2),
-      y: Math.round(Math.max(text.y + text.height + 8, zone.y + zone.height - 8)),
-    };
+    const textBottom = text.y + text.height;
+    const zoneBottom = zone.y + zone.height;
+    if (zoneBottom - textBottom < 16) throw new Error(`no room below the text (${textBottom} vs ${zoneBottom})`);
+    return { x: Math.round(zone.x + zone.width / 2), y: Math.round((textBottom + zoneBottom) / 2) };
   };
 
   const fresh = async (label) => {
@@ -380,21 +381,21 @@ if (BROWSER === "chromium") {
 
   const onPage = await fresh("page");
   await settle(`${BASE}/${WS}/projects/${P}/issues/${onPage.id}/`);
-  const r1 = await realImageDrop();
-  const afterR1 = await blocks();
-  record(
-    "page-R1",
-    "a real drop of an image on a line of the description puts it on its own line under that line, and uploads it",
-    r1 && afterR1[0] === LINE && afterR1[1] === "[image]",
-    JSON.stringify(afterR1)
-  );
-  const r3 = await realImageDrop(belowText, 2);
+  const r3 = await realImageDrop(belowText, 1);
   const afterR3 = await blocks();
   record(
     "page-R3",
-    "a real drop below the text, still in the description zone, adds the image at the end",
-    r3 && afterR3.filter((b) => b === "[image]").length === 2 && afterR3.at(-1) !== LINE,
+    "a real drop below the text, still in the description zone, puts the image at the end (one line of text, the zone is taller)",
+    r3 && afterR3[0] === LINE && afterR3[1] === "[image]",
     JSON.stringify(afterR3)
+  );
+  const r1 = await realImageDrop(`${EDITOR} p`, 3, [pngPath, png2Path]);
+  const afterR1 = await blocks();
+  record(
+    "page-R1",
+    "a real drop of 2 images on a line of the description puts both under that line, the line kept whole, and uploads them",
+    r1 && afterR1[0] === LINE && afterR1[1] === "[image]" && afterR1[2] === "[image]",
+    JSON.stringify(afterR1)
   );
 
   // no attachment yet: the stand-in zone takes the drop
