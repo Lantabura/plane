@@ -40,10 +40,7 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **Staging check of `lb.6` by the user and colleagues** (UI/UX feedback round 1). Then the oldest release
-   dump `plane-20261212-090312-pre-lb3.dump` is the candidate to delete (four are on the NAS now), only with the
-   user's OK.
-2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
+1. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
@@ -56,6 +53,9 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
 
 ## Done
 
+- **Staging check of `lb.6` by the user, 2026-12-20:** fine. The oldest release dump
+  `plane-20261212-090312-pre-lb3.dump` was deleted with their OK; three are left (`pre-v1.5.1-lb.6`,
+  `pre-v1.5.1-lb.5`, `pre-v1.5.1-lb.4.1`). Coolify is at 4.7.13 (noted in RUNBOOK C.3).
 - **`lb.6` deployed, 2026-12-20** (UI/UX feedback round 1, `ui-ux/FEEDBACK-1.md`: drop overlays on the work item
   description and attachments, up to 10 files per drop, dropped images on their own line, text files can be
   attached, attachment preview in a lightbox, no stuck upload row). Acceptance on the clean stack `plane-lb6-fresh`

@@ -121,7 +121,8 @@ run the swap back (`FROM=$TO TO=$FROM bash swap.sh`) and report.
 
 A Coolify update since the last release makes the generated compose differ in more than the three image lines,
 because Coolify writes the file anew in its current format. `lb.4.1` (Coolify 4.7.10 → 4.7.11): 14 labels
-`coolify.version` and 14 new `stop_grace_period: 30s`, one per service. That is Coolify's own format, not a change
+`coolify.version` and 14 new `stop_grace_period: 30s`, one per service. `lb.6` (4.7.11 → 4.7.13): only the 14
+`coolify.version` labels. That is Coolify's own format, not a change
 of the service: check that nothing else (environment, ports, volumes, binds) differs, report it, then restart.
 
 (The UI way gives the same result: Plane service → **Edit Compose File** → change the three tags → **Save**. The
