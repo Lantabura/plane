@@ -908,6 +908,20 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Tambahkan lampiran · Semua jenis file · maks. {size} MB per file · hingga {max} file",
+      "description_caption": "Sisipkan ke deskripsi · Gambar JPG, PNG, WebP, GIF",
+      "description_images_only": "Deskripsi hanya menerima gambar",
+      "description_mixed": "Hanya gambar yang akan disisipkan ke deskripsi",
+      "drop_here": "Lepaskan file di sini",
+      "not_inserted": "{count} file bukan gambar. Lepaskan di Lampiran saja.",
+      "not_inserted_title": "Tidak disisipkan ke deskripsi",
+      "skipped_over_limit": "{count} file dilewati: maksimal {max} file per unggahan",
+      "skipped_title": "Beberapa file dilewati",
+      "skipped_too_large": "{count} file dilewati: lebih besar dari {size} MB",
+      "upload_failed": "{count} file tidak bisa diunggah",
+      "uploaded": "{count} lampiran berhasil diunggah"
+    },
     "realtime": {
       "description_changed_by": "{name} mengubah deskripsi.",
       "load_latest": "Muat versi terbaru",

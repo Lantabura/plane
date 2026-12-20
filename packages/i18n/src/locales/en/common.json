@@ -908,6 +908,20 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Add attachments · Any file type · max {size} MB per file · up to {max} files",
+      "description_caption": "Insert into the description · Images JPG, PNG, WebP, GIF",
+      "description_images_only": "The description accepts images only",
+      "description_mixed": "Only the images will be inserted into the description",
+      "drop_here": "Drop files here",
+      "not_inserted": "{count, plural, one {# file is} other {# files are}} not an image. Drop {count, plural, one {it} other {them}} on Attachments instead.",
+      "not_inserted_title": "Not inserted into the description",
+      "skipped_over_limit": "{count, plural, one {# file} other {# files}} skipped: up to {max} files per drop",
+      "skipped_title": "Some files were skipped",
+      "skipped_too_large": "{count, plural, one {# file} other {# files}} skipped: larger than {size} MB",
+      "upload_failed": "{count, plural, one {# file} other {# files}} could not be uploaded",
+      "uploaded": "{count, plural, one {# attachment} other {# attachments}} uploaded"
+    },
     "realtime": {
       "description_changed_by": "{name} changed the description.",
       "load_latest": "Load latest",

@@ -12,7 +12,7 @@
 #   assumes   the upstream names the edit relies on (components, hooks, props, store methods,
 #             Caddy directives). If upstream renames or removes one, the touchpoint must be ported.
 #   verify    how to check the touchpoint after an upstream change
-#   feature   R1 (realtime), R-ID (Indonesian), R2 (project entities), R3 (pages outside a project), infra
+#   feature   R1 (realtime), R-ID (Indonesian), R2 (project entities), R3 (pages outside a project), UX (UI/UX feedback), infra
 #
 # `dependencies` lists upstream files that fork code only READS (no edit, so no marker). The check
 # fails when the file or one of its `symbols` is gone, because the fork then breaks silently.
@@ -152,20 +152,28 @@ touchpoints:
     verify: "`pnpm --filter=web check:types`; acceptance script `lantabura/acceptance/smoke.mjs` check `gantt-hold`."
 
   - file: apps/web/components/issues/issue-detail/main-content.tsx
-    markers: 2
+    markers: 3
     feature: R1
-    purpose: Show the notice "X changed the description. Load latest" in the work item detail page.
+    purpose: >-
+      Show the notice "X changed the description. Load latest" in the work item detail page. Also (UI/UX
+      feedback, lb.6) the import of `DescriptionInput` points at the fork's wrapper, which adds the drop overlay.
     assumes:
       - "`IssueMainContent` has `editorRef`, `isSubmitting` and `issue.id` in scope, right below the `DescriptionOverflow` description editor"
-    verify: "Acceptance R1 item 3 (description never overwritten while typing; notice offers the latest)."
+      - "`DescriptionInput` is imported from `@/components/editor/rich-text/description-input` and takes the same props as the wrapper in apps/web/lantabura/drop-zone/description-input.tsx"
+    verify: >-
+      Acceptance R1 item 3 (description never overwritten while typing; notice offers the latest);
+      acceptance r6-drop (drag a file over the work item: both overlays show).
 
   - file: apps/web/components/issues/peek-overview/issue-detail.tsx
-    markers: 2
+    markers: 3
     feature: R1
-    purpose: Same description notice in the peek overview.
+    purpose: >-
+      Same description notice in the peek overview. Also (UI/UX feedback, lb.6) the import of `DescriptionInput`
+      points at the fork's wrapper, which adds the drop overlay.
     assumes:
       - "`PeekOverviewIssueDetails` has `editorRef`, `isSubmitting` and `issue.id` in scope, right below `DescriptionOverflow`"
-    verify: "Acceptance R1 items 2 and 3 with the peek open."
+      - "`DescriptionInput` is imported from `@/components/editor/rich-text/description-input` and takes the same props as the wrapper in apps/web/lantabura/drop-zone/description-input.tsx"
+    verify: "Acceptance R1 items 2 and 3 with the peek open; acceptance r6-drop with the peek open."
 
   - file: apps/web/components/issues/issue-layouts/kanban/block.tsx
     markers: 2
@@ -271,13 +279,48 @@ touchpoints:
     purpose: >-
       (1) every locale gets the namespace `lantabura.realtime` in common.json (3 keys:
       description_changed_by, load_latest, someone); (2) `id/*.json` values rewritten (terminology
-      "kamu", glossary in lantabura/R-ID.md). JSON cannot hold a comment.
+      "kamu", glossary in lantabura/R-ID.md); (3) UI/UX feedback (lb.6): every locale gets `lantabura.drop_zone`
+      (12 keys, the first key of `lantabura`) and `lantabura.attachment_preview` (10 keys, the last). JSON cannot
+      hold a comment.
     assumes:
       - "namespace file `common.json` exists in every locale (the new `lantabura` object is its last key)"
       - "same key set in every locale (`pnpm --filter=@plane/i18n sync:check`)"
     verify: >-
       `bun run lantabura/checks/locales.ts`; `pnpm --filter=@plane/i18n sync:check`; `git diff <tag> -- packages/i18n/src/locales/en`
-      shows only `lantabura.realtime`. New upstream en keys need Indonesian text (translate skill, "kamu").
+      shows only the `lantabura` object. New upstream en keys need Indonesian text (translate skill, "kamu").
+
+  # ---------------------------------------------------------------- UI/UX feedback: drop zones (lb.6)
+  # Code lives in apps/web/lantabura/drop-zone/. `feature: UX` because the checker has no UI feature name.
+  - file: apps/web/components/issues/issue-detail-widgets/attachments/content.tsx
+    markers: 1
+    feature: UX
+    purpose: Point the attachments list at the fork's wrapper, a drop target for several files at once (it takes the file drag events before upstream's single-file dropzone).
+    assumes:
+      - "`IssueAttachmentsCollapsibleContent` renders `IssueAttachmentItemList` with `workspaceSlug`, `projectId`, `issueId`, `disabled`, `attachmentHelpers`, `issueServiceType`"
+      - "`IssueAttachmentItemList` (attachment/attachment-item-list.tsx) keeps its props; the wrapper in apps/web/lantabura/drop-zone/attachment-item-list.tsx takes the same ones"
+    verify: "Acceptance r6-drop: a drop of three files on the Attachments section uploads three attachments."
+
+  - file: apps/web/components/issues/issue-detail-widgets/root.tsx
+    markers: 2
+    feature: UX
+    purpose: Render `EmptyAttachmentsDropZone`, which stands in for the attachments section while a file is dragged and that section is missing (no attachments yet) or collapsed.
+    assumes:
+      - "`IssueDetailWidgets` has `workspaceSlug`, `projectId`, `issueId`, `disabled`, `issueServiceType`, `hideWidgets` and renders the collapsibles in a `div.flex.flex-col.gap-6`"
+      - "`IssueDetailWidgetCollapsibles` shows the attachments section only when the work item has attachments or uploads (the zone repeats that rule)"
+    verify: "Acceptance r6-drop: a work item without attachments shows the Attachments overlay while a file is dragged, and a drop uploads."
+
+  - file: apps/web/components/issues/issue-detail-widgets/attachments/quick-action-button.tsx
+    markers: 5
+    feature: UX
+    purpose: >-
+      The paperclip accepts several files (`multiple: true`) and hands them to the batch uploader (max 10, size
+      skip, one after another). Upstream's single-file `onDrop` stays as the fallback for an empty pick.
+      One `oxlint-disable-next-line` (marked) silences an upstream a11y warning on the plain button's wrapper `div`:
+      the pre-commit hook runs oxlint with `--deny-warnings` on every committed file.
+    assumes:
+      - "`IssueAttachmentActionButton` has `workspaceSlug`, `projectId`, `issueId`, `issueServiceType` in scope and calls `useDropzone({ onDrop, maxSize, multiple, ... })`"
+      - "`FileRejection` is imported from react-dropzone (rejected files are fed to the batch uploader, which skips them with a notice)"
+    verify: "Acceptance r6-drop: the paperclip file input has the `multiple` attribute."
 
   # ---------------------------------------------------------------- docs / agents
   - file: AGENTS.md
@@ -291,7 +334,7 @@ touchpoints:
   # ---------------------------------------------------------------- UI/UX feedback: attachment preview (lb.6)
   - file: apps/web/components/issues/attachment/attachment-list-item.tsx
     markers: 3
-    feature: infra
+    feature: UX
     purpose: >-
       A click on an attachment row opens the lightbox (`openAttachmentPreview`) instead of `window.open`, which
       saved the file; the row's "⋯" menu gets a Download entry.
@@ -304,7 +347,7 @@ touchpoints:
 
   - file: apps/web/components/issues/attachment/attachment-detail.tsx
     markers: 2
-    feature: infra
+    feature: UX
     purpose: A click on an attachment card of the full work item page opens the lightbox; modified clicks keep the link (a download).
     assumes:
       - "`IssueAttachmentsDetail` renders the card's name as a next/link `<Link href={fileURL}>` with `attachment.issue_id` and `attachmentId` in scope"
@@ -484,31 +527,68 @@ dependencies:
 
   # ---------------------------------------------------------------- UI/UX feedback: attachment preview (lb.6)
   - file: apps/web/hooks/store/use-issue-detail.ts
-    feature: infra
+    feature: UX
     used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
     symbols: [useIssueDetail]
     purpose: The lightbox reads the work item's attachment ids and the attachment through the detail store of the work item or epic.
 
-  - file: apps/web/store/issue/issue-details/attachment.store.ts
-    feature: infra
-    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
-    symbols: [getAttachmentById, getAttachmentsByIssueId]
-    purpose: Previous/next walk through `getAttachmentsByIssueId`; a deleted attachment (undefined in `getAttachmentById`) closes the lightbox.
-
   - file: apps/web/components/icons/attachment/attachment-icon.tsx
-    feature: infra
+    feature: UX
     used_by: apps/web/lantabura/attachment-preview/preview-body.tsx
     symbols: [getFileIcon]
     purpose: The file-type icon of the "preview not available" panel (imported through `@/components/icons`).
 
   - file: packages/utils/src/attachment.ts
-    feature: infra
+    feature: UX
     used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
     symbols: [getFileExtension, convertBytesToSize]
     purpose: File extension and size label in the toolbar and the unavailable panel.
 
   - file: packages/utils/src/file.ts
-    feature: infra
+    feature: UX
     used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
     symbols: [getFileURL]
     purpose: The URL of an attachment (API base plus `asset_url`) that the lightbox fetches or links to.
+
+  # ---------------------------------------------------------------- UI/UX feedback: drop zones (lb.6)
+  - file: packages/editor/src/constants/config.ts
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/files.ts
+    symbols: [ACCEPTED_IMAGE_MIME_TYPES]
+    purpose: The images the description editor inserts; `files.ts` keeps a copy (not exported by @plane/editor). If the list changes, update `DESCRIPTION_IMAGE_MIME_TYPES` and the caption `lantabura.drop_zone.description_caption`.
+
+  - file: packages/editor/src/plugins/drop.ts
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/description-input.tsx
+    symbols: [handleDrop, ACCEPTED_IMAGE_MIME_TYPES]
+    purpose: The editor drops only images and ignores other files silently; the overlay and the toast say so. If the editor starts to take other files, revisit the description overlay.
+
+  - file: apps/web/components/editor/rich-text/description-input/root.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/description-input.tsx
+    symbols: [DescriptionInput, disabled]
+    purpose: The wrapper renders it with the same props (`ComponentProps`).
+
+  - file: apps/web/components/issues/attachment/attachment-item-list.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/attachment-item-list.tsx
+    symbols: [IssueAttachmentItemList, useDropzone]
+    purpose: The wrapper renders it inside the drop target. It relies on the upstream dropzone being react-dropzone, whose drag handlers the wrapper's capture handlers pre-empt for file drags.
+
+  - file: apps/web/hooks/use-file-size.ts
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, attachments-drop-target.tsx
+    symbols: [useFileSize, maxFileSize]
+    purpose: The instance's file size limit (`FILE_SIZE_LIMIT`), for the caption and the size skip.
+
+  - file: apps/web/store/issue/issue-details/attachment.store.ts
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    symbols: [createAttachment, getAttachmentsCountByIssueId, getAttachmentsUploadStatusByIssueId, getAttachmentById, getAttachmentsByIssueId]
+    purpose: The batch uploader calls `createAttachment` once per file (a progress row per temp id); the empty zone reads the counts. The lightbox walks `getAttachmentsByIssueId` for previous/next; a deleted attachment (undefined in `getAttachmentById`) closes it.
+
+  - file: apps/web/store/issue/issue-details/root.store.ts
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx
+    symbols: [fetchActivities, setLastWidgetAction, openWidgets]
+    purpose: Activity refresh after a batch, and whether the attachments section is open.

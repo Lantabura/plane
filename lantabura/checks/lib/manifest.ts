@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-export const FEATURES = ["R1", "R-ID", "R2", "R3", "infra"] as const;
+export const FEATURES = ["R1", "R-ID", "R2", "R3", "UX", "infra"] as const;
 export type Feature = (typeof FEATURES)[number];
 
 export type Touchpoint = {
