@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Adaugă atașamente · Orice tip de fișier · max. {size} MB per fișier · până la {max} fișiere",
+      "description_caption": "Inserează în descriere · Imagini JPG, PNG, WebP, GIF",
+      "description_images_only": "Descrierea acceptă doar imagini",
+      "description_mixed": "Doar imaginile vor fi inserate în descriere",
+      "drop_here": "Plasează fișierele aici",
+      "not_inserted": "Fișiere care nu sunt imagini: {count}. Plasează-le în Atașamente.",
+      "not_inserted_title": "Nu a fost inserat în descriere",
+      "skipped_over_limit": "Fișiere omise: {count} (cel mult {max} fișiere odată)",
+      "skipped_title": "Unele fișiere au fost omise",
+      "skipped_too_large": "Fișiere omise: {count} (mai mari de {size} MB)",
+      "upload_failed": "Fișiere care nu au putut fi încărcate: {count}",
+      "uploaded": "Atașamente încărcate: {count}"
+    },
     "realtime": {
       "description_changed_by": "{name} a modificat descrierea.",
       "load_latest": "Încarcă ultima versiune",
       "someone": "Cineva"
+    },
+    "attachment_preview": {
+      "close": "Închide previzualizarea",
+      "download": "Descarcă",
+      "previous": "Atașamentul anterior",
+      "next": "Atașamentul următor",
+      "zoom_in": "Mărește",
+      "zoom_out": "Micșorează",
+      "zoom_fit": "Potrivește în fereastră",
+      "loading": "Se încarcă previzualizarea",
+      "not_available": "Previzualizarea nu este disponibilă pentru acest fișier. Descarcă-l pentru a-i vedea conținutul.",
+      "load_failed": "Fișierul nu a putut fi încărcat ({reason})."
     }
   }
 }

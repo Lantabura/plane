@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "添付ファイルを追加 · すべてのファイル形式 · 1 ファイルあたり最大 {size} MB · 最大 {max} ファイル",
+      "description_caption": "説明に挿入 · 画像 JPG、PNG、WebP、GIF",
+      "description_images_only": "説明には画像のみ挿入できます",
+      "description_mixed": "説明には画像のみが挿入されます",
+      "drop_here": "ここにファイルをドロップ",
+      "not_inserted": "{count, plural, one {# 件のファイル} other {# 件のファイル}}は画像ではありません。添付ファイルにドロップしてください。",
+      "not_inserted_title": "説明に挿入されませんでした",
+      "skipped_over_limit": "{count, plural, one {# 件のファイル} other {# 件のファイル}}をスキップしました：1 回に最大 {max} ファイルまで",
+      "skipped_title": "一部のファイルがスキップされました",
+      "skipped_too_large": "{count, plural, one {# 件のファイル} other {# 件のファイル}}をスキップしました：{size} MB を超えています",
+      "upload_failed": "{count, plural, one {# 件のファイル} other {# 件のファイル}}をアップロードできませんでした",
+      "uploaded": "{count, plural, one {# 件の添付ファイル} other {# 件の添付ファイル}}をアップロードしました"
+    },
     "realtime": {
       "description_changed_by": "{name}が説明を変更しました。",
       "load_latest": "最新版を読み込む",
       "someone": "他のユーザー"
+    },
+    "attachment_preview": {
+      "close": "プレビューを閉じる",
+      "download": "ダウンロード",
+      "previous": "前の添付ファイル",
+      "next": "次の添付ファイル",
+      "zoom_in": "拡大",
+      "zoom_out": "縮小",
+      "zoom_fit": "ウィンドウに合わせる",
+      "loading": "プレビューを読み込み中",
+      "not_available": "このファイルのプレビューは利用できません。内容を見るにはダウンロードしてください。",
+      "load_failed": "ファイルを読み込めませんでした（{reason}）。"
     }
   }
 }

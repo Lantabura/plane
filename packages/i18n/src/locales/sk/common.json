@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Pridať prílohy · Akýkoľvek typ súboru · max. {size} MB na súbor · až {max} súborov",
+      "description_caption": "Vložiť do popisu · Obrázky JPG, PNG, WebP, GIF",
+      "description_images_only": "Popis prijíma iba obrázky",
+      "description_mixed": "Do popisu sa vložia iba obrázky",
+      "drop_here": "Pustite súbory sem",
+      "not_inserted": "Súbory, ktoré nie sú obrázky: {count}. Pustite ich do Príloh.",
+      "not_inserted_title": "Nevložené do popisu",
+      "skipped_over_limit": "Preskočené súbory: {count} (najviac {max} súborov naraz)",
+      "skipped_title": "Niektoré súbory boli preskočené",
+      "skipped_too_large": "Preskočené súbory: {count} (väčšie ako {size} MB)",
+      "upload_failed": "Súbory, ktoré sa nepodarilo nahrať: {count}",
+      "uploaded": "Nahrané prílohy: {count}"
+    },
     "realtime": {
       "description_changed_by": "Popis bol zmenený. Autor: {name}.",
       "load_latest": "Načítať najnovšiu verziu",
       "someone": "iný používateľ"
+    },
+    "attachment_preview": {
+      "close": "Zavrieť náhľad",
+      "download": "Stiahnuť",
+      "previous": "Predchádzajúca príloha",
+      "next": "Ďalšia príloha",
+      "zoom_in": "Priblížiť",
+      "zoom_out": "Oddialiť",
+      "zoom_fit": "Prispôsobiť oknu",
+      "loading": "Načítava sa náhľad",
+      "not_available": "Náhľad tohto súboru nie je k dispozícii. Stiahnite si ho a pozrite si jeho obsah.",
+      "load_failed": "Súbor sa nepodarilo načítať ({reason})."
     }
   }
 }

@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Přidat přílohy · Jakýkoli typ souboru · max. {size} MB na soubor · až {max} souborů",
+      "description_caption": "Vložit do popisu · Obrázky JPG, PNG, WebP, GIF",
+      "description_images_only": "Popis přijímá pouze obrázky",
+      "description_mixed": "Do popisu budou vloženy pouze obrázky",
+      "drop_here": "Přetáhněte soubory sem",
+      "not_inserted": "Soubory, které nejsou obrázky: {count}. Přetáhněte je do Příloh.",
+      "not_inserted_title": "Nevloženo do popisu",
+      "skipped_over_limit": "Přeskočené soubory: {count} (nejvýše {max} souborů najednou)",
+      "skipped_title": "Některé soubory byly přeskočeny",
+      "skipped_too_large": "Přeskočené soubory: {count} (větší než {size} MB)",
+      "upload_failed": "Soubory, které se nepodařilo nahrát: {count}",
+      "uploaded": "Nahrané přílohy: {count}"
+    },
     "realtime": {
       "description_changed_by": "Popis byl změněn. Autor: {name}.",
       "load_latest": "Načíst nejnovější verzi",
       "someone": "jiný uživatel"
+    },
+    "attachment_preview": {
+      "close": "Zavřít náhled",
+      "download": "Stáhnout",
+      "previous": "Předchozí příloha",
+      "next": "Další příloha",
+      "zoom_in": "Přiblížit",
+      "zoom_out": "Oddálit",
+      "zoom_fit": "Přizpůsobit oknu",
+      "loading": "Načítání náhledu",
+      "not_available": "Náhled tohoto souboru není k dispozici. Stáhněte si ho a zobrazte jeho obsah.",
+      "load_failed": "Soubor se nepodařilo načíst ({reason})."
     }
   }
 }

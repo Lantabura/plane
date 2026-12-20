@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Ek ekle · Her dosya türü · dosya başına en fazla {size} MB · en fazla {max} dosya",
+      "description_caption": "Açıklamaya ekle · Görseller JPG, PNG, WebP, GIF",
+      "description_images_only": "Açıklama yalnızca görsel kabul eder",
+      "description_mixed": "Açıklamaya yalnızca görseller eklenecek",
+      "drop_here": "Dosyaları buraya bırakın",
+      "not_inserted": "{count, plural, one {# dosya görsel değil} other {# dosya görsel değil}}. Bunun yerine Ekler'e bırakın.",
+      "not_inserted_title": "Açıklamaya eklenmedi",
+      "skipped_over_limit": "{count, plural, one {# dosya atlandı} other {# dosya atlandı}}: tek seferde en fazla {max} dosya",
+      "skipped_title": "Bazı dosyalar atlandı",
+      "skipped_too_large": "{count, plural, one {# dosya atlandı} other {# dosya atlandı}}: {size} MB'tan büyük",
+      "upload_failed": "{count, plural, one {# dosya yüklenemedi} other {# dosya yüklenemedi}}",
+      "uploaded": "{count, plural, one {# ek yüklendi} other {# ek yüklendi}}"
+    },
     "realtime": {
       "description_changed_by": "{name} açıklamayı değiştirdi.",
       "load_latest": "En son sürümü yükle",
       "someone": "Biri"
+    },
+    "attachment_preview": {
+      "close": "Önizlemeyi kapat",
+      "download": "İndir",
+      "previous": "Önceki ek",
+      "next": "Sonraki ek",
+      "zoom_in": "Yakınlaştır",
+      "zoom_out": "Uzaklaştır",
+      "zoom_fit": "Pencereye sığdır",
+      "loading": "Önizleme yükleniyor",
+      "not_available": "Bu dosya için önizleme kullanılamıyor. İçeriğini görmek için dosyayı indirin.",
+      "load_failed": "Dosya yüklenemedi ({reason})."
     }
   }
 }

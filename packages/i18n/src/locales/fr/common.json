@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Ajouter des pièces jointes · Tous types de fichiers · max. {size} Mo par fichier · jusqu’à {max} fichiers",
+      "description_caption": "Insérer dans la description · Images JPG, PNG, WebP, GIF",
+      "description_images_only": "La description n’accepte que des images",
+      "description_mixed": "Seules les images seront insérées dans la description",
+      "drop_here": "Déposez les fichiers ici",
+      "not_inserted": "{count, plural, one {# fichier n’est pas une image. Déposez-le} many {# fichiers ne sont pas des images. Déposez-les} other {# fichiers ne sont pas des images. Déposez-les}} plutôt dans Pièces jointes.",
+      "not_inserted_title": "Non inséré dans la description",
+      "skipped_over_limit": "{count, plural, one {# fichier ignoré} many {# fichiers ignorés} other {# fichiers ignorés}} : {max} fichiers maximum par dépôt",
+      "skipped_title": "Certains fichiers ont été ignorés",
+      "skipped_too_large": "{count, plural, one {# fichier ignoré} many {# fichiers ignorés} other {# fichiers ignorés}} : plus de {size} Mo",
+      "upload_failed": "{count, plural, one {# fichier n’a pas pu être envoyé} many {# fichiers n’ont pas pu être envoyés} other {# fichiers n’ont pas pu être envoyés}}",
+      "uploaded": "{count, plural, one {# pièce jointe envoyée} many {# pièces jointes envoyées} other {# pièces jointes envoyées}}"
+    },
     "realtime": {
       "description_changed_by": "{name} a modifié la description.",
       "load_latest": "Charger la dernière version",
       "someone": "Quelqu’un"
+    },
+    "attachment_preview": {
+      "close": "Fermer l’aperçu",
+      "download": "Télécharger",
+      "previous": "Pièce jointe précédente",
+      "next": "Pièce jointe suivante",
+      "zoom_in": "Zoom avant",
+      "zoom_out": "Zoom arrière",
+      "zoom_fit": "Ajuster à la fenêtre",
+      "loading": "Chargement de l’aperçu",
+      "not_available": "L’aperçu n’est pas disponible pour ce fichier. Téléchargez-le pour voir son contenu.",
+      "load_failed": "Le fichier n’a pas pu être chargé ({reason})."
     }
   }
 }

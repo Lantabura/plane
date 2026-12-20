@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Anhänge hinzufügen · Alle Dateitypen · max. {size} MB pro Datei · bis zu {max} Dateien",
+      "description_caption": "In die Beschreibung einfügen · Bilder JPG, PNG, WebP, GIF",
+      "description_images_only": "Die Beschreibung akzeptiert nur Bilder",
+      "description_mixed": "Nur die Bilder werden in die Beschreibung eingefügt",
+      "drop_here": "Dateien hier ablegen",
+      "not_inserted": "{count, plural, one {# Datei ist kein Bild} other {# Dateien sind keine Bilder}}. Lege sie stattdessen bei Anhänge ab.",
+      "not_inserted_title": "Nicht in die Beschreibung eingefügt",
+      "skipped_over_limit": "{count, plural, one {# Datei} other {# Dateien}} übersprungen: bis zu {max} Dateien pro Ablage",
+      "skipped_title": "Einige Dateien wurden übersprungen",
+      "skipped_too_large": "{count, plural, one {# Datei} other {# Dateien}} übersprungen: größer als {size} MB",
+      "upload_failed": "{count, plural, one {# Datei konnte} other {# Dateien konnten}} nicht hochgeladen werden",
+      "uploaded": "{count, plural, one {# Anhang} other {# Anhänge}} hochgeladen"
+    },
     "realtime": {
       "description_changed_by": "{name} hat die Beschreibung geändert.",
       "load_latest": "Neueste Version laden",
       "someone": "Jemand"
+    },
+    "attachment_preview": {
+      "close": "Vorschau schließen",
+      "download": "Herunterladen",
+      "previous": "Vorheriger Anhang",
+      "next": "Nächster Anhang",
+      "zoom_in": "Vergrößern",
+      "zoom_out": "Verkleinern",
+      "zoom_fit": "An Fenster anpassen",
+      "loading": "Vorschau wird geladen",
+      "not_available": "Für diese Datei ist keine Vorschau verfügbar. Lade sie herunter, um den Inhalt anzusehen.",
+      "load_failed": "Die Datei konnte nicht geladen werden ({reason})."
     }
   }
 }

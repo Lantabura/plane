@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Adicionar anexos · Qualquer tipo de arquivo · máx. {size} MB por arquivo · até {max} arquivos",
+      "description_caption": "Inserir na descrição · Imagens JPG, PNG, WebP, GIF",
+      "description_images_only": "A descrição aceita apenas imagens",
+      "description_mixed": "Apenas as imagens serão inseridas na descrição",
+      "drop_here": "Solte os arquivos aqui",
+      "not_inserted": "{count, plural, one {# arquivo não é uma imagem. Solte-o} many {# arquivos não são imagens. Solte-os} other {# arquivos não são imagens. Solte-os}} em Anexos.",
+      "not_inserted_title": "Não inserido na descrição",
+      "skipped_over_limit": "{count, plural, one {# arquivo ignorado} many {# arquivos ignorados} other {# arquivos ignorados}}: até {max} arquivos por vez",
+      "skipped_title": "Alguns arquivos foram ignorados",
+      "skipped_too_large": "{count, plural, one {# arquivo ignorado} many {# arquivos ignorados} other {# arquivos ignorados}}: maior que {size} MB",
+      "upload_failed": "{count, plural, one {Não foi possível enviar # arquivo} many {Não foi possível enviar # arquivos} other {Não foi possível enviar # arquivos}}",
+      "uploaded": "{count, plural, one {# anexo enviado} many {# anexos enviados} other {# anexos enviados}}"
+    },
     "realtime": {
       "description_changed_by": "{name} alterou a descrição.",
       "load_latest": "Carregar a versão mais recente",
       "someone": "Alguém"
+    },
+    "attachment_preview": {
+      "close": "Fechar visualização",
+      "download": "Baixar",
+      "previous": "Anexo anterior",
+      "next": "Próximo anexo",
+      "zoom_in": "Ampliar",
+      "zoom_out": "Reduzir",
+      "zoom_fit": "Ajustar à janela",
+      "loading": "Carregando visualização",
+      "not_available": "A visualização não está disponível para este arquivo. Baixe-o para ver o conteúdo.",
+      "load_failed": "Não foi possível carregar o arquivo ({reason})."
     }
   }
 }

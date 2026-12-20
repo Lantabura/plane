@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "첨부 파일 추가 · 모든 파일 형식 · 파일당 최대 {size}MB · 최대 {max}개 파일",
+      "description_caption": "설명에 삽입 · 이미지 JPG, PNG, WebP, GIF",
+      "description_images_only": "설명에는 이미지만 넣을 수 있습니다",
+      "description_mixed": "설명에는 이미지만 삽입됩니다",
+      "drop_here": "여기에 파일을 놓으세요",
+      "not_inserted": "{count, plural, one {파일 #개는} other {파일 #개는}} 이미지가 아닙니다. 첨부 파일에 놓으세요.",
+      "not_inserted_title": "설명에 삽입되지 않음",
+      "skipped_over_limit": "{count, plural, one {파일 #개를} other {파일 #개를}} 건너뛰었습니다: 한 번에 최대 {max}개",
+      "skipped_title": "일부 파일을 건너뛰었습니다",
+      "skipped_too_large": "{count, plural, one {파일 #개를} other {파일 #개를}} 건너뛰었습니다: {size}MB 초과",
+      "upload_failed": "{count, plural, one {파일 #개를} other {파일 #개를}} 업로드하지 못했습니다",
+      "uploaded": "{count, plural, one {첨부 파일 #개를} other {첨부 파일 #개를}} 업로드했습니다"
+    },
     "realtime": {
       "description_changed_by": "{name}님이 설명을 변경했습니다.",
       "load_latest": "최신 버전 불러오기",
       "someone": "다른 사용자"
+    },
+    "attachment_preview": {
+      "close": "미리보기 닫기",
+      "download": "다운로드",
+      "previous": "이전 첨부 파일",
+      "next": "다음 첨부 파일",
+      "zoom_in": "확대",
+      "zoom_out": "축소",
+      "zoom_fit": "창에 맞추기",
+      "loading": "미리보기 불러오는 중",
+      "not_available": "이 파일은 미리보기를 사용할 수 없습니다. 내용을 보려면 다운로드하세요.",
+      "load_failed": "파일을 불러오지 못했습니다({reason})."
     }
   }
 }

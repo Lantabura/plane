@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "添加附件 · 任意文件类型 · 每个文件最大 {size} MB · 最多 {max} 个文件",
+      "description_caption": "插入到描述 · 图片 JPG、PNG、WebP、GIF",
+      "description_images_only": "描述仅接受图片",
+      "description_mixed": "只有图片会插入到描述中",
+      "drop_here": "将文件拖放到此处",
+      "not_inserted": "{count, plural, one {# 个文件} other {# 个文件}}不是图片。请改为拖放到附件中。",
+      "not_inserted_title": "未插入到描述",
+      "skipped_over_limit": "已跳过 {count, plural, one {# 个文件} other {# 个文件}}：每次最多 {max} 个文件",
+      "skipped_title": "部分文件已跳过",
+      "skipped_too_large": "已跳过 {count, plural, one {# 个文件} other {# 个文件}}：大于 {size} MB",
+      "upload_failed": "{count, plural, one {# 个文件} other {# 个文件}}无法上传",
+      "uploaded": "已上传 {count, plural, one {# 个附件} other {# 个附件}}"
+    },
     "realtime": {
       "description_changed_by": "{name} 更改了描述。",
       "load_latest": "加载最新版本",
       "someone": "有人"
+    },
+    "attachment_preview": {
+      "close": "关闭预览",
+      "download": "下载",
+      "previous": "上一个附件",
+      "next": "下一个附件",
+      "zoom_in": "放大",
+      "zoom_out": "缩小",
+      "zoom_fit": "适应窗口",
+      "loading": "正在加载预览",
+      "not_available": "此文件无法预览。请下载文件以查看其内容。",
+      "load_failed": "无法加载文件（{reason}）。"
     }
   }
 }

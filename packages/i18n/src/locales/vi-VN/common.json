@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Thêm tệp đính kèm · Mọi loại tệp · tối đa {size} MB mỗi tệp · tối đa {max} tệp",
+      "description_caption": "Chèn vào mô tả · Hình ảnh JPG, PNG, WebP, GIF",
+      "description_images_only": "Mô tả chỉ chấp nhận hình ảnh",
+      "description_mixed": "Chỉ hình ảnh sẽ được chèn vào mô tả",
+      "drop_here": "Thả tệp vào đây",
+      "not_inserted": "{count, plural, one {# tệp không phải hình ảnh} other {# tệp không phải hình ảnh}}. Hãy thả vào Tệp đính kèm.",
+      "not_inserted_title": "Chưa chèn vào mô tả",
+      "skipped_over_limit": "{count, plural, one {Đã bỏ qua # tệp} other {Đã bỏ qua # tệp}}: tối đa {max} tệp mỗi lần thả",
+      "skipped_title": "Một số tệp đã bị bỏ qua",
+      "skipped_too_large": "{count, plural, one {Đã bỏ qua # tệp} other {Đã bỏ qua # tệp}}: lớn hơn {size} MB",
+      "upload_failed": "{count, plural, one {Không thể tải lên # tệp} other {Không thể tải lên # tệp}}",
+      "uploaded": "{count, plural, one {Đã tải lên # tệp đính kèm} other {Đã tải lên # tệp đính kèm}}"
+    },
     "realtime": {
       "description_changed_by": "{name} đã thay đổi mô tả.",
       "load_latest": "Tải phiên bản mới nhất",
       "someone": "Một người dùng"
+    },
+    "attachment_preview": {
+      "close": "Đóng xem trước",
+      "download": "Tải xuống",
+      "previous": "Tệp đính kèm trước",
+      "next": "Tệp đính kèm tiếp theo",
+      "zoom_in": "Phóng to",
+      "zoom_out": "Thu nhỏ",
+      "zoom_fit": "Vừa với cửa sổ",
+      "loading": "Đang tải xem trước",
+      "not_available": "Không có bản xem trước cho tệp này. Hãy tải xuống để xem nội dung.",
+      "load_failed": "Không thể tải tệp ({reason})."
     }
   }
 }

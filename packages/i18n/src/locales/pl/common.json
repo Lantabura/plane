@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Dodaj załączniki · Dowolny typ pliku · maks. {size} MB na plik · do {max} plików",
+      "description_caption": "Wstaw do opisu · Obrazy JPG, PNG, WebP, GIF",
+      "description_images_only": "Opis przyjmuje tylko obrazy",
+      "description_mixed": "Do opisu zostaną wstawione tylko obrazy",
+      "drop_here": "Upuść pliki tutaj",
+      "not_inserted": "Pliki, które nie są obrazami: {count}. Upuść je w sekcji Załączniki.",
+      "not_inserted_title": "Nie wstawiono do opisu",
+      "skipped_over_limit": "Pominięte pliki: {count} (maks. {max} plików naraz)",
+      "skipped_title": "Niektóre pliki zostały pominięte",
+      "skipped_too_large": "Pominięte pliki: {count} (większe niż {size} MB)",
+      "upload_failed": "Nie udało się przesłać plików: {count}",
+      "uploaded": "Przesłane załączniki: {count}"
+    },
     "realtime": {
       "description_changed_by": "Opis został zmieniony. Autor: {name}.",
       "load_latest": "Wczytaj najnowszą wersję",
       "someone": "inny użytkownik"
+    },
+    "attachment_preview": {
+      "close": "Zamknij podgląd",
+      "download": "Pobierz",
+      "previous": "Poprzedni załącznik",
+      "next": "Następny załącznik",
+      "zoom_in": "Powiększ",
+      "zoom_out": "Pomniejsz",
+      "zoom_fit": "Dopasuj do okna",
+      "loading": "Wczytywanie podglądu",
+      "not_available": "Podgląd tego pliku jest niedostępny. Pobierz go, aby zobaczyć zawartość.",
+      "load_failed": "Nie udało się wczytać pliku ({reason})."
     }
   }
 }

@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Bijlagen toevoegen · Elk bestandstype · max. {size} MB per bestand · tot {max} bestanden",
+      "description_caption": "Invoegen in de beschrijving · Afbeeldingen JPG, PNG, WebP, GIF",
+      "description_images_only": "De beschrijving accepteert alleen afbeeldingen",
+      "description_mixed": "Alleen de afbeeldingen worden in de beschrijving ingevoegd",
+      "drop_here": "Zet bestanden hier neer",
+      "not_inserted": "{count, plural, one {# bestand is geen afbeelding. Zet het} other {# bestanden zijn geen afbeeldingen. Zet ze}} in plaats daarvan neer bij Bijlagen.",
+      "not_inserted_title": "Niet ingevoegd in de beschrijving",
+      "skipped_over_limit": "{count, plural, one {# bestand} other {# bestanden}} overgeslagen: maximaal {max} bestanden per keer",
+      "skipped_title": "Sommige bestanden zijn overgeslagen",
+      "skipped_too_large": "{count, plural, one {# bestand} other {# bestanden}} overgeslagen: groter dan {size} MB",
+      "upload_failed": "{count, plural, one {# bestand kon} other {# bestanden konden}} niet worden geüpload",
+      "uploaded": "{count, plural, one {# bijlage} other {# bijlagen}} geüpload"
+    },
     "realtime": {
       "description_changed_by": "{name} heeft de beschrijving gewijzigd.",
       "load_latest": "Nieuwste versie laden",
       "someone": "Iemand"
+    },
+    "attachment_preview": {
+      "close": "Voorbeeld sluiten",
+      "download": "Downloaden",
+      "previous": "Vorige bijlage",
+      "next": "Volgende bijlage",
+      "zoom_in": "Inzoomen",
+      "zoom_out": "Uitzoomen",
+      "zoom_fit": "Aanpassen aan venster",
+      "loading": "Voorbeeld laden",
+      "not_available": "Voor dit bestand is geen voorbeeld beschikbaar. Download het om de inhoud te bekijken.",
+      "load_failed": "Het bestand kon niet worden geladen ({reason})."
     }
   }
 }

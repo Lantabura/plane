@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "Añadir archivos adjuntos · Cualquier tipo de archivo · máx. {size} MB por archivo · hasta {max} archivos",
+      "description_caption": "Insertar en la descripción · Imágenes JPG, PNG, WebP, GIF",
+      "description_images_only": "La descripción solo acepta imágenes",
+      "description_mixed": "Solo las imágenes se insertarán en la descripción",
+      "drop_here": "Suelta los archivos aquí",
+      "not_inserted": "{count, plural, one {# archivo no es una imagen. Suéltalo} other {# archivos no son imágenes. Suéltalos}} en Archivos adjuntos.",
+      "not_inserted_title": "No se insertó en la descripción",
+      "skipped_over_limit": "{count, plural, one {# archivo omitido} other {# archivos omitidos}}: hasta {max} archivos por vez",
+      "skipped_title": "Se omitieron algunos archivos",
+      "skipped_too_large": "{count, plural, one {# archivo omitido} other {# archivos omitidos}}: más de {size} MB",
+      "upload_failed": "{count, plural, one {No se pudo subir # archivo} other {No se pudieron subir # archivos}}",
+      "uploaded": "{count, plural, one {# archivo adjunto subido} other {# archivos adjuntos subidos}}"
+    },
     "realtime": {
       "description_changed_by": "{name} cambió la descripción.",
       "load_latest": "Cargar la última versión",
       "someone": "Alguien"
+    },
+    "attachment_preview": {
+      "close": "Cerrar vista previa",
+      "download": "Descargar",
+      "previous": "Archivo adjunto anterior",
+      "next": "Archivo adjunto siguiente",
+      "zoom_in": "Acercar",
+      "zoom_out": "Alejar",
+      "zoom_fit": "Ajustar a la ventana",
+      "loading": "Cargando vista previa",
+      "not_available": "La vista previa no está disponible para este archivo. Descárgalo para ver su contenido.",
+      "load_failed": "No se pudo cargar el archivo ({reason})."
     }
   }
 }

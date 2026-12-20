@@ -908,10 +908,36 @@
     }
   },
   "lantabura": {
+    "drop_zone": {
+      "attachments_caption": "დანართების დამატება · ნებისმიერი ტიპის ფაილი · მაქს. {size} MB თითო ფაილზე · მაქსიმუმ {max} ფაილი",
+      "description_caption": "აღწერაში ჩასმა · სურათები JPG, PNG, WebP, GIF",
+      "description_images_only": "აღწერა მხოლოდ სურათებს იღებს",
+      "description_mixed": "აღწერაში მხოლოდ სურათები ჩაისმება",
+      "drop_here": "ჩააგდეთ ფაილები აქ",
+      "not_inserted": "{count, plural, one {# ფაილი} other {# ფაილი}} არ არის სურათი. ჩააგდეთ დანართებში.",
+      "not_inserted_title": "აღწერაში არ ჩაისვა",
+      "skipped_over_limit": "{count, plural, one {# ფაილი} other {# ფაილი}} გამოტოვებულია: ერთ ჯერზე მაქსიმუმ {max} ფაილი",
+      "skipped_title": "ზოგიერთი ფაილი გამოტოვებულია",
+      "skipped_too_large": "{count, plural, one {# ფაილი} other {# ფაილი}} გამოტოვებულია: {size} MB-ზე დიდია",
+      "upload_failed": "{count, plural, one {# ფაილის} other {# ფაილის}} ატვირთვა ვერ მოხერხდა",
+      "uploaded": "{count, plural, one {# დანართი} other {# დანართი}} აიტვირთა"
+    },
     "realtime": {
       "description_changed_by": "აღწერა შეიცვალა. ავტორი: {name}.",
       "load_latest": "უახლესი ვერსიის ჩატვირთვა",
       "someone": "სხვა მომხმარებელი"
+    },
+    "attachment_preview": {
+      "close": "გადახედვის დახურვა",
+      "download": "ჩამოტვირთვა",
+      "previous": "წინა დანართი",
+      "next": "შემდეგი დანართი",
+      "zoom_in": "გადიდება",
+      "zoom_out": "შემცირება",
+      "zoom_fit": "ფანჯარაზე მორგება",
+      "loading": "გადახედვა იტვირთება",
+      "not_available": "ამ ფაილის გადახედვა მიუწვდომელია. ჩამოტვირთეთ ფაილი მისი შინაარსის სანახავად.",
+      "load_failed": "ფაილის ჩატვირთვა ვერ მოხერხდა ({reason})."
     }
   }
 }
