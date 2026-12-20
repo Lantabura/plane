@@ -24,6 +24,8 @@ import { IssueAttachmentDeleteModal } from "@/components/issues/attachment/delet
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { usePlatformOS } from "@/hooks/use-platform-os";
+// lantabura: preview in a lightbox instead of opening the download
+import { previewOnClick } from "@/lantabura/attachment-preview";
 // types
 import type { TAttachmentHelpers } from "../issue-detail-widgets/attachments/helper";
 
@@ -72,6 +74,8 @@ export const IssueAttachmentsDetail = observer(function IssueAttachmentsDetail(p
           href={fileURL ?? ""}
           target="_blank"
           rel="noopener noreferrer"
+          // lantabura: a plain click opens the lightbox; other clicks keep the link (a download)
+          onClick={previewOnClick({ issueId: attachment.issue_id, attachmentId })}
           className="flex min-w-0 flex-1 items-center gap-3"
         >
           <div className="grid size-7 shrink-0 place-items-center">{fileIcon}</div>

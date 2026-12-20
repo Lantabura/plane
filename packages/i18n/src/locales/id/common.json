@@ -912,6 +912,18 @@
       "description_changed_by": "{name} mengubah deskripsi.",
       "load_latest": "Muat versi terbaru",
       "someone": "Seseorang"
+    },
+    "attachment_preview": {
+      "close": "Tutup pratinjau",
+      "download": "Unduh",
+      "previous": "Lampiran sebelumnya",
+      "next": "Lampiran selanjutnya",
+      "zoom_in": "Perbesar",
+      "zoom_out": "Perkecil",
+      "zoom_fit": "Sesuaikan ke jendela",
+      "loading": "Memuat pratinjau",
+      "not_available": "Pratinjau tidak tersedia untuk file ini. Silakan unduh file untuk melihat isinya.",
+      "load_failed": "File tidak bisa dimuat ({reason})."
     }
   }
 }
