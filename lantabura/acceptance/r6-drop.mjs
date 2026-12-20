@@ -19,6 +19,7 @@ import {
   OUT,
   BROWSER,
   sleep,
+  networkQuiet,
 } from "./lib.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -112,7 +113,7 @@ const settle = async (url) => {
     if (!String(error).includes("NS_ERROR_FAILURE")) throw error;
     await page.waitForLoadState("load").catch(() => {});
   });
-  await page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(page);
   await page.waitForSelector(EDITOR, { timeout: 30000 });
   await sleep(1500);
 };
@@ -183,11 +184,12 @@ async function overlaysOf(where) {
   const before = await attachmentCount();
   await fire(EDITOR, "drop", PDF);
   const toast = await until(() => hasText(/not an image|bukan gambar/), 4000);
+  const [gone, after] = [await noOverlays(), await attachmentCount()];
   record(
     `${where}-A8`,
     `${where}: dropping a non-image on the description shows a toast that points to Attachments`,
-    toast !== null && (await noOverlays()) && (await attachmentCount()) === before,
-    toast === null ? "no toast" : "attachment count unchanged, overlays gone"
+    toast !== null && gone && after === before,
+    `${toast === null ? "no toast" : "toast"}, attachments ${before} -> ${after}, overlays ${gone ? "gone" : JSON.stringify(await bothOverlays())}`
   );
 }
 

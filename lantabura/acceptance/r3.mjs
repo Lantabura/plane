@@ -1,7 +1,19 @@
 /* oxlint-disable eslint/no-await-in-loop -- sequential browser script */
 // R3 (lb.4): sidebar project list, removed member, Your Work, workspace views, estimates, default state,
 // List layout highlight. A changes things through the API, B watches. Ids match CRITERIA.md "R3".
-import { launch, login, api, boardUrl, useProject, isIgnoredConsole, WS, P, BASE, sleep } from "./lib.mjs";
+import {
+  launch,
+  login,
+  api,
+  boardUrl,
+  useProject,
+  isIgnoredConsole,
+  WS,
+  P,
+  BASE,
+  sleep,
+  networkQuiet,
+} from "./lib.mjs";
 
 const ONLY = process.env.ONLY?.split(",");
 const want = (id) => !ONLY || ONLY.some((o) => id.startsWith(o));
@@ -44,8 +56,10 @@ const fmt = (s) => (s === null ? "not within 8 s" : `${s.toFixed(1)} s`);
 const ok = (s) => s !== null && s <= 3.5;
 const fetchedAfter = (t0, re) => () => requests.some((r) => r.t >= t0 && re.test(r.url));
 const settle = async (url) => {
+  // the previous page finishes its requests first (see r5.mjs)
+  await networkQuiet(b.page);
   await b.page.goto(url);
-  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(b.page);
   await sleep(2000);
 };
 const issues = async () => (await api(a.context, "GET", `${base}/v2/issues/?per_page=100`)).results;

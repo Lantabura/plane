@@ -38,6 +38,7 @@ export const launch = (name = BROWSER) => {
 
 export async function login(browser, user) {
   const context = await browser.newContext({ viewport: { width: 1500, height: Number(process.env.VH ?? 900) } });
+  trackRequests(context);
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
   await page.goto(BASE + "/");
@@ -60,6 +61,45 @@ export async function api(context, method, path, data) {
   return text ? JSON.parse(text) : undefined;
 }
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Requests in flight per context, without the realtime event stream; kept by `trackRequests`. */
+const inFlight = new WeakMap();
+const LONG_LIVED = /\/realtime\/events|\/live\//;
+function trackRequests(context) {
+  const open = new Set();
+  inFlight.set(context, open);
+  context.on("request", (r) => {
+    if (!LONG_LIVED.test(r.url())) open.add(r);
+  });
+  const done = (r) => open.delete(r);
+  context.on("requestfinished", done);
+  context.on("requestfailed", done);
+}
+
+/**
+ * Waits until the page has loaded and no request has been in flight for `quietMs`: Playwright's "networkidle"
+ * without the realtime event stream. "networkidle" itself never comes on an app page, because
+ * `/realtime/events` stays open, so every such wait ran out its whole timeout (30 s). Needs a context from
+ * `login`; for another one, finished resources of the page are counted instead.
+ */
+export async function networkQuiet(page, { quietMs = 500, timeout = 15000 } = {}) {
+  await page.waitForLoadState("load").catch(() => {});
+  const open = inFlight.get(page.context());
+  const t0 = Date.now();
+  let last = -1;
+  let since = Date.now();
+  while (Date.now() - t0 < timeout) {
+    // a page in the middle of a navigation has no count (-1): never quiet
+    const count = open
+      ? open.size
+      : await page.evaluate(() => performance.getEntriesByType("resource").length).catch(() => -1);
+    if (count === -1 || (open ? count > 0 : count !== last)) {
+      last = count;
+      since = Date.now();
+    } else if (Date.now() - since >= quietMs) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
 
 // The project id is found once, after the first login. `P` and `boardUrl` are live bindings:
 // importers see the value `useProject` sets.
@@ -90,7 +130,7 @@ export const LIST_DEFAULT = { layout: "list", order_by: "sort_order" };
 export async function openPeekFromList(page, context, name) {
   await setLayout(context, { layout: "list", order_by: "-created_at" });
   await page.goto(`${BASE}/${WS}/projects/${P}/issues/`);
-  await page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(page);
   await page.getByText(name, { exact: true }).first().click({ timeout: 20000 });
 }
 

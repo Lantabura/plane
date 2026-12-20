@@ -1,7 +1,7 @@
 /* oxlint-disable eslint/no-await-in-loop -- sequential browser script */
 // R3 part 2 (lb.5): workspace view display filters, the open project view, Intake, project detail, the Pages
 // list and an open page, Home. A changes things through the API, B watches. Ids match CRITERIA.md "R3 part 2".
-import { launch, login, api, useProject, isIgnoredConsole, WS, P, BASE, sleep } from "./lib.mjs";
+import { launch, login, api, useProject, isIgnoredConsole, WS, P, BASE, sleep, networkQuiet } from "./lib.mjs";
 
 const ONLY = process.env.ONLY?.split(",");
 const want = (id) => !ONLY || ONLY.some((o) => id.startsWith(o));
@@ -23,13 +23,14 @@ const requests = [];
 b.page.on("console", (m) => {
   if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200));
 });
-b.page.on("pageerror", (e) => consoleErrors.push(`pageerror: ${String(e).slice(0, 200)}`));
+b.page.on("pageerror", (e) =>
+  consoleErrors.push(`pageerror at ${new URL(b.page.url()).pathname}: ${String(e).slice(0, 200)}`)
+);
 b.page.on("request", (r) => {
   if (r.method() === "GET") requests.push({ t: Date.now(), url: r.url() });
 });
 
 const hasText = (text) => b.page.evaluate((needle) => document.body.innerText.includes(needle), text);
-const highlighted = () => b.page.evaluate(() => document.querySelectorAll(".lantabura-remote-highlight").length);
 /** polls until pred() is truthy; returns seconds or null */
 const until = async (pred, ms = 8000) => {
   const t0 = Date.now();
@@ -43,12 +44,15 @@ const fmt = (s) => (s === null ? "not within 8 s" : `${s.toFixed(1)} s`);
 const ok = (s) => s !== null && s <= 3.5;
 const fetchedAfter = (t0, re) => () => requests.some((r) => r.t >= t0 && re.test(r.url));
 const settle = async (url) => {
+  // what a remote change made the previous page fetch must end first: a request cut off by the navigation rejects
+  // with `undefined` in upstream's services, an unhandled rejection that Firefox reports as a page error
+  await networkQuiet(b.page);
   // Firefox reports NS_ERROR_FAILURE when the app redirects during the load (work item URLs): the page loads anyway
   await b.page.goto(url).catch(async (error) => {
     if (!String(error).includes("NS_ERROR_FAILURE")) throw error;
     await b.page.waitForLoadState("load").catch(() => {});
   });
-  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(b.page);
   await sleep(2000);
 };
 /** Counts the page reloads of B: a realtime change must never navigate. */
@@ -275,7 +279,7 @@ if (want("7")) {
     );
   const named = await until(async () => (await uuids()) === 0 && (await hasText(x.name)), 6000);
   record("7c", "Home: a peek shows label names, not ids", named !== null, fmt(named));
-  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(b.page);
   await sleep(3000);
 
   // opening a work item from Recents moves it to the top at once, while Home stays open
@@ -286,12 +290,12 @@ if (want("7")) {
     .filter(Boolean);
   const byPosition = async () => {
     const text = await b.page.evaluate(() => document.body.innerText);
-    return shown.filter((n) => text.includes(n)).sort((p, q) => text.indexOf(p) - text.indexOf(q));
+    return shown.filter((n) => text.includes(n)).toSorted((p, q) => text.indexOf(p) - text.indexOf(q));
   };
   const last = (await byPosition()).at(-1);
   await b.page.getByText(last, { exact: true }).first().click();
   // the peek loads fully before it is closed: closing at once aborts its requests (upstream logs them)
-  await b.page.waitForLoadState("networkidle").catch(() => {});
+  await networkQuiet(b.page);
   await sleep(3000);
   await b.page.keyboard.press("Escape");
   const top = await until(async () => (await byPosition())[0] === last, 4000);

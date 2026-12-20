@@ -23,7 +23,8 @@ It starts the projects `plane-accept-chromium` (port `CHROMIUM_PORT`, 8091) and 
 answers, runs `run.sh <browser>` against each at the same time (logs `out/fresh-<browser>.log` and
 `out/<browser>-<script>.log`, screenshots in `out/<browser>/`) and removes both stacks with their volumes.
 `KEEP=1` leaves them running to look at a failure. Each run needs its own empty stack: the scripts leave data
-behind, and two browsers on one database disturb each other's counts.
+behind, and two browsers on one database disturb each other's counts. On the dev laptop the whole run takes about 9 minutes
+(about 2 to start the stacks), against about 40 for both browsers one after the other on one stack.
 
 By hand, against a stack that is already up:
 

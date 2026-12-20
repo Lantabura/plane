@@ -16,6 +16,7 @@ import {
   P,
   BASE,
   sleep,
+  networkQuiet,
 } from "./lib.mjs";
 
 const rnd = Math.random().toString(36).slice(2, 6);
@@ -258,7 +259,7 @@ if (peekOpened) {
 
 // ---- d1-d5: the full work item page ----
 await page.goto(`${BASE}/${WS}/browse/${project.identifier}-${issue.sequence_id}/`);
-await page.waitForLoadState("networkidle").catch(() => {});
+await networkQuiet(page);
 await sleep(1500);
 await checkPage("detail page", "d");
 
