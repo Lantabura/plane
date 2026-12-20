@@ -41,9 +41,10 @@ All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
 1. **`lb.6` = UI/UX feedback round 1** (branch `lantabura/ui-ux-feedback`, cut from `lantabura/v1.5.1-realtime`;
    scope `ui-ux/FEEDBACK-1.md`; compose names `v1.5.1-lb.6`; images built locally, not pushed; acceptance on a
-   fresh local stack passed in Chromium and Firefox, 204 checks, 2026-12-20): drop overlays on the work item
-   description and attachments, up to 10 files per drop, text files can be attached, attachment preview in a
-   lightbox. No server change (no new grants). Waiting for the user's manual test, then RUNBOOK B and C per step.
+   fresh local stack passed in Chromium and Firefox, 2026-12-20): drop overlays on the work item description and
+   attachments, up to 10 files per drop, text files can be attached, attachment preview in a lightbox. No server
+   change (no new grants). The user's first manual test found that real OS drops did not land (fixed, with CDP
+   drag checks in `r6-drop.mjs` section R). Waiting for the rest of the manual test, then RUNBOOK B and C per step.
 2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 

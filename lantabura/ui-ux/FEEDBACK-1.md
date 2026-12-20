@@ -80,6 +80,11 @@ Clicking any attachment opens a modal instead of `window.open` (which downloads,
 - Unit tests (vitest, `apps/web/lantabura/**/*.test.ts`): file classification, captions, the batch rules.
 - Playwright acceptance against the local stack (`lantabura/acceptance/`): drag overlay, multi-file drop,
   preview of an image, a PDF, a text file and an unsupported file; Chromium and Firefox.
+- Synthetic `dispatchEvent` drags are not enough: they run every listener in one task, so the page cannot
+  re-render during the drop. The owner's manual test (a real drag from Folio on Hyprland, 2026-12-20) found two
+  bugs they missed: the drag state reset at the start of the drop removed the attachments stand-in zone before
+  its handler ran, and a capture-phase `preventDefault` on the description made ProseMirror ignore the drop.
+  `r6-drop.mjs` section R now drops through CDP `Input.dispatchDragEvent` (Chromium), which runs like a real drop.
 - `bun run lantabura/checks/{touchpoints,grants,topics,locales}.ts`, `pnpm check`, `pnpm --filter=@plane/i18n
 sync:check` pass.
 - Release `lb.6` per `lantabura/deploy/RUNBOOK.md`; every push and every server step waits for the owner's OK.
