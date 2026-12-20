@@ -47,8 +47,9 @@ TO=v1.5.1-lb.$N; FROM=v1.5.1-lb.$M
    (`org.opencontainers.image.revision`).
 4. **Test those images on the local stack** ([`lantabura/local/README.md`](../local/README.md)), with
    `WEB_IMAGE`, `PROXY_IMAGE` and `REALTIME_IMAGE` set to the `$TO` tags, then the acceptance scripts in both
-   browsers: `cd lantabura/acceptance && BASE_URL=... ./run.sh both` (it checks the browsers first, see its
-   README). Then the manual rows of `lantabura/acceptance/CRITERIA.md` that the release touches. A `FAIL` that a
+   browsers, each on its own fresh stack and in parallel: `lantabura/acceptance/fresh-run.sh` with those three
+   variables set (it starts the stacks, waits for the seed, runs `run.sh` per browser and removes the stacks; see
+   its README). Then the manual rows of `lantabura/acceptance/CRITERIA.md` that the release touches. A `FAIL` that a
    single repeat does not clear stops the release.
 5. **Schema check.** If `apps/realtime/sql/grants.sql` changed since the last release
    (`git diff v1.5.1-lb.$M -- apps/realtime/sql/grants.sql`), the server needs step B.2.

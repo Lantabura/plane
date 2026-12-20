@@ -11,12 +11,28 @@ is the public seed password `LocalOnly-123!`; never point `BASE_URL` at a real s
 
 ## Run
 
+The usual way, for a release or an upgrade: one fresh stack per browser, both browsers in parallel.
+
+```bash
+export WEB_IMAGE=ghcr.io/lantabura/plane-web:<tag> PROXY_IMAGE=ghcr.io/lantabura/plane-proxy:<tag> REALTIME_IMAGE=ghcr.io/lantabura/plane-realtime:<tag>
+lantabura/acceptance/fresh-run.sh            # or: fresh-run.sh firefox
+```
+
+It starts the projects `plane-accept-chromium` (port `CHROMIUM_PORT`, 8091) and `plane-accept-firefox`
+(`FIREFOX_PORT`, 8092) with empty databases, waits until the seed container has exited with 0 and realtime
+answers, runs `run.sh <browser>` against each at the same time (logs `out/fresh-<browser>.log` and
+`out/<browser>-<script>.log`, screenshots in `out/<browser>/`) and removes both stacks with their volumes.
+`KEEP=1` leaves them running to look at a failure. Each run needs its own empty stack: the scripts leave data
+behind, and two browsers on one database disturb each other's counts.
+
+By hand, against a stack that is already up:
+
 ```bash
 # 1. the stack of the version to test (see lantabura/local/README.md; here with other ports and images)
 dc() { docker compose -p plane-lb-test -f lantabura/local/docker-compose.yml "$@"; }
 export LB_PORT=8091 LB_URL=http://localhost:8091
 export WEB_IMAGE=ghcr.io/lantabura/plane-web:<tag> PROXY_IMAGE=ghcr.io/lantabura/plane-proxy:<tag> REALTIME_IMAGE=ghcr.io/lantabura/plane-realtime:<tag>
-dc up -d && dc logs -f seed             # wait for the line "Log in with a@example.com ..."
+dc up -d && docker wait "$(dc ps -aq seed)"   # 0 when the seed is done
 
 # 2. the scripts (Node >= 18)
 cd lantabura/acceptance
@@ -39,6 +55,7 @@ when any check failed.
 | `r3.mjs`       | R3 part 1 (`lb.4`): sidebar, removed member, Your Work, workspace views, estimates, default state, List highlight.             |
 | `repro.mjs`    | The original R2 bug (a card moved into a state B has never seen): before/after screenshots. Evidence, not part of `run.sh`.    |
 | `load.mjs`     | Page load only: counts page errors on B. Handy to compare two images.                                                          |
+| `fresh-run.sh` | Fresh stack per browser, both browsers in parallel, stacks removed at the end (see Run).                                       |
 | `browsers.mjs` | Pre-flight: Playwright can start each browser. No stack needed; `run.sh` runs it first.                                        |
 | `debug/`       | One-off investigation scripts used while building R2 (`dbg*`, `probe*`). Not acceptance; kept as examples.                     |
 

@@ -88,9 +88,11 @@ dump never goes into git, an image or a log.
 ## 4. Acceptance
 
 ```bash
-cd lantabura/acceptance && npm ci
-BASE_URL=http://localhost:8091 ./run.sh both        # Chromium and Firefox: rid.mjs, smoke.mjs, r2.mjs
+WEB_IMAGE=... PROXY_IMAGE=... REALTIME_IMAGE=... lantabura/acceptance/fresh-run.sh   # both browsers, all scripts
 ```
+
+It starts one fresh stack per browser (ports 8091 and 8092), runs Chromium and Firefox in parallel and removes the
+stacks (`KEEP=1` keeps them). On a stack that is already up: `BASE_URL=http://localhost:8091 ./run.sh both`.
 
 `lantabura/acceptance/README.md` has the details (browsers, flags, noise filters). Every `FAIL` is a stop, after
 one repeat of that script to rule out a flake (run it alone: `BROWSER=firefox BASE_URL=... node smoke.mjs`, or one
