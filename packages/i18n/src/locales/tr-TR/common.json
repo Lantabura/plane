@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Ek ekle · Her dosya türü · dosya başına en fazla {size} MB · en fazla {max} dosya",
+      "attachments_caption": "Ek ekle · Belgeler, görseller, ses, video, arşivler · dosya başına en fazla {size} MB · en fazla {max} dosya",
       "description_caption": "Açıklamaya ekle · Görseller JPG, PNG, WebP, GIF",
       "description_images_only": "Açıklama yalnızca görsel kabul eder",
       "description_mixed": "Açıklamaya yalnızca görseller eklenecek",

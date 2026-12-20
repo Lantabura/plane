@@ -20,7 +20,8 @@ Two drop targets exist in the panel: the description editor (red box) and the at
 - Description caption: "Insert into the description · Images JPG, PNG, WebP, GIF" (the editor accepts only
   `ACCEPTED_IMAGE_MIME_TYPES` from `packages/editor/src/constants/config.ts`; any other file is ignored today
   without a message, see `packages/editor/src/plugins/drop.ts`).
-- Attachments caption: "Add attachments · Any file type · max X MB per file · up to 10 files" (X from
+- Attachments caption: "Add attachments · Documents, images, audio, video, archives · max X MB per file · up to 10
+  files" (decided 2026-12-20 instead of "Any file type": the API accepts only its `ATTACHMENT_MIME_TYPES`) (X from
   `useFileSize().maxFileSize`, the instance `FILE_SIZE_LIMIT`).
 - Dragging a non-image over the description turns its overlay into a warning ("The description accepts images
   only"). If dropped anyway, a toast suggests dropping it on Attachments. No automatic redirect.
@@ -35,6 +36,15 @@ Two drop targets exist in the panel: the description editor (red box) and the at
 - The paperclip button in the work item toolbar (`issue-detail-widgets/attachments/quick-action-button.tsx`)
   also accepts several files.
 - The activity list is refreshed once after the batch.
+
+## B2. Text files upload (added 2026-12-20)
+
+Upstream v1.5.1 names an upload's type from its first bytes only (`packages/services/src/file/helper.ts`), so a
+TXT, CSV, MD, JSON or SQL file got an empty type and the API refused it: text files could not be attached at all.
+A file without a signature now gets its type from a short list of text types (the browser's type, else the
+extension: `packages/services/src/file/lantabura/text-type.ts`). The API still checks its allowlist. It applies to
+every upload of the web app (attachments, editor assets, covers); the server refuses text types where only images
+are allowed, as before.
 
 ## C. Attachment preview (modal lightbox)
 

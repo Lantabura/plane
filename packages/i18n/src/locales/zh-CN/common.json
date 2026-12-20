@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "添加附件 · 任意文件类型 · 每个文件最大 {size} MB · 最多 {max} 个文件",
+      "attachments_caption": "添加附件 · 文档、图片、音频、视频、压缩包 · 每个文件最大 {size} MB · 最多 {max} 个文件",
       "description_caption": "插入到描述 · 图片 JPG、PNG、WebP、GIF",
       "description_images_only": "描述仅接受图片",
       "description_mixed": "只有图片会插入到描述中",

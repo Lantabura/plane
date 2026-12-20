@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Thêm tệp đính kèm · Mọi loại tệp · tối đa {size} MB mỗi tệp · tối đa {max} tệp",
+      "attachments_caption": "Thêm tệp đính kèm · Tài liệu, hình ảnh, âm thanh, video, tệp nén · tối đa {size} MB mỗi tệp · tối đa {max} tệp",
       "description_caption": "Chèn vào mô tả · Hình ảnh JPG, PNG, WebP, GIF",
       "description_images_only": "Mô tả chỉ chấp nhận hình ảnh",
       "description_mixed": "Chỉ hình ảnh sẽ được chèn vào mô tả",

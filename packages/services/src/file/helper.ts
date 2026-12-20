@@ -9,6 +9,8 @@ import { fileTypeFromBuffer } from "file-type";
 // plane imports
 import type { TFileMetaDataLite, TFileSignedURLResponse } from "@plane/types";
 import { DANGEROUS_EXTENSIONS } from "@plane/constants";
+// lantabura: text files have no signature; name their type so the API takes them
+import { getTextFallbackType } from "./lantabura/text-type";
 
 /**
  * @description Filename validation - checks for double extensions and dangerous patterns
@@ -104,7 +106,7 @@ const validateAndDetectFileType = async (file: File): Promise<string> => {
   }
 
   // fallback for unknown files
-  return "";
+  return getTextFallbackType(file); // lantabura: was "", which made the API refuse every text file
 };
 
 /**

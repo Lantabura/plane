@@ -227,6 +227,22 @@ await overlaysOf("page");
 }
 
 {
+  // B5: text files have no signature; the fork names their type, so they upload (upstream refused them)
+  const files = [file("notes.txt", "text/plain", 64), file("data.csv", "text/csv", 64)];
+  await dragInto(EDITOR, files);
+  await until(async () => (await overlay("attachments")) !== null, 3000);
+  await fire(OVERLAY("attachments"), "dragover", files);
+  await fire(OVERLAY("attachments"), "drop", files);
+  const done = await until(async () => (await attachmentCount()) === 17, 30000);
+  record(
+    "B5",
+    "a .txt and a .csv dropped on Attachments upload",
+    done !== null,
+    `${await attachmentCount()} attachments (expected 17)`
+  );
+}
+
+{
   // the paperclip of the toolbar takes several files
   const multiple = await page.evaluate(() => {
     const inputs = [...document.querySelectorAll('input[type="file"]')];

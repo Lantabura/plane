@@ -53,6 +53,7 @@ On a new machine (Linux x86_64; the images are `linux/amd64`):
 - Playwright browsers for `lantabura/acceptance`: `cd lantabura/acceptance && npm ci && node browsers.mjs`; when one
   is missing, `npx playwright@1.56.1 install chromium firefox` (always this version).
 - `pnpm install`, then the tests: `bun test` in `apps/realtime`, `pnpm --filter=web test`,
+  `pnpm --filter=@plane/services exec vitest run src/file/lantabura`,
   `bun test lantabura/checks`. CI runs the same (`.github/workflows/lantabura-tests.yml`) on every push to
   `lantabura/**`; it reports but does not block a merge.
 - Access to GitHub, GHCR and the server: [`lantabura/STATUS.md`](lantabura/STATUS.md), "Access a maintainer needs".

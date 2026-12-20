@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Přidat přílohy · Jakýkoli typ souboru · max. {size} MB na soubor · až {max} souborů",
+      "attachments_caption": "Přidat přílohy · Dokumenty, obrázky, zvuk, video, archivy · max. {size} MB na soubor · až {max} souborů",
       "description_caption": "Vložit do popisu · Obrázky JPG, PNG, WebP, GIF",
       "description_images_only": "Popis přijímá pouze obrázky",
       "description_mixed": "Do popisu budou vloženy pouze obrázky",

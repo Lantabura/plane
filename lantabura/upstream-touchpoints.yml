@@ -22,6 +22,7 @@
 fork_owned:
   - apps/realtime/
   - apps/web/lantabura/
+  - packages/services/src/file/lantabura/
   - lantabura/
   - LANTABURA.md
   - .github/workflows/lantabura-tests.yml
@@ -311,6 +312,18 @@ touchpoints:
     assumes:
       - "`IssueAttachmentItemList` keeps its props (`workspaceSlug`, `projectId`, `issueId`, `issueServiceType`) and uses react-dropzone `useDropzone` with `onDrop`, `maxSize`, `multiple`"
     verify: "Acceptance r6-drop `B4`: every file input of the work item page has `multiple`."
+
+  - file: packages/services/src/file/helper.ts
+    markers: 2
+    feature: UX
+    purpose: >-
+      A file whose first bytes match no signature gets its type from `getTextFallbackType`
+      (packages/services/src/file/lantabura/text-type.ts) instead of "", so TXT, CSV, MD, JSON, SQL and XML files
+      can be uploaded; the API still checks its ATTACHMENT_MIME_TYPES.
+    assumes:
+      - "`validateAndDetectFileType` returns the `file-type` signature type, else a fallback (upstream: `\"\"`)"
+      - "`getFileMetaDataForUpload` sends that type as `type` to the API"
+    verify: "`pnpm --filter=@plane/services test` (`text-type.test.ts`); acceptance r6-drop `B5` (a .txt and a .csv drop upload)."
 
   - file: apps/web/components/issues/issue-detail-widgets/root.tsx
     markers: 2

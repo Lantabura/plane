@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "添付ファイルを追加 · すべてのファイル形式 · 1 ファイルあたり最大 {size} MB · 最大 {max} ファイル",
+      "attachments_caption": "添付ファイルを追加 · ドキュメント、画像、音声、動画、アーカイブ · 1 ファイルあたり最大 {size} MB · 最大 {max} ファイル",
       "description_caption": "説明に挿入 · 画像 JPG、PNG、WebP、GIF",
       "description_images_only": "説明には画像のみ挿入できます",
       "description_mixed": "説明には画像のみが挿入されます",

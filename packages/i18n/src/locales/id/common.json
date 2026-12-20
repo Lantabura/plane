@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Tambahkan lampiran · Semua jenis file · maks. {size} MB per file · hingga {max} file",
+      "attachments_caption": "Tambahkan lampiran · Dokumen, gambar, audio, video, arsip · maks. {size} MB per file · hingga {max} file",
       "description_caption": "Sisipkan ke deskripsi · Gambar JPG, PNG, WebP, GIF",
       "description_images_only": "Deskripsi hanya menerima gambar",
       "description_mixed": "Hanya gambar yang akan disisipkan ke deskripsi",

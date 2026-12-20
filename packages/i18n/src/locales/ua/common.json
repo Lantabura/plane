@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Додати вкладення · Будь-який тип файлу · до {size} МБ на файл · не більше {max} файлів",
+      "attachments_caption": "Додати вкладення · Документи, зображення, аудіо, відео, архіви · до {size} МБ на файл · не більше {max} файлів",
       "description_caption": "Вставити в опис · Зображення JPG, PNG, WebP, GIF",
       "description_images_only": "В опис можна вставляти лише зображення",
       "description_mixed": "В опис буде вставлено лише зображення",

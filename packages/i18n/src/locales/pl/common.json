@@ -909,7 +909,7 @@
   },
   "lantabura": {
     "drop_zone": {
-      "attachments_caption": "Dodaj załączniki · Dowolny typ pliku · maks. {size} MB na plik · do {max} plików",
+      "attachments_caption": "Dodaj załączniki · Dokumenty, obrazy, audio, wideo, archiwa · maks. {size} MB na plik · do {max} plików",
       "description_caption": "Wstaw do opisu · Obrazy JPG, PNG, WebP, GIF",
       "description_images_only": "Opis przyjmuje tylko obrazy",
       "description_mixed": "Do opisu zostaną wstawione tylko obrazy",
