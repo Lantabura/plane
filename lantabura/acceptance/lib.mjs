@@ -29,7 +29,9 @@ const chromiumPath = () =>
   ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find((p) => existsSync(p));
 
 export const launch = (name = BROWSER) => {
-  if (name === "firefox") return firefox.launch({ headless: true });
+  // Playwright's Firefox ships with its PDF viewer off (`pdfjs.disabled`), so a PDF shown in a frame downloads;
+  // a user's Firefox has it on (r6-preview)
+  if (name === "firefox") return firefox.launch({ headless: true, firefoxUserPrefs: { "pdfjs.disabled": false } });
   if (name !== "chromium") throw new Error(`BROWSER must be chromium or firefox, got ${name}`);
   return chromium.launch({ executablePath: chromiumPath(), headless: true, args: ["--no-sandbox"] });
 };

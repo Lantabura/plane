@@ -169,7 +169,7 @@ const checkPage = async (where, prefix) => {
     `${prefix}5`,
     `${where}: no download started by a click on a row`,
     downloads.length === before,
-    `${downloads.length - before} downloads`
+    `${downloads.length - before} downloads ${downloads.slice(before).join(", ")}`
   );
 };
 
@@ -224,13 +224,14 @@ if (peekOpened) {
   // p8: the toolbar Download is a real download; "Open in new tab" is a link to the file
   const [download] = await Promise.all([
     page.waitForEvent("download", { timeout: 15000 }).catch(() => null),
+    // the Button renders an <a download> with role="button"
     dialog()
-      .getByRole("link", { name: /^(Download|Unduh)$/ })
+      .getByRole("button", { name: /^(Download|Unduh)$/ })
       .click(),
   ]);
   const current = await titleOf();
   const newTab = await dialog()
-    .getByRole("link", { name: /Open in new tab|Buka di tab baru/ })
+    .getByRole("button", { name: /Open in new tab|Buka di tab baru/ })
     .getAttribute("target");
   record(
     "p8",
