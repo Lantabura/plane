@@ -55,21 +55,31 @@ const overlay = (target) =>
 const bothOverlays = async () => [await overlay("description"), await overlay("attachments")];
 const noOverlays = async () => (await bothOverlays()).every((o) => o === null);
 
-/** Files of the synthetic drag: `{ name, type, size }`; the content is zeros. */
-const file = (name, type = "text/plain", size = 16) => ({ name, type, size });
-const many = (count, prefix = "f") => Array.from({ length: count }, (_, i) => file(`${prefix}${i + 1}.txt`));
+/**
+ * Files of the synthetic drag: `{ name, type, size, png }`. Upstream detects the type of an upload from the file's
+ * first bytes only (`packages/services/src/file/helper.ts`), so a file that must upload carries a real 1x1 PNG;
+ * the others are zeros.
+ */
+const file = (name, type = "text/plain", size = 16) => ({ name, type, size, png: false });
+const png = (name) => ({ name, type: "image/png", size: 0, png: true });
+const many = (count, prefix = "f") => Array.from({ length: count }, (_, i) => png(`${prefix}${i + 1}.png`));
+const PNG_1X1 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 
 /** Dispatches one drag event of type `type` on the first element matching `selector`, carrying `files`. */
 const fire = (selector, type, files = []) =>
   page.evaluate(
-    ({ selector, type, files }) => {
+    ({ selector, type, files, pngBase64 }) => {
       const el = document.querySelector(selector);
       if (!el) throw new Error(`no element for ${selector}`);
+      const pngBytes = Uint8Array.from(atob(pngBase64), (c) => c.charCodeAt(0));
       const dataTransfer = new DataTransfer();
-      for (const f of files) dataTransfer.items.add(new File([new Uint8Array(f.size)], f.name, { type: f.type }));
+      for (const f of files) {
+        const bytes = f.png ? pngBytes : new Uint8Array(f.size);
+        dataTransfer.items.add(new File([bytes], f.name, { type: f.type }));
+      }
       el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
     },
-    { selector, type, files }
+    { selector, type, files, pngBase64: PNG_1X1 }
   );
 const EDITOR = ".ProseMirror";
 /** A file enters over the editor, as the OS drag does: dragenter, then dragover. */
@@ -177,12 +187,12 @@ await overlaysOf("page");
   record("B1", "a drop of 3 files uploads 3 attachments", done !== null, `${await attachmentCount()} attachments`);
   await until(() => hasText(/3 attachments uploaded|3 lampiran berhasil diunggah/), 5000);
   // the section lists them (the work item has attachments now)
-  const rows = await until(async () => (await hasText(/f1\.txt/)) && (await hasText(/f3\.txt/)), 8000);
+  const rows = await until(async () => (await hasText(/f1\.png/)) && (await hasText(/f3\.png/)), 8000);
   record("B1b", "the three files show in the Attachments section", rows !== null);
 }
 
 {
-  const files = [file("ok1.txt"), file("big.bin", "application/octet-stream", limit + 1), file("ok2.txt")];
+  const files = [png("ok1.png"), file("big.bin", "application/octet-stream", limit + 1), png("ok2.png")];
   await dragInto(EDITOR, files);
   await until(async () => (await overlay("attachments")) !== null, 3000);
   await fire(OVERLAY("attachments"), "dragover", files);
@@ -232,7 +242,20 @@ await overlaysOf("page");
 
 // ---- A again in the peek ----
 {
-  await settle(`${BASE}/${WS}/projects/${P}/issues/?peekId=${issue.id}`);
+  // `?peekId=` does not open a peek in v1.5.1: click the work item in the list, scrolling to it (the list renders
+  // only the rows in view)
+  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await sleep(1500);
+  const title = page.getByText(issue.name, { exact: true });
+  await page.mouse.move(700, 500);
+  for (let i = 0; i < 60 && (await title.count()) === 0; i++) {
+    await page.mouse.wheel(0, 800);
+    await sleep(250);
+  }
+  await title.first().click();
+  await page.waitForSelector(EDITOR, { timeout: 30000 });
+  await sleep(1500);
   await overlaysOf("peek");
   await page.keyboard.press("Escape");
 }

@@ -300,6 +300,18 @@ touchpoints:
       - "`IssueAttachmentItemList` (attachment/attachment-item-list.tsx) keeps its props; the wrapper in apps/web/lantabura/drop-zone/attachment-item-list.tsx takes the same ones"
     verify: "Acceptance r6-drop: a drop of three files on the Attachments section uploads three attachments."
 
+  - file: apps/web/components/issues/attachment/attachment-item-list.tsx
+    markers: 6
+    feature: UX
+    purpose: >-
+      The list's own picker (a click on the section) takes several files and hands them to the batch uploader;
+      two `oxlint-disable-next-line` silence upstream's own warnings, which the pre-commit hook denies. Drops never
+      reach this dropzone: the wrapper apps/web/lantabura/drop-zone/attachment-item-list.tsx renders the list inside
+      the fork's drop target, whose capture handlers take file drags first.
+    assumes:
+      - "`IssueAttachmentItemList` keeps its props (`workspaceSlug`, `projectId`, `issueId`, `issueServiceType`) and uses react-dropzone `useDropzone` with `onDrop`, `maxSize`, `multiple`"
+    verify: "Acceptance r6-drop `B4`: every file input of the work item page has `multiple`."
+
   - file: apps/web/components/issues/issue-detail-widgets/root.tsx
     markers: 2
     feature: UX
@@ -568,12 +580,6 @@ dependencies:
     used_by: apps/web/lantabura/drop-zone/description-input.tsx
     symbols: [DescriptionInput, disabled]
     purpose: The wrapper renders it with the same props (`ComponentProps`).
-
-  - file: apps/web/components/issues/attachment/attachment-item-list.tsx
-    feature: UX
-    used_by: apps/web/lantabura/drop-zone/attachment-item-list.tsx
-    symbols: [IssueAttachmentItemList, useDropzone]
-    purpose: The wrapper renders it inside the drop target. It relies on the upstream dropzone being react-dropzone, whose drag handlers the wrapper's capture handlers pre-empt for file drags.
 
   - file: apps/web/hooks/use-file-size.ts
     feature: UX

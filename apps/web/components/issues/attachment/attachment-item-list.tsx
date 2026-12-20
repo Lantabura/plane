@@ -17,6 +17,8 @@ import { EIssueServiceType } from "@plane/types";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // plane web hooks
 import { useFileSize } from "@/hooks/use-file-size";
+// lantabura: several files per pick
+import { useAttachmentBatchUpload } from "@/lantabura/drop-zone/use-batch-upload";
 // types
 import type { TAttachmentHelpers } from "../issue-detail-widgets/attachments/helper";
 // components
@@ -100,18 +102,26 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
       });
       return;
     },
+    // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps -- lantabura: upstream's own warning; the pre-commit hook denies warnings in any file it commits
     [createAttachment, maxFileSize, workspaceSlug, handleFetchPropertyActivities]
   );
 
+  // lantabura: the picker of the list takes several files too (drops are taken by the fork's drop target)
+  const { uploadFiles } = useAttachmentBatchUpload({ workspaceSlug, projectId, issueId, issueServiceType });
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
+    // lantabura: every picked file goes to the batch uploader; `onDrop` above stays as the fallback
+    onDrop: (accepted, rejected) =>
+      accepted.length + rejected.length > 0
+        ? uploadFiles([...accepted, ...rejected.map((r) => r.file)])
+        : onDrop(accepted, rejected),
     maxSize: maxFileSize,
-    multiple: false,
+    multiple: true, // lantabura: several files
     disabled: isUploading || disabled,
   });
 
   return (
     <>
+      {/* oxlint-disable-next-line eslint/no-shadow -- lantabura: upstream's own warning (see above) */}
       {uploadStatus?.map((uploadStatus) => (
         <IssueAttachmentsUploadItem key={uploadStatus.id} uploadStatus={uploadStatus} />
       ))}

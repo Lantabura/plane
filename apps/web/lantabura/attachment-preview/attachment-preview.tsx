@@ -31,16 +31,19 @@ import { closeAttachmentPreview, getPreviewTarget, openAttachmentPreview, subscr
 const OWN_ARROW_KEYS_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT", "VIDEO", "AUDIO"]);
 
 type TAttachmentWithType = { attributes: { name: string; size: number; type?: string } };
+type TAttachmentWithIssue = { issue?: string };
 
 const PreviewDialog = observer(function PreviewDialog({ target }: { target: TPreviewTarget }) {
   const { t } = useTranslation();
-  const { issueId, attachmentId, serviceType } = target;
+  const { attachmentId, serviceType } = target;
   const {
     attachment: { getAttachmentById, getAttachmentsByIssueId },
   } = useIssueDetail(serviceType);
   // derived values
   const attachment = getAttachmentById(attachmentId);
-  const attachmentIds = getAttachmentsByIssueId(issueId) ?? [];
+  // The API sends the work item id as `issue`; `issue_id` of TIssueAttachment is empty at runtime (v1.5.1).
+  const issueId = (attachment as TAttachmentWithIssue | undefined)?.issue ?? attachment?.issue_id ?? target.issueId;
+  const attachmentIds = (issueId && getAttachmentsByIssueId(issueId)) || [];
   const index = attachmentIds.indexOf(attachmentId);
   const total = attachmentIds.length;
 

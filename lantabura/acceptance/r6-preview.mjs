@@ -166,7 +166,14 @@ await page.goto(boardUrl);
 await page.waitForLoadState("networkidle").catch(() => {});
 let peekOpened = true;
 try {
-  await page.getByText(issue.name, { exact: true }).first().click({ timeout: 20000 });
+  // the list renders only the rows in view: scroll to the new work item
+  const title = page.getByText(issue.name, { exact: true });
+  await page.mouse.move(700, 500);
+  for (let i = 0; i < 60 && (await title.count()) === 0; i++) {
+    await page.mouse.wheel(0, 800);
+    await sleep(250);
+  }
+  await title.first().click({ timeout: 20000 });
   await row(files[0]).waitFor({ timeout: 20000 });
 } catch {
   peekOpened = false;

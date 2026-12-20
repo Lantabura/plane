@@ -67,7 +67,11 @@ function leave(event: DragEvent) {
 }
 
 const onKeyDown = (event: KeyboardEvent) => {
-  if (event.key === "Escape" && state.active) reset();
+  if (event.key !== "Escape" || !state.active) return;
+  // the Esc only cancels the drag: the peek view behind (it closes on Esc) must not see it
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  reset();
 };
 
 const onDragStart = () => {
