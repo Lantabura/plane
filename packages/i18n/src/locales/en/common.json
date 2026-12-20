@@ -912,6 +912,18 @@
       "description_changed_by": "{name} changed the description.",
       "load_latest": "Load latest",
       "someone": "Someone"
+    },
+    "attachment_preview": {
+      "close": "Close preview",
+      "download": "Download",
+      "previous": "Previous attachment",
+      "next": "Next attachment",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "zoom_fit": "Fit to window",
+      "loading": "Loading preview",
+      "not_available": "Preview isn't available for this file. Download it to view its contents.",
+      "load_failed": "The file couldn't be loaded ({reason})."
     }
   }
 }

@@ -288,6 +288,29 @@ touchpoints:
       - "AGENTS.md exists at the repo root and is read by coding agents"
     verify: "The section `Lantabura fork` is still present after the merge."
 
+  # ---------------------------------------------------------------- UI/UX feedback: attachment preview (lb.6)
+  - file: apps/web/components/issues/attachment/attachment-list-item.tsx
+    markers: 3
+    feature: infra
+    purpose: >-
+      A click on an attachment row opens the lightbox (`openAttachmentPreview`) instead of `window.open`, which
+      saved the file; the row's "⋯" menu gets a Download entry.
+    assumes:
+      - "`IssueAttachmentsListItem` has `attachmentId`, `issueServiceType` and `attachment.issue_id` in scope, and the row is a <button> whose onClick holds the open call"
+      - "`MenuContent` of propel's Menu holds the row's menu items (the Download item is its first child)"
+      - "the API answers the attachment URL with a redirect and `Content-Disposition: attachment` (apps/api/plane/app/views/issue/attachment.py), which is why the click cannot just open it"
+    verify: >-
+      Acceptance r6-preview.mjs: a click on a PNG, PDF, text and ZIP row shows the lightbox and starts no download.
+
+  - file: apps/web/components/issues/attachment/attachment-detail.tsx
+    markers: 2
+    feature: infra
+    purpose: A click on an attachment card of the full work item page opens the lightbox; modified clicks keep the link (a download).
+    assumes:
+      - "`IssueAttachmentsDetail` renders the card's name as a next/link `<Link href={fileURL}>` with `attachment.issue_id` and `attachmentId` in scope"
+      - "the attachment widgets use the work item detail store (`useIssueDetail()` without a service type)"
+    verify: "Acceptance r6-preview.mjs d1-d5 (the full work item page)."
+
 # Upstream files and symbols the fork's code READS. No edit, no marker.
 dependencies:
   - file: apps/web/store/root.store.ts
@@ -458,3 +481,34 @@ dependencies:
     used_by: apps/web/lantabura/realtime/page-lists.ts
     symbols: [viewMap, fetchedMap]
     purpose: Project view list, refetched on `view` events with a project.
+
+  # ---------------------------------------------------------------- UI/UX feedback: attachment preview (lb.6)
+  - file: apps/web/hooks/store/use-issue-detail.ts
+    feature: infra
+    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    symbols: [useIssueDetail]
+    purpose: The lightbox reads the work item's attachment ids and the attachment through the detail store of the work item or epic.
+
+  - file: apps/web/store/issue/issue-details/attachment.store.ts
+    feature: infra
+    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    symbols: [getAttachmentById, getAttachmentsByIssueId]
+    purpose: Previous/next walk through `getAttachmentsByIssueId`; a deleted attachment (undefined in `getAttachmentById`) closes the lightbox.
+
+  - file: apps/web/components/icons/attachment/attachment-icon.tsx
+    feature: infra
+    used_by: apps/web/lantabura/attachment-preview/preview-body.tsx
+    symbols: [getFileIcon]
+    purpose: The file-type icon of the "preview not available" panel (imported through `@/components/icons`).
+
+  - file: packages/utils/src/attachment.ts
+    feature: infra
+    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    symbols: [getFileExtension, convertBytesToSize]
+    purpose: File extension and size label in the toolbar and the unavailable panel.
+
+  - file: packages/utils/src/file.ts
+    feature: infra
+    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    symbols: [getFileURL]
+    purpose: The URL of an attachment (API base plus `asset_url`) that the lightbox fetches or links to.

@@ -25,6 +25,8 @@ import { getFileIcon } from "@/components/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { usePlatformOS } from "@/hooks/use-platform-os";
+// lantabura: preview in a lightbox instead of opening the download
+import { AttachmentDownloadMenuItem, openAttachmentPreview } from "@/lantabura/attachment-preview";
 
 type TIssueAttachmentsListItem = {
   attachmentId: string;
@@ -60,7 +62,8 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          window.open(fileURL, "_blank");
+          // lantabura: the API answers the URL with a download header, so window.open saved the file
+          openAttachmentPreview({ issueId: attachment.issue_id, attachmentId, serviceType: issueServiceType });
         }}
       >
         <div className="group flex h-11 items-center justify-between gap-3 pr-2 pl-3 hover:bg-surface-2">
@@ -116,6 +119,8 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
                   }
                 />
                 <MenuContent side="bottom" align="end">
+                  {/* lantabura: the row opens the preview now, so the menu keeps the download */}
+                  <AttachmentDownloadMenuItem url={fileURL} name={attachment.attributes.name} />
                   <MenuItem
                     icon={<Icon icon={DeleteOutline} />}
                     label={t("common.actions.delete")}
