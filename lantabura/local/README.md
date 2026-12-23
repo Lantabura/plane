@@ -49,6 +49,8 @@ dc down -v           # reset: delete the database and uploads
   `WEB_IMAGE=makeplane/plane-frontend:v1.5.1 dc up -d proxy beat-worker seed db-grants`.
 - **Rebuild one image:** `IMAGES=web lantabura/scripts/build-images.sh 1 && dc up -d web`.
 - **Pages (`live`), `/spaces`, `/god-mode`:** `dc --profile extras up -d`.
+- **Another upload limit** (bytes; default 5 MB): `FILE_SIZE_LIMIT=52428800 dc up -d`. No image build. The API caches the
+  value for 2 hours, so on a running stack also clear it: `dc exec plane-redis valkey-cli FLUSHALL`.
 - **Another port or a second device:**
   `LB_PORT=8090 LB_URL=http://<this-machine-ip>:8090 LB_BIND=0.0.0.0 dc up -d`. Plane only accepts
   logins from the address in `LB_URL`. `LB_BIND=0.0.0.0` exposes the public passwords to your LAN.
