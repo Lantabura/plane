@@ -137,6 +137,17 @@ peek and in Intake; the description and attachments of Intake. Unit tests in `ap
 Manual: a real drag from the file manager onto the comment, a file copied in the file manager and pasted (Firefox
 too, its synthetic paste carries no files), images from the toolbar button, a phone-sized window, a guest.
 
+## The work item menu (`v1.5.1-lb.7.1`)
+
+An upstream bug: from the "..." menu of a card on the board, in the list and in the calendar, Edit and Make a copy
+did not save.
+
+| #   | Criterion                                                                                                   | Covered by                                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1   | Edit saves the new name, keeps the description and closes the modal, in board, list, calendar, spreadsheet. | script `r8-quick-actions.mjs` `kanban-edit`, `list-edit`, `calendar-edit`, `spreadsheet-edit` |
+| 2   | Make a copy creates a second work item with the same priority and description; the first one is unchanged.  | `kanban-copy`, `list-copy`, `calendar-copy`, `spreadsheet-copy`                               |
+| 3   | Delete deletes the work item.                                                                               | `delete`                                                                                      |
+
 ## Failing criterion
 
 A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work

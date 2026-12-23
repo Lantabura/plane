@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-23 (lb.7 pushed, not deployed).
+Last update: 2026-12-23 (lb.7.1 built, not pushed; lb.7 pushed, never deployed).
 
 ## Live on staging
 
@@ -18,7 +18,7 @@ Last update: 2026-12-23 (lb.7 pushed, not deployed).
 | Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
 | Rollback        | `lb.6` → `lb.5` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
 
-The branch `lantabura/v1.5.1-realtime` holds `lb.7`, pushed but not deployed.
+The branch `lantabura/v1.5.1-realtime` on origin holds `lb.7`, pushed but not deployed; `lb.7.1` replaces it.
 
 ## Releases
 
@@ -31,7 +31,8 @@ The branch `lantabura/v1.5.1-realtime` holds `lb.7`, pushed but not deployed.
 | `lb.4.1` | `3090551dfb` | 2026-12-16 08:10 UTC  | R3 part 1: sidebar, removed member, Your Work, workspace views, estimates, default state |
 | `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
 | `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
-| `lb.7`   | `6f169b09c1` | not yet               | UI/UX round 2: files in comments, attachment links, Intake                               |
+| `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`         |
+| `lb.7.1` | not tagged   | not yet               | `lb.7` plus Edit and Make a copy from a work item's "..." menu save again (upstream bug) |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -41,9 +42,9 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **Deploy `lb.7`** (UI/UX feedback round 2, `ui-ux/FEEDBACK-2.md`: drag and drop in comments, Intake like the work
-   item page). Pushed 2026-12-23 after acceptance on both browsers and the owner's approval: branch, images and tag
-   `v1.5.1-lb.7` on `6f169b09c1`. No new grants (C.2 is skipped). Left: RUNBOOK C, each step with the owner's OK.
+1. **Push and deploy `lb.7.1`** (UI/UX feedback round 2, `ui-ux/FEEDBACK-2.md`, and the fix of the "..." menu the
+   owner found after `lb.7` was pushed). No new grants (C.2 is skipped). Left: the manual test, then RUNBOOK B and C,
+   each step with the owner's OK.
 2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 

@@ -30,8 +30,14 @@ const chromiumPath = () =>
 
 export const launch = (name = BROWSER) => {
   // Playwright's Firefox ships with its PDF viewer off (`pdfjs.disabled`), so a PDF shown in a frame downloads;
-  // a user's Firefox has it on (r6-preview)
-  if (name === "firefox") return firefox.launch({ headless: true, firefoxUserPrefs: { "pdfjs.disabled": false } });
+  // a user's Firefox has it on (r6-preview). Headless Firefox also reports no mouse (`hover: none`), so styles shown on
+  // hover never apply; 6 = a fine pointer (2) that hovers (4), as on a desktop (r8-quick-actions)
+  const firefoxUserPrefs = {
+    "pdfjs.disabled": false,
+    "ui.primaryPointerCapabilities": 6,
+    "ui.allPointerCapabilities": 6,
+  };
+  if (name === "firefox") return firefox.launch({ headless: true, firefoxUserPrefs });
   if (name !== "chromium") throw new Error(`BROWSER must be chromium or firefox, got ${name}`);
   return chromium.launch({ executablePath: chromiumPath(), headless: true, args: ["--no-sandbox"] });
 };

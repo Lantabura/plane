@@ -380,6 +380,18 @@ touchpoints:
       - "its root is `sticky bottom-0 z-[4] bg-surface-1 sm:static`; the wrapper repeats these classes"
     verify: "Acceptance r7-comment `G1`, `G2`: Comment and Enter do nothing during an upload, and work after it without typing."
 
+  - file: apps/web/components/issues/issue-modal/modal.tsx
+    markers: 2
+    feature: UX
+    purpose: >-
+      Clicks inside the create/update modal stop at the modal. Opened from the ... menu of a card (board, list,
+      calendar), they bubbled through React to the card's wrapper, whose `preventDefault` cancelled the submit, so Edit
+      and Make a copy saved nothing (upstream bug in v1.5.1). Drop the edit when upstream fixes it.
+    assumes:
+      - "`CreateUpdateIssueModal` renders `CreateUpdateIssueModalBase` as its only child, only while open"
+      - "the modal's form is sent by the native `submit` of its button"
+    verify: "Acceptance r8-quick-actions: Edit and Make a copy save from the board, list, calendar and spreadsheet."
+
   - file: packages/editor/src/components/editors/link-view-container.tsx
     markers: 2
     feature: UX
