@@ -140,13 +140,16 @@ too, its synthetic paste carries no files), images from the toolbar button, a ph
 ## The work item menu (`v1.5.1-lb.7.1`)
 
 An upstream bug: from the "..." menu of a card on the board, in the list and in the calendar, Edit and Make a copy
-did not save.
+did not save. The owner also asked for copies to be on top whatever the sorting (`apps/web/lantabura/copy-on-top/`):
+in the manual order that place is saved for everybody; in the other sortings it lasts in this tab until the page is
+reloaded.
 
-| #   | Criterion                                                                                                   | Covered by                                                                                    |
-| --- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 1   | Edit saves the new name, keeps the description and closes the modal, in board, list, calendar, spreadsheet. | script `r8-quick-actions.mjs` `kanban-edit`, `list-edit`, `calendar-edit`, `spreadsheet-edit` |
-| 2   | Make a copy creates a second work item with the same priority and description; the first one is unchanged.  | `kanban-copy`, `list-copy`, `calendar-copy`, `spreadsheet-copy`                               |
-| 3   | Delete deletes the work item.                                                                               | `delete`                                                                                      |
+| #   | Criterion                                                                                                                                 | Covered by                                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1   | Edit saves the new name, keeps the description and closes the modal, in board, list, calendar, spreadsheet.                               | script `r8-quick-actions.mjs` `kanban-edit`, `list-edit`, `calendar-edit`, `spreadsheet-edit` |
+| 2   | Make a copy creates a second work item with the same priority and description; the first one is unchanged.                                | `kanban-copy`, `list-copy`, `calendar-copy`, `spreadsheet-copy`                               |
+| 3   | A copy is the first of its list or column in every sorting, at once and when the board is loaded again; sorted by hand it is saved there. | `top-list-*`, `top-kanban-*`, `top-later-page`; unit                                          |
+| 4   | Delete deletes the work item.                                                                                                             | `delete`                                                                                      |
 
 ## Failing criterion
 

@@ -96,13 +96,22 @@ touchpoints:
     verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text; acceptance r7-comment (edit form)."
 
   - file: apps/web/components/issues/issue-modal/base.tsx
-    markers: 2
+    markers: 7
     feature: R3
-    purpose: A work item created in the modal counts as a visit (one read of its detail), so it shows in Recents.
+    purpose: A work item created in the modal counts as a visit (one read of its detail), so it shows in Recents. A copy ("Make a copy") goes to the top of its list.
     assumes:
       - "`CreateUpdateIssueModalBase.handleCreateIssue` gets the created work item as `response`"
       - "the work item detail endpoint records a recent visit (`recent_visited_task`)"
-    verify: "Acceptance r5.mjs 7d: B creates a work item; it is first in B's Recents."
+      - "the menus pass `sourceIssueId` in `data` for a copy, and `handleFormSubmit` deletes it before the save"
+    verify: "Acceptance r5.mjs 7d: B creates a work item; it is first in B's Recents. Acceptance r8-quick-actions top-*."
+
+  - file: apps/web/store/issue/helpers/base-issues.store.ts
+    markers: 2
+    feature: UX
+    purpose: Copies made in this tab come first in every sorting; upstream's sorting itself is renamed to `sortIssueIds`.
+    assumes:
+      - "every list of work item ids goes through `issuesSortWithOrderBy`, also the pages loaded from the server"
+    verify: "Acceptance r8-quick-actions top-*; unit tests in apps/web/lantabura/copy-on-top."
 
   - file: apps/web/components/issues/issue-layouts/roots/project-view-layout-root.tsx
     markers: 1

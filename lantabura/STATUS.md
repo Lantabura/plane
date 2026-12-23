@@ -32,7 +32,7 @@ The branch `lantabura/v1.5.1-realtime` on origin holds `lb.7`, pushed but not de
 | `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
 | `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
 | `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`         |
-| `lb.7.1` | not tagged   | not yet               | `lb.7` plus Edit and Make a copy from a work item's "..." menu save again (upstream bug) |
+| `lb.7.1` | not tagged   | not yet               | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as

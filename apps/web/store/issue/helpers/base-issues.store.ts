@@ -31,6 +31,7 @@ import { EIssueServiceType, EIssueLayoutTypes } from "@plane/types";
 import { convertToISODateString } from "@plane/utils";
 // plane web imports
 // services
+import { putCopiesFirst } from "@/lantabura/copy-on-top/copy-on-top"; // lantabura:
 import { CycleService } from "@/services/cycle.service";
 import { IssueArchiveService, IssueService } from "@/services/issue";
 import { ModuleService } from "@/services/module.service";
@@ -1763,7 +1764,11 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
     return isDataIdsArray ? (order ? orderBy(dataValues, undefined, [order]) : dataValues) : dataValues;
   }
 
-  issuesSortWithOrderBy = (issueIds: string[], key: TIssueOrderByOptions | undefined): string[] => {
+  // lantabura: a work item made with "Make a copy" comes first in every sorting; the sorting itself is `sortIssueIds`
+  issuesSortWithOrderBy = (issueIds: string[], key: TIssueOrderByOptions | undefined): string[] =>
+    putCopiesFirst(this.sortIssueIds(issueIds, key), key);
+
+  sortIssueIds = (issueIds: string[], key: TIssueOrderByOptions | undefined): string[] => {
     const issues = this.rootIssueStore.issues.getIssuesByIds(issueIds, this.isArchived ? "archived" : "un-archived");
     const array = orderBy(issues, (issue) => convertToISODateString(issue["created_at"]), ["desc"]);
 

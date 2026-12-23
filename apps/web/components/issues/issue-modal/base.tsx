@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable no-shadow -- lantabura: five warnings in upstream code, which block a commit that touches this file */
 import { useEffect, useRef, useState } from "react";
 import { isEqual, xor } from "lodash-es";
 import { observer } from "mobx-react";
@@ -17,6 +18,7 @@ import { EIssuesStoreType } from "@plane/types";
 // hooks
 import { useIssueModal } from "@/hooks/context/use-issue-modal";
 // lantabura:
+import { placeCopyOnTop } from "@/lantabura/copy-on-top/copy-on-top";
 import { recordCreatedVisit } from "@/lantabura/realtime/home-recents";
 import { useCycle } from "@/hooks/store/use-cycle";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -27,7 +29,9 @@ import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 import { useIssuesActions } from "@/hooks/use-issues-actions";
 // services
 import { FileService } from "@/services/file.service";
+import { IssueService } from "@/services/issue";
 const fileService = new FileService();
+const issueService = new IssueService(); // lantabura: used by placeCopyOnTop
 // local imports
 import { useCreateIssueToastActions } from "../create-issue-toast-action-items";
 import { DraftIssueLayout } from "./draft-issue-layout";
@@ -61,6 +65,8 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
   }
   // ref
   const issueTitleRef = useRef<HTMLInputElement>(null);
+  // lantabura: set while a copy is saved; `sourceIssueId` is gone by then, also when a failed save is repeated
+  const isCopyRef = useRef(false);
   // states
   const [changesMade, setChangesMade] = useState<Partial<TIssue> | null>(null);
   const [createMore, setCreateMore] = useState(false);
@@ -222,6 +228,23 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
         }
       }
 
+      // lantabura: a copy goes to the top, whatever the list is sorted by; the modal does not wait for it
+      if (!is_draft_issue && isCopyRef.current) {
+        const { id: copyId, project_id: copyProjectId } = response;
+        void placeCopyOnTop({
+          copy: response,
+          store: issues,
+          fetchLowest: () =>
+            issueService.getIssues(workspaceSlug.toString(), copyProjectId ?? "", {
+              order_by: "sort_order",
+              per_page: "1",
+              cursor: "1:0:0",
+            }),
+          saveSortOrder: async (sortOrder) => updateIssue?.(copyProjectId, copyId, { sort_order: sortOrder }),
+        });
+      }
+      isCopyRef.current = false;
+
       // add other property values
       if (response.id && response.project_id) {
         await handleCreateUpdatePropertyValues({
@@ -367,6 +390,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
   const handleFormSubmit = async (payload: Partial<TIssue>, is_draft_issue: boolean = false) => {
     if (!workspaceSlug || !payload.project_id || !storeType) return;
     // remove sourceIssueId from payload since it is not needed
+    if (data?.sourceIssueId) isCopyRef.current = true; // lantabura: see isCopyRef
     if (data?.sourceIssueId) delete data.sourceIssueId;
 
     let response: TIssue | undefined = undefined;

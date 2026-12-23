@@ -56,7 +56,7 @@ when any check failed.
 | `r2.mjs`               | R2 core: states, labels, cycles, modules, members, settings pages, burst of 10 changes costs at most 1-2 requests.                                           |
 | `r3.mjs`               | R3 part 1 (`lb.4`): sidebar, removed member, Your Work, workspace views, estimates, default state, List highlight.                                           |
 | `r7-comment.mjs`       | UI/UX round 2 (`lb.7`): files dropped on or pasted into a comment (page, peek, Intake), the submit gate with slow and failing uploads, links to attachments. |
-| `r8-quick-actions.mjs` | The "..." menu of a work item (`lb.7.1`): Edit, Make a copy and Delete, in board, list, calendar and spreadsheet.                                            |
+| `r8-quick-actions.mjs` | The "..." menu of a work item (`lb.7.1`): Edit, Make a copy and Delete in board, list, calendar and spreadsheet; copies on top in every sorting.             |
 | `repro.mjs`            | The original R2 bug (a card moved into a state B has never seen): before/after screenshots. Evidence, not part of `run.sh`.                                  |
 | `load.mjs`             | Page load only: counts page errors on B. Handy to compare two images.                                                                                        |
 | `fresh-run.sh`         | Fresh stack per browser, both browsers in parallel, stacks removed at the end (see Run).                                                                     |

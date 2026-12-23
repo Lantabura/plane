@@ -5,11 +5,12 @@
  */
 
 // Wires the SSE connection to the sync modules; one instance per tab.
-import { reaction } from "mobx";
+import { comparer, reaction } from "mobx";
 import { ALL_ISSUES } from "@plane/constants";
 import type { TIssue } from "@plane/types";
 import type { BaseIssuesStore } from "@/store/issue/helpers/base-issues.store";
 import type { RootStore } from "@/store/root.store";
+import { missingCopies } from "../copy-on-top/copy-on-top";
 import { fetchGroupCounts, listServer, realtimeIssueService } from "./api";
 import { applyBoardResults } from "./board-sync";
 import { RealtimeConnection } from "./connection";
@@ -383,6 +384,24 @@ export const startRealtime = (rootStore: RootStore) => {
       if (issueId) noteVisit(issueId);
     }
   );
+  // a board loaded again may have a copy made in this tab on a later page: ask for it, so it is on top again
+  const stopCopies = reaction(
+    () => {
+      const { projectIssues, cycleIssues, moduleIssues, projectViewIssues } = rootStore.issue;
+      return [projectIssues, cycleIssues, moduleIssues, projectViewIssues].map((store) => store.groupedIssueIds);
+    },
+    () => {
+      const board = getBoard();
+      const workspaceId = rootStore.workspaceRoot.currentWorkspace?.id;
+      if (!board || !workspaceId) return;
+      for (const issueId of missingCopies(board.store.groupedIssueIds)) {
+        const { projectId } = board;
+        if (rootStore.issue.issues.issuesMap[issueId]?.project_id !== projectId) continue;
+        scheduler.push({ issueId, workspaceId, projectId, topics: ["props"], actors: [] });
+      }
+    },
+    { equals: comparer.shallow }
+  );
   const notifications = createNotificationSync(rootStore);
   const projectSync = createProjectSync(rootStore);
   const pageSync = createPageSync(rootStore, { onApplied: entitySync.checkReferences });
@@ -431,6 +450,7 @@ export const startRealtime = (rootStore: RootStore) => {
     entitySync.dispose();
     stopPeekLoad();
     stopVisitNote();
+    stopCopies();
     notifications.dispose();
     projectSync.dispose();
     pageSync.dispose();
