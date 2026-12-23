@@ -1,7 +1,7 @@
 # UI/UX feedback, round 3 (release `lb.8`)
 
 Scoped with the owner on 2026-12-23. Work branch `lantabura/ui-ux-feedback`. Round 2: `FEEDBACK-2.md`.
-`lb.8` holds only this. Status: waiting for the owner's go-ahead, no code yet.
+`lb.8` holds only this. Status: built, in manual test.
 
 ## Request and scope
 
@@ -43,6 +43,10 @@ badges in estimates, features and sidebars) are left alone and guarded by the ch
 - Each release: name and date ("Pembaruan 8 · 24 Desember 2026"), one sentence of summary, then points under
   "Baru", "Lebih baik" and "Diperbaiki". Text only, in Indonesian, about what a user can do now. No component names,
   file names or commit language.
+- Each release folds open and closed (2026-12-23, after the first manual test). The newest one is open; a closed one
+  still shows its name, date and summary. The window starts with 5 releases and adds 5 more on scrolling down or with
+  "Load more". The points of a release are only built when it is opened. The texts are part of the app, about 5 KB, so
+  nothing is fetched from the server.
 - A small dot on the "?" icon until the window was opened for the newest release. Remembered per browser.
 - The "?" menu shows `v1.5.1-lb.8` instead of `v1.5.1`.
 - Earlier releases are written too: `lb.1`, `lb.2`, `lb.3`, `lb.4.1`, `lb.5`, `lb.6`, `lb.7.1` (`lb.4` and `lb.7`
@@ -70,6 +74,11 @@ badges in estimates, features and sidebars) are left alone and guarded by the ch
 - Interface text (headings, buttons) goes into `packages/i18n` for all locales; the notes themselves are Indonesian
   only.
 - Unit tests for the order and shape of the notes, the "seen" state and the check. Full acceptance on both browsers.
+
+## Decided after the first test (2026-12-23)
+
+- Release numbers never restart, also when the fork moves to a newer Plane: `lb.8`, then `lb.9`.
+- "Work in all dimensions." on the sign-in page stays: one upstream file less to touch.
 
 ## Not in `lb.8`
 

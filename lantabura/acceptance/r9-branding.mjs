@@ -467,19 +467,99 @@ watchConsole(notes.page, "notes");
     return [near, `dot at ${Math.round(x)},${Math.round(y)}, button at ${Math.round(h.x)},${Math.round(h.y)}`];
   });
 
-  await check("notes-list", "What's new lists the releases, newest first, without lb.4 and lb.7", page, async () => {
-    await openNotes();
-    const ids = await view.evaluate((el) =>
-      [...el.querySelectorAll("[data-lantabura-release-note]")]
-        .filter((note) => note.getBoundingClientRect().height > 0)
-        .map((note) => note.getAttribute("data-lantabura-release-note"))
+  const releases = () =>
+    view.evaluate((el) =>
+      [...el.querySelectorAll("[data-lantabura-release-note]")].map((note) => ({
+        id: note.getAttribute("data-lantabura-release-note"),
+        open: note.querySelector("h3 button").getAttribute("aria-expanded") === "true",
+        points: note.querySelectorAll("li").length,
+      }))
     );
-    const numbers = ids.map((id) => /^lb\.(\d+)(?:\.(\d+))?$/.exec(id)).map((m) => m && [Number(m[1]), +(m[2] ?? 0)]);
-    const ordered = numbers.every(
-      (n, i) => n && (i === 0 || numbers[i - 1][0] > n[0] || (numbers[i - 1][0] === n[0] && numbers[i - 1][1] > n[1]))
-    );
-    return [ids.length > 1 && ordered && !ids.includes("lb.4") && !ids.includes("lb.7"), ids.join(", ")];
+  const more = view.locator("[data-lantabura-release-notes-more]");
+
+  await check(
+    "notes-first",
+    "What's new shows 5 releases: the newest open, the others closed and empty",
+    page,
+    async () => {
+      await openNotes();
+      const list = await releases();
+      return [
+        list.length === 5 &&
+          list[0].id === NEWEST &&
+          list.every((note, i) => (i === 0 ? note.open && note.points > 0 : !note.open && note.points === 0)),
+        list.map((note) => `${note.id}${note.open ? " open" : ""} ${note.points}`).join(", "),
+      ];
+    }
+  );
+
+  await check("notes-toggle", "a release loads its points when it is opened, and closes again", page, async () => {
+    const second = view.locator("[data-lantabura-release-note]").nth(1);
+    const button = second.locator("h3 button");
+    await button.click();
+    await second.locator("li").first().waitFor();
+    const opened = await releases();
+    await button.click();
+    await second.locator("li").first().waitFor({ state: "detached" });
+    const closed = await releases();
+    return [
+      opened[0].open && opened[1].open && opened[1].points > 0 && !closed[1].open && closed[1].points === 0,
+      `${opened[1].id}: ${opened[1].points} point(s) open, ${closed[1].points} closed`,
+    ];
   });
+
+  await check(
+    "notes-list",
+    "scrolling down adds the older releases, newest first, without lb.4 and lb.7",
+    page,
+    async () => {
+      const before = (await releases()).length;
+      await view.locator("[data-lantabura-release-note]").first().hover();
+      await poll(async () => {
+        await page.mouse.wheel(0, 600);
+        await sleep(150);
+        return (await more.count()) === 0;
+      });
+      const ids = (await releases()).map((note) => note.id);
+      const numbers = ids.map((id) => /^lb\.(\d+)(?:\.(\d+))?$/.exec(id)).map((m) => m && [Number(m[1]), +(m[2] ?? 0)]);
+      const ordered = numbers.every(
+        (n, i) => n && (i === 0 || numbers[i - 1][0] > n[0] || (numbers[i - 1][0] === n[0] && numbers[i - 1][1] > n[1]))
+      );
+      return [
+        before === 5 &&
+          ids.length > 5 &&
+          ids.at(-1) === "lb.1" &&
+          ordered &&
+          !ids.includes("lb.4") &&
+          !ids.includes("lb.7"),
+        ids.join(", "),
+      ];
+    }
+  );
+
+  await check(
+    "notes-more",
+    "the button adds the older releases too, and the focus goes to the first of them",
+    page,
+    async () => {
+      await page.keyboard.press("Escape");
+      await view.waitFor({ state: "hidden" });
+      await openNotes();
+      const before = (await releases()).length;
+      await more.focus();
+      await page.keyboard.press("Enter");
+      const focused = await poll(() =>
+        page.evaluate(() =>
+          document.activeElement?.closest("[data-lantabura-release-note]")?.getAttribute("data-lantabura-release-note")
+        )
+      );
+      const list = await releases();
+      return [
+        before === 5 && list.length > 5 && focused === list[5].id,
+        `${before}, then ${list.length}; focus on ${focused}`,
+      ];
+    }
+  );
 
   await check("notes-own", "the window holds no frame and no link to plane.so", page, async () => {
     const found = await view.evaluate((el) => {
