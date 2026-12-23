@@ -40,7 +40,10 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
+1. **`lb.7`, UI/UX feedback round 2** (`ui-ux/FEEDBACK-2.md`: drag and drop in comments, Intake like the work item
+   page): built locally from `6f169b09c1`, acceptance green on both browsers (2026-12-23). Next: the owner's manual
+   test, then push and deploy (RUNBOOK B and C), each step with their OK.
+2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
