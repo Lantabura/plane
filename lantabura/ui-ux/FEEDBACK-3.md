@@ -1,7 +1,7 @@
 # UI/UX feedback, round 3 (release `lb.8`)
 
 Scoped with the owner on 2026-12-23. Work branch `lantabura/ui-ux-feedback`. Round 2: `FEEDBACK-2.md`.
-`lb.8` holds only this. Status: approved by the owner (2026-12-23), deploy planned for 2026-12-24.
+`lb.8` holds only this. Status: live since 2026-12-23.
 
 ## Request and scope
 
