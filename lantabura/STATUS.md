@@ -2,23 +2,23 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-23 (lb.7.1 pushed, not deployed).
+Last update: 2026-12-23 (lb.7.1 deployed).
 
 ## Live on staging
 
-| What            | Value                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------- |
-| Release         | `v1.5.1-lb.6`, since 2026-12-20 ~08:30 UTC                                                     |
-| Source commit   | `871420ecd8`, git tag `v1.5.1-lb.6`                                                            |
-| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.6` (public packages)                   |
-| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                  |
-| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                    |
-| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`               |
-| Last dump       | `/mnt/data/plane/backups/plane-20261220-082511-pre-v1.5.1-lb.6.dump` (mounts, images, compose) |
-| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
-| Rollback        | `lb.6` → `lb.5` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
+| What            | Value                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| Release         | `v1.5.1-lb.7.1`, since 2026-12-23 10:02 UTC                                                      |
+| Source commit   | `d435c59fb8`, git tag `v1.5.1-lb.7.1`                                                            |
+| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.7.1` (public packages)                   |
+| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                    |
+| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                      |
+| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`                 |
+| Last dump       | `/mnt/data/plane/backups/plane-20261223-091601-pre-v1.5.1-lb.7.1.dump` (mounts, images, compose) |
+| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4          |
+| Rollback        | `lb.7.1` → `lb.6` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
 
-The branch `lantabura/v1.5.1-realtime` holds `lb.7.1`, pushed but not deployed.
+The branch `lantabura/v1.5.1-realtime` holds `lb.7.1`, the live release.
 
 ## Releases
 
@@ -32,7 +32,7 @@ The branch `lantabura/v1.5.1-realtime` holds `lb.7.1`, pushed but not deployed.
 | `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
 | `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
 | `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`         |
-| `lb.7.1` | `d435c59fb8` | not yet               | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
+| `lb.7.1` | `d435c59fb8` | 2026-12-23 10:02 UTC  | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -40,12 +40,10 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 ## Next
 
-All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
+All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`. UI/UX round 2 is live since
+`lb.7.1` (2026-12-23, 115 s of downtime, no new grants); later feedback goes to `lb.8`.
 
-1. **Deploy `lb.7.1`** (UI/UX feedback round 2, `ui-ux/FEEDBACK-2.md`; Edit and Make a copy save again; copies on
-   top). Pushed 2026-12-23 after acceptance on both browsers and the owner's approval: branch, images and tag
-   `v1.5.1-lb.7.1` on `d435c59fb8`. No new grants (C.2 is skipped). Left: RUNBOOK C, each step with the owner's OK.
-2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
+1. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
@@ -58,6 +56,12 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
 
 ## Done
 
+- **`lb.7.1` live, 2026-12-23** (UI/UX round 2 and the "..." menu fix; `lb.7` was skipped). Scheduled by the owner for
+  17:00 WIB. C.0–C.5 as root over SSH: dump `plane-20261223-091601-pre-v1.5.1-lb.7.1.dump` (4.4 MB, 110 tables), no
+  grants (C.2 skipped), swap diff the three image lines only, API down 115 s (10:00:22–10:02:17 UTC), 13 containers
+  healthy, only the anonymous minio volume differs, the 43 proxy errors are 502s while `api` started.
+  `plane-20261216-080542-pre-v1.5.1-lb.4.1.dump` was deleted with the owner's OK; three are left (`pre-v1.5.1-lb.7.1`,
+  `pre-v1.5.1-lb.6`, `pre-v1.5.1-lb.5`).
 - **Faster acceptance, 2026-12-20** (`430d0a18dd`, `0b79358559`): `acceptance/fresh-run.sh` runs both browsers in
   parallel, each on its own fresh stack, and waits for the seed with `docker wait`; the scripts wait for a quiet
   network instead of Playwright's `networkidle`. That wait never came (the `/realtime/events` stream stays open)
@@ -136,7 +140,7 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 | `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
 | `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
 | `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6` to `lb.7.1`; equal to the fork                 |
-| tags `v1.5.1-lb.1` to `lb.7.1`   | origin     | Source commit of each release; `lb.6` is live                        |
+| tags `v1.5.1-lb.1` to `lb.7.1`   | origin     | Source commit of each release; `lb.7.1` is live                      |
 | `lantabura/v1.5.2-rc1-realtime`  | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
 | `lantabura/r2`, `lantabura/r2-*` | one laptop | Old work branches, merged into the fork                              |
 
