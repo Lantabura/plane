@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-23 (lb.7.1 built, not pushed; lb.7 pushed, never deployed).
+Last update: 2026-12-23 (lb.7.1 pushed, not deployed).
 
 ## Live on staging
 
@@ -18,7 +18,7 @@ Last update: 2026-12-23 (lb.7.1 built, not pushed; lb.7 pushed, never deployed).
 | Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
 | Rollback        | `lb.6` → `lb.5` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed                 |
 
-The branch `lantabura/v1.5.1-realtime` on origin holds `lb.7`, pushed but not deployed; `lb.7.1` replaces it.
+The branch `lantabura/v1.5.1-realtime` holds `lb.7.1`, pushed but not deployed.
 
 ## Releases
 
@@ -32,7 +32,7 @@ The branch `lantabura/v1.5.1-realtime` on origin holds `lb.7`, pushed but not de
 | `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
 | `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
 | `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`         |
-| `lb.7.1` | not tagged   | not yet               | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
+| `lb.7.1` | `d435c59fb8` | not yet               | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -42,9 +42,9 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`.
 
-1. **Push and deploy `lb.7.1`** (UI/UX feedback round 2, `ui-ux/FEEDBACK-2.md`, and the fix of the "..." menu the
-   owner found after `lb.7` was pushed). No new grants (C.2 is skipped). Left: the manual test, then RUNBOOK B and C,
-   each step with the owner's OK.
+1. **Deploy `lb.7.1`** (UI/UX feedback round 2, `ui-ux/FEEDBACK-2.md`; Edit and Make a copy save again; copies on
+   top). Pushed 2026-12-23 after acceptance on both browsers and the owner's approval: branch, images and tag
+   `v1.5.1-lb.7.1` on `d435c59fb8`. No new grants (C.2 is skipped). Left: RUNBOOK C, each step with the owner's OK.
 2. **Upgrade to a newer upstream Plane:** deferred by the user (2026-12-17) until the UI/UX feedback is done
    (`.agents/skills/lantabura-plane-upgrade/SKILL.md`).
 
@@ -135,8 +135,8 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 | -------------------------------- | ---------- | -------------------------------------------------------------------- |
 | `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
 | `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
-| `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6` and `lb.7`; equal to the fork                  |
-| tags `v1.5.1-lb.1` to `lb.7`     | origin     | Source commit of each release; `lb.6` is live                        |
+| `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6` to `lb.7.1`; equal to the fork                 |
+| tags `v1.5.1-lb.1` to `lb.7.1`   | origin     | Source commit of each release; `lb.6` is live                        |
 | `lantabura/v1.5.2-rc1-realtime`  | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
 | `lantabura/r2`, `lantabura/r2-*` | one laptop | Old work branches, merged into the fork                              |
 
