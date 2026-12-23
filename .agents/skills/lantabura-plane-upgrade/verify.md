@@ -25,13 +25,13 @@ pnpm check                         # format, lint, types of the whole repo; slow
 
 ## 2. Local stack of the new version
 
-Build the images (`lantabura/scripts/build-images.sh 1`, local only), then start the stack on its own project
+Build the images (`lantabura/scripts/build-images.sh <N>`, local only), then start the stack on its own project
 name and port, so it never clashes with another stack:
 
 ```bash
 export PLANE_VERSION=$TAG LB_PORT=8091 LB_URL=http://localhost:8091
-export WEB_IMAGE=ghcr.io/lantabura/plane-web:$TAG-lb.1 PROXY_IMAGE=ghcr.io/lantabura/plane-proxy:$TAG-lb.1 \
-       REALTIME_IMAGE=ghcr.io/lantabura/plane-realtime:$TAG-lb.1
+export WEB_IMAGE=ghcr.io/lantabura/plane-web:$TAG-lb.$N PROXY_IMAGE=ghcr.io/lantabura/plane-proxy:$TAG-lb.$N \
+       REALTIME_IMAGE=ghcr.io/lantabura/plane-realtime:$TAG-lb.$N
 dc() { docker compose -p plane-lb-upgrade -f lantabura/local/docker-compose.yml "$@"; }
 dc down -v                      # fresh database
 ```

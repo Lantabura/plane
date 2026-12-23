@@ -28,7 +28,7 @@ Do not ask while a stop is unresolved or while the overlap question (SKILL.md se
 2. **Back up and pull (RUNBOOK C.0, C.1):** `pre.sh` dumps to the NAS disk `/mnt/data/plane/backups` (never the
    system disk), checks the dump with `pg_restore --list`, records mounts, generated compose and images, and pulls
    the new images. Stop if it does not print `PRE-OK`. The `FROM` and `TO` tags carry the old and new Plane
-   version (`FROM=v1.5.1-lb.4 TO=v1.5.2-lb.1`).
+   version (`FROM=v1.5.1-lb.4 TO=v1.5.2-lb.5`).
 3. **Grants (RUNBOOK C.2):** apply `apps/realtime/sql/grants.sql` and `verify.sql`. It is idempotent and safe
    before the swap. If the new grants reference a table or column the old schema does not have yet, apply
    them **after** the migrations ran (a missing column fails the whole file, it is in one transaction).

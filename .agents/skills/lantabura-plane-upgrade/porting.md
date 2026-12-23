@@ -44,7 +44,7 @@ Wait for the answer. Do not start part 2 on your own.
 ## Part 2: port, feature by feature
 
 Release in stages, **R1 first**: finish, verify and report each stage before the next. Each stage has its own
-release number: the first is `<tag>-lb.1`, the next `<tag>-lb.2`, and so on.
+release number: it continues from the last release of the old version (`lb.8`, then `<tag>-lb.9`, `<tag>-lb.10`, and so on).
 
 1. **Base.** The branch from Part 1 already has the fork's three directories and the pointers. Update the
    versions (merge.md section 5). Re-apply the non-code touchpoints: `.gitignore` (`!lantabura/scripts/`),

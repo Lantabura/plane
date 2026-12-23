@@ -308,17 +308,20 @@ export function checkImporters(sources: Sources, components: Component[]): strin
   return errors;
 }
 
-/** Words in a file or folder name of apps/web that announce commercial interface. */
+/** Words in a file or folder name that announce commercial interface. Not "subscription": work items have those. */
 const COMMERCIAL_NAME =
-  /(?:^|[-_/])(?:upgrades?|upsell|billing|pricing|paid|licen[sc]e|trial|edition|star-us|pro|sales|marketing|checkout|promo|promotion|product-updates|changelog|whats-new|terms-and-conditions|bulk-operations?)(?=$|[-_./])/i;
+  /(?:^|[-_/])(?:upgrades?|upsell|billing|pricing|paid|licen[sc]e|trial|edition|star-us|pro|sales|marketing|checkout|promo|promotion|product-updates|changelog|whats-new|terms-and-conditions|bulk-operations?|plans?|paywall|seats?|community|forum)(?=$|[-_./])/i;
+
+const kebab = (name: string) => name.replace(/([a-z\d])([A-Z])/g, "$1-$2");
 
 /** Finds commercial components that upstream adds under a new name. */
 export function checkNames(sources: Sources, baseline: Baseline): string[] {
   const errors: string[] = [];
   const named = [...sources.keys()].filter(
-    (f) => f.startsWith(WEB) && !f.startsWith(`${WEB}lantabura/`) && COMMERCIAL_NAME.test(f.slice(WEB.length))
+    (f) =>
+      !f.startsWith(`${WEB}lantabura/`) && COMMERCIAL_NAME.test(kebab(f.replace(/^(?:apps|packages)\/[^/]+\//, "")))
   );
-  if (named.length === 0) return ["no file with a commercial name found in apps/web: the file list is broken"];
+  if (named.length === 0) return ["no file with a commercial name found: the file list is broken"];
   for (const f of named)
     if (!baseline.components.some((c) => inside(f, c.path)) && !Object.hasOwn(baseline.other_files, f))
       errors.push(
@@ -338,6 +341,7 @@ const ADDRESSES = new RegExp(
     String.raw`github\\?\.com\\?\/makeplane(?:\/[\w./-]*)?`,
     String.raw`planepowers`,
     String.raw`linkedin\\?\.com`,
+    String.raw`(?<![\w.-])(?:x|twitter)\.com\/\w+`,
     String.raw`discord\\?\.(?:com|gg)`,
   ].join("|"),
   "gi"
@@ -345,18 +349,24 @@ const ADDRESSES = new RegExp(
 const CONSTANTS =
   /\b(?:TALK_TO_SALES_URL|MARKETING_[A-Z_]+|SUBSCRIPTION_[A-Z_]*URLS?|SUPPORT_EMAIL|WEBSITE_URL|(?:SPACE_)?(?:SITE_(?:NAME|TITLE|DESCRIPTION|KEYWORDS|URL)|TWITTER_USER_NAME))\b/g;
 
-/** Addresses and constants of Plane's own pages in a source text, with their counts. All docs pages count as one. */
+/** Translation keys whose text sells or promotes, for a button without an address. */
+const TEXT_KEYS = /(?<=["'`])[\w.]*(?:upgrade|talk_to_sales|contact_sales|forum|star_us)[\w.]*(?=["'`])/g;
+/** The documentation is kept on purpose. */
+const DOCUMENTATION = /^(?:docs\.plane\.so|go\.plane\.so\/p-docs)(?:\/|$)/;
+
+/** Addresses, constants and translation keys of Plane's own promotion in a source text, with their counts. */
 export function countLinks(src: string): Record<string, number> {
-  const addresses = [...src.matchAll(ADDRESSES)].map(([m]) =>
-    m
-      .replaceAll("\\", "")
-      .toLowerCase()
-      .replace(/^(docs\.plane\.so).*/, "$1")
-      .replace(/[./]+$/, "")
-  );
+  const addresses = [...src.matchAll(ADDRESSES)]
+    .map(([m]) =>
+      m
+        .replaceAll("\\", "")
+        .toLowerCase()
+        .replace(/[./]+$/, "")
+    )
+    .filter((address) => !DOCUMENTATION.test(address));
   const counts: Record<string, number> = {};
-  for (const key of [...addresses, ...[...src.matchAll(CONSTANTS)].map(([m]) => m)])
-    counts[key] = (counts[key] ?? 0) + 1;
+  const named = [CONSTANTS, TEXT_KEYS].flatMap((re) => [...src.matchAll(re)].map(([m]) => m));
+  for (const key of [...addresses, ...named]) counts[key] = (counts[key] ?? 0) + 1;
   return counts;
 }
 
@@ -519,7 +529,7 @@ export function checkRedirects(sources: Sources): string[] {
           : `the redirect is gone: add export { clientLoader } from "@/lantabura/branding/${loader}"`
       ),
       ...on(sources, `${BRANDING}${loader}.ts`, (src) =>
-        /export const clientLoader\b/.test(src) && src.includes(`throw redirect(\`${target}\`)`)
+        /export const clientLoader\b/.test(src) && src.includes(`throw replace(\`${target}\`)`)
           ? undefined
           : `clientLoader no longer redirects to ${target}`
       )

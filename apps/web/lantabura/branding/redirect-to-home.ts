@@ -4,10 +4,10 @@
  * See the LICENSE file for details.
  */
 
-import { redirect } from "react-router";
+import { replace } from "react-router";
 import type { ClientLoaderFunctionArgs } from "react-router";
 
-/** For a workspace page the fork hides: its URL leads to Home. */
+/** For a workspace page the fork hides: its URL leads to Home. `replace` keeps the Back button working. */
 export const clientLoader = ({ params }: ClientLoaderFunctionArgs) => {
-  throw redirect(`/${params.workspaceSlug}/`);
+  throw replace(`/${params.workspaceSlug}/`);
 };

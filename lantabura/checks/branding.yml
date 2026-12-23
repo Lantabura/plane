@@ -6,9 +6,9 @@
 #
 #   components    path (a file, or a folder ending with `/`), what it is, and every file outside it that
 #                 imports it, directly or through a barrel file, with the reason why that is fine
-#   other_files   files of apps/web with a commercial name that are no component of the list above
-#   links         files that mention an address or a constant of Plane's own pages: how often, and why.
-#                 All pages of docs.plane.so count as one address; comments do not count
+#   other_files   files with a commercial name that are no component of the list above
+#   links         files that mention an address, a constant or a translation key of Plane's own promotion: how
+#                 often, and why. The documentation (docs.plane.so) and comments do not count
 
 components:
   - path: apps/web/app/(all)/[workspaceSlug]/(projects)/star-us-link.tsx
@@ -75,10 +75,12 @@ other_files:
   apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx: route file, the URL redirects to General
   apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/header.tsx: header of the redirected billing page
   apps/web/hooks/use-bulk-operation-status.ts: the switch that keeps bulk operations off, checked on its own
+  packages/blocks/src/empty-state/assets/vertical-stack/changelog.tsx: an illustration of an empty state, no text
 
 links:
   - file: apps/web/app/(all)/[workspaceSlug]/(projects)/star-us-link.tsx
     mentions:
+      home.star_us_on_github: 1
       github.com/makeplane/plane: 1
     reason: hidden component, no importers
   - file: apps/web/components/account/terms-and-conditions.tsx
@@ -88,23 +90,19 @@ links:
     reason: hidden component, no importers
   - file: apps/web/components/active-cycles/workspace-active-cycles-upgrade.tsx
     mentions:
+      upgrade: 2
       MARKETING_PRICING_PAGE_LINK: 2
     reason: behind the active-cycles redirect
   - file: apps/web/components/common/latest-feature-block.tsx
     mentions:
       plane.so/changelog: 1
     reason: dormant, no importers
-  - file: apps/web/components/estimates/root.tsx
-    mentions:
-      docs.plane.so: 1
-    reason: documentation, kept on purpose
   - file: apps/web/components/global/product-updates/fallback.tsx
     mentions:
       plane.so/changelog: 2
     reason: hidden component, no importers
   - file: apps/web/components/global/product-updates/footer.tsx
     mentions:
-      go.plane.so/p-docs: 1
       go.plane.so/p-changelog: 1
       support@plane.so: 1
       forum.plane.so: 1
@@ -116,6 +114,8 @@ links:
     reason: compares the address of the intake bot, never shown
   - file: apps/web/components/issues/bulk-operations/root.tsx
     mentions:
+      bulk_operations.upgrade_banner.message: 1
+      bulk_operations.upgrade_banner.cta: 2
       MARKETING_PLANE_ONE_PAGE_LINK: 2
     reason: dormant, useBulkOperationStatus is false
   - file: apps/web/components/license/modal/card/plan-upgrade.tsx
@@ -130,12 +130,14 @@ links:
     reason: hidden component, the price modal has no way in
   - file: apps/web/components/power-k/config/help-commands.ts
     mentions:
-      docs.plane.so: 1
+      join_forum: 1
+      power_k.help_actions.join_forum: 1
       forum.plane.so: 1
       github.com/makeplane/plane/issues/new/choose: 1
-    reason: documentation is kept on purpose; the forum and bug commands have isVisible false
+    reason: the forum and bug commands have isVisible false
   - file: apps/web/components/workspace/billing/comparison/plan-detail.tsx
     mentions:
+      common.upgrade_cta.talk_to_sales: 1
       SUBSCRIPTION_REDIRECTION_URLS: 2
       TALK_TO_SALES_URL: 2
     reason: behind the billing redirect
@@ -143,10 +145,6 @@ links:
     mentions:
       plane.so/talk-to-sales: 1
     reason: behind the billing redirect
-  - file: apps/web/components/workspace/sidebar/help-section/root.tsx
-    mentions:
-      go.plane.so/p-docs: 1
-    reason: documentation, kept on purpose
   - file: packages/constants/src/endpoints.ts
     mentions:
       WEBSITE_URL: 1
@@ -189,11 +187,15 @@ links:
       plane.so/pro: 1
       plane.so/business: 2
     reason: definitions only, each use is listed here
-  - file: packages/constants/src/settings/docs.ts
-    mentions:
-      docs.plane.so: 10
-    reason: documentation, kept on purpose (the Docs buttons on settings pages)
   - file: packages/utils/src/get-icon-for-link.ts
     mentions:
       linkedin.com: 1
     reason: picks an icon for a link that a user added
+  - file: packages/constants/src/workspace.ts
+    mentions:
+      upgrade: 1
+    reason: a reserved workspace address, never shown
+  - file: packages/utils/src/tlds.ts
+    mentions:
+      forum: 1
+    reason: a list of internet domain endings

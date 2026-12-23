@@ -127,11 +127,10 @@ describe("links", () => {
          TALK_TO_SALES_URL SUBSCRIPTION_WEBPAGE_URLS plane.sort_order airplane.so marketing_or_growth`
       )
     ).toEqual({
-      "docs.plane.so": 2,
       "plane.so/pricing": 1,
       "support@plane.so": 1,
       "github.com/makeplane/plane": 1,
-      planepowers: 1,
+      "x.com/planepowers": 1,
       "discord.gg": 1,
       "linkedin.com": 1,
       TALK_TO_SALES_URL: 1,
@@ -139,12 +138,12 @@ describe("links", () => {
     });
   });
 
-  const links = [{ file: "a.tsx", mentions: { "docs.plane.so": 1 }, reason: "docs" }];
-  const docs = `"https://docs.plane.so"`;
+  const links = [{ file: "a.tsx", mentions: { "forum.plane.so": 1 }, reason: "docs" }];
+  const docs = `"https://forum.plane.so"`;
   test("the baseline passes; a new file, a higher count and another address fail", () => {
     expect(checkLinks(map({ "a.tsx": docs }), links)).toEqual({ errors: [], warnings: [] });
     expect(checkLinks(map({ "a.tsx": docs, "b.tsx": docs }), links).errors).toEqual([
-      expect.stringContaining("b.tsx mentions docs.plane.so 1x (baseline 0)"),
+      expect.stringContaining("b.tsx mentions forum.plane.so 1x (baseline 0)"),
     ]);
     expect(checkLinks(map({ "a.tsx": docs + docs }), links).errors).toHaveLength(1);
     const swapped = checkLinks(map({ "a.tsx": `"https://plane.so/pricing"` }), links);
@@ -153,7 +152,7 @@ describe("links", () => {
   });
   test("a lower count and a vanished file only warn; nothing at all is an error", () => {
     const two = [
-      { ...links[0]!, mentions: { "docs.plane.so": 2 } },
+      { ...links[0]!, mentions: { "forum.plane.so": 2 } },
       { ...links[0]!, file: "gone.tsx" },
     ];
     const r = checkLinks(map({ "a.tsx": docs }), two);
@@ -161,6 +160,28 @@ describe("links", () => {
     expect(r.warnings).toEqual([expect.stringContaining("fewer than 2"), expect.stringContaining("gone.tsx is gone")]);
     expect(checkLinks(map({ "a.tsx": "" }), []).errors).toEqual([expect.stringContaining("parser is broken")]);
   });
+});
+
+test("countLinks: other accounts and translation keys count, the documentation does not", () => {
+  expect(
+    countLinks(
+      `t("common.upgrade_cta.talk_to_sales") t('contact_sales') "https://x.com/someone" "https://box.com/a" "upgrading"
+       "https://docs.plane.so/a" "https://go.plane.so/p-docs" "https://go.plane.so/p-changelog"`
+    )
+  ).toEqual({
+    "common.upgrade_cta.talk_to_sales": 1,
+    contact_sales: 1,
+    "x.com/someone": 1,
+    "go.plane.so/p-changelog": 1,
+  });
+});
+
+test("checkNames: packages, camel case and more names", () => {
+  const base = { components: [], other_files: {}, links: [] };
+  const files = ["packages/blocks/src/upgradeModal.tsx", `${C}/workspace/paywall.tsx`, `${C}/community/join.tsx`];
+  expect(checkNames(map(Object.fromEntries(files.map((f) => [f, ""]))), base)).toHaveLength(3);
+  // work items have subscriptions too
+  expect(checkNames(map({ [files[0]!]: "", [`${C}/issues/subscription.tsx`]: "" }), base)).toHaveLength(1);
 });
 
 describe("dormant teasers", () => {
@@ -213,7 +234,7 @@ describe("dormant teasers", () => {
   });
 });
 
-const loader = (to: string) => `export const clientLoader = ({ params }) => {\n  throw redirect(\`${to}\`);\n};`;
+const loader = (to: string) => `export const clientLoader = ({ params }) => {\n  throw replace(\`${to}\`);\n};`;
 const use = (name: string) => `import { ${name} } from "@/lantabura/branding/hidden";`;
 const command = (id: string) => `{ id: "${id}", action: () => { open("x"); }, isVisible: () => false }`;
 const text = (s?: string) => ({ deactivate_your_account_description: s });
@@ -250,7 +271,7 @@ describe("hides in place", () => {
     expect(checkRedirects(edit(files, `apps/web/app/${billing}`, "export {", "import {"))).toEqual([
       expect.stringContaining("the redirect is gone"),
     ]);
-    expect(checkRedirects(edit(files, home, "throw redirect", "return x"))).toEqual([
+    expect(checkRedirects(edit(files, home, "throw replace", "return x"))).toEqual([
       expect.stringContaining("no longer redirects"),
     ]);
     expect(checkRedirects(edit(files, routes, "active-cycles/page.tsx", "cycles-v2/page.tsx"))).toEqual([

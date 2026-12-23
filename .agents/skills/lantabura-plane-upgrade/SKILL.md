@@ -152,8 +152,8 @@ to get green: an entry is only right for what a user cannot reach or what is kep
 
 **Release note.** `build-images.sh <N>` refuses to build unless the note for `lb.<N>` is the first one in
 `apps/web/lantabura/release-notes/notes.ts`. Draft it before the first image build (RUNBOOK A.2).
-Numbering restarts at `lb.1` with a new tag, while the notes already hold an `lb.1` and their unit test wants every
-version once, newest first: ask the owner how to number this release before you build.
+**Numbering never restarts.** After `v1.5.1-lb.8` the next release is `lb.9`, on whatever Plane version (`<tag>-lb.9`):
+the notes, the unread dot and the build gate need every number once, newest first. `<N>` in this skill is that next number.
 
 ## 6. Overlap with upstream features
 

@@ -128,7 +128,13 @@ for (const [who, { page }] of Object.entries({ a, b })) {
 }
 
 // ---- the workspace shell, for both roles ----
-const VERSION = /v1\.5\.\d+-lb\.\d/;
+// exactly the release of this checkout: package.json of the web app and the first release note
+const ROOT = new URL("../../", import.meta.url);
+const PLANE = JSON.parse(readFileSync(new URL("apps/web/package.json", ROOT), "utf8")).version;
+const NEWEST = /version: "(lb\.[\d.]+)"/.exec(
+  readFileSync(new URL("apps/web/lantabura/release-notes/notes.ts", ROOT), "utf8")
+)[1];
+const VERSION = `v${PLANE}-${NEWEST}`;
 for (const [who, { page }] of Object.entries({ admin: a, member: b })) {
   await check(`shell-${who}-promo`, `${who}: no GitHub star and no "Community" button`, page, async () => {
     await go(page, HOME);
@@ -170,7 +176,7 @@ for (const [who, { page }] of Object.entries({ admin: a, member: b })) {
     await closeMenu(page);
     const wanted = [T.documentation, T.shortcuts, T.whatsNew];
     return [
-      items.length === wanted.length && wanted.every((name) => items.includes(name)) && VERSION.test(text),
+      items.length === wanted.length && wanted.every((name) => items.includes(name)) && text.endsWith(VERSION),
       `${items.join(" | ")}; ${text}`,
     ];
   });
@@ -486,11 +492,12 @@ watchConsole(notes.page, "notes");
     return [found.text > 0 && found.frames === 0 && found.links.length === 0, JSON.stringify(found)];
   });
 
-  await check("notes-escape", "Escape closes the window", page, async () => {
+  await check("notes-escape", 'Escape closes the window and the focus goes back to "?"', page, async () => {
     await view.waitFor();
     await page.keyboard.press("Escape");
     await view.waitFor({ state: "hidden" });
-    return [await helpButton(page).isVisible()];
+    const focused = await poll(() => helpButton(page).evaluate((el) => el === document.activeElement), 3000);
+    return [!!focused, await page.evaluate(() => `focus on ${document.activeElement?.outerHTML.slice(0, 120)}`)];
   });
 
   await check("notes-seen", "the dot is gone once the notes were opened, also after a reload", page, async () => {

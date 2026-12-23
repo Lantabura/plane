@@ -50,12 +50,12 @@ New Indonesian keys translated: <n keys in n files, by whom>. Terms rewritten: <
 
 ## Tests
 
-| Command                                             | Result |
-| --------------------------------------------------- | ------ |
-| `pnpm check`                                        |        |
-| `cd apps/realtime && bun test`                      |        |
-| `pnpm --filter=web test`                            |        |
-| `lantabura/scripts/build-images.sh 1` (local build) |        |
+| Command                                               | Result |
+| ----------------------------------------------------- | ------ |
+| `pnpm check`                                          |        |
+| `cd apps/realtime && bun test`                        |        |
+| `pnpm --filter=web test`                              |        |
+| `lantabura/scripts/build-images.sh <N>` (local build) |        |
 
 ## Migrations
 

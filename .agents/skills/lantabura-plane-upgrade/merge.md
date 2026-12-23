@@ -91,7 +91,7 @@ warning is new and needs a decision.
 
 ## 5. Versions and release number
 
-Release numbering restarts with the new tag: `<tag>-lb.1`. Find every place of the old version and update it:
+Release numbering continues with the new tag: `<tag>-lb.<N>`, `<N>` one above the last release. Find every place of the old version and update it:
 
 ```bash
 grep -rn "$BASE" lantabura LANTABURA.md .github --include='*' | grep -v '^lantabura/upgrades/'
@@ -110,13 +110,13 @@ Leave alone what the grep also finds but describes history or an example: `lanta
 `lantabura/local/evidence/`, `lantabura/acceptance/CRITERIA.md` (`v<base>-lb.3` names a feature release),
 `lantabura/checks/README.md` and the usage comment in `touchpoints.ts` (examples). For a release candidate the
 deploy compose still gets the new tag (it is only a file on the branch); the report says "dry run, not deployable",
-and nobody pulls it. Commit the bump (`chore(lantabura): version bump to <tag>-lb.1`) before the build:
+and nobody pulls it. Commit the bump (`chore(lantabura): version bump to <tag>-lb.<N>`) before the build:
 `build-images.sh --push` refuses a dirty tree, and the image label records the commit.
 
 ## 6. Build, then verify
 
 ```bash
-lantabura/scripts/build-images.sh 1        # local only: builds web, proxy, realtime as <tag>-lb.1 (no --push)
+lantabura/scripts/build-images.sh <N>      # local only: builds web, proxy, realtime as <tag>-lb.<N> (no --push)
 ```
 
 `--push` is a registry action: not without permission. A failing build is a stop. The proxy build runs
