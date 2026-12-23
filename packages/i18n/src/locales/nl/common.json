@@ -261,7 +261,7 @@
   "back_to_home": "Terug naar start",
   "workspace_name": "werkruimte-naam",
   "deactivate_your_account": "Deactiveer je account",
-  "deactivate_your_account_description": "Zodra je account is gedeactiveerd, kun je geen werkitems meer toegewezen krijgen en word je niet meer gefactureerd voor je werkruimte. Om je account opnieuw te activeren, heb je een uitnodiging voor een werkruimte op dit e-mailadres nodig.",
+  "deactivate_your_account_description": "Zodra je account is gedeactiveerd, kun je geen werkitems meer toegewezen krijgen. Om je account opnieuw te activeren, heb je een uitnodiging voor een werkruimte op dit e-mailadres nodig.",
   "deactivating": "Deactiveren",
   "confirm": "Bevestigen",
   "confirming": "Bevestigen",
@@ -945,6 +945,14 @@
       "loading": "Voorbeeld laden",
       "not_available": "Voor dit bestand is geen voorbeeld beschikbaar. Download het om de inhoud te bekijken.",
       "load_failed": "Het bestand kon niet worden geladen ({reason})."
+    },
+    "release_notes": {
+      "added": "Nieuw",
+      "improved": "Verbeterd",
+      "fixed": "Opgelost",
+      "release": "Update {number}",
+      "close": "Nieuws sluiten",
+      "unread_hint": "{label}: er zijn ongelezen updates"
     }
   }
 }

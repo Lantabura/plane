@@ -6,8 +6,7 @@
 
 import React, { useState } from "react";
 import { observer } from "mobx-react";
-import { HelpOutline, PagesOutline, UserAltOutline } from "@makeplane/propel/icons";
-import { TALK_TO_SALES_URL } from "@plane/constants";
+import { PagesOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 // ui
 import { Icon } from "@makeplane/propel/components/icon";
@@ -15,8 +14,8 @@ import { Menu, MenuContent, MenuFooter, MenuItem, MenuSeparator, MenuTrigger } f
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { IconButton } from "@makeplane/propel/elements/icon-button";
 // components
-import { ProductUpdatesModal } from "@/components/global";
-import { PlaneVersionNumber } from "@/components/global/version-number";
+// lantabura: our own release notes and version
+import { HelpIcon, PlaneVersionNumber, ReleaseNotesDialog, useHelpLabel } from "@/lantabura/release-notes";
 // hooks
 import { usePowerK } from "@/hooks/store/use-power-k";
 
@@ -24,12 +23,14 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
   // store hooks
   const { t } = useTranslation();
   const { toggleShortcutsListModal } = usePowerK();
+  const helpLabel = useHelpLabel(); // lantabura: names the unread release notes
   // states
   const [isProductUpdatesModalOpen, setProductUpdatesModalOpen] = useState(false);
 
   return (
     <>
-      <ProductUpdatesModal isOpen={isProductUpdatesModalOpen} handleClose={() => setProductUpdatesModalOpen(false)} />
+      {/* lantabura: replaces ProductUpdatesModal */}
+      <ReleaseNotesDialog isOpen={isProductUpdatesModalOpen} handleClose={() => setProductUpdatesModalOpen(false)} />
 
       <Menu>
         <Tooltip label={t("power_k.group_titles.help")} side="bottom">
@@ -38,10 +39,11 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
               <IconButton
                 variant="ghost"
                 size="md"
-                aria-label={t("power_k.group_titles.help")}
+                aria-label={helpLabel(t("power_k.group_titles.help"))}
                 render={<button type="button" className="data-popup-open:bg-layer-transparent-active" />}
               >
-                <HelpOutline className="size-4.5" />
+                {/* lantabura: the icon with a dot for unread release notes */}
+                <HelpIcon />
               </IconButton>
             }
           />
@@ -60,18 +62,10 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
             label={t("documentation")}
             onClick={() => window.open("https://go.plane.so/p-docs", "_blank")}
           />
-          <MenuItem
-            icon={<Icon icon={UserAltOutline} tint="secondary" />}
-            label={t("contact_sales")}
-            onClick={() => window.open(TALK_TO_SALES_URL, "_blank", "noopener,noreferrer")}
-          />
+          {/* lantabura: no Contact sales here and no Forum at the end */}
           <MenuSeparator />
           <MenuItem label={t("keyboard_shortcuts")} onClick={() => toggleShortcutsListModal(true)} />
           <MenuItem label={t("whats_new")} onClick={() => setProductUpdatesModalOpen(true)} />
-          <MenuItem
-            label="Forum"
-            onClick={() => window.open("https://forum.plane.so", "_blank", "noopener,noreferrer")}
-          />
         </MenuContent>
       </Menu>
     </>

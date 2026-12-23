@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable promise/always-return -- lantabura: warnings in upstream code, which block a commit that touches this file */
 
 import { observer } from "mobx-react";
 import Link from "next/link";
@@ -135,20 +136,7 @@ function WorkspaceInvitationPage() {
                     render={<Link href="/" />}
                   />
                   <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                    <AnchorButton
-                      variant="secondary"
-                      size="md"
-                      href="https://github.com/makeplane"
-                      external
-                      label="Star us on GitHub"
-                    />
-                    <AnchorButton
-                      variant="secondary"
-                      size="md"
-                      href="https://forum.plane.so"
-                      external
-                      label="Join our community of active creators"
-                    />
+                    {/* lantabura: without Plane's GitHub and forum buttons */}
                     <AnchorButton
                       variant="secondary"
                       size="md"

@@ -261,7 +261,7 @@
   "back_to_home": "回到首頁",
   "workspace_name": "工作區名稱",
   "deactivate_your_account": "停用您的帳號",
-  "deactivate_your_account_description": "一旦停用，您將無法被指派工作事項，並且不會被收費。若要重新啟用帳號，您需要使用此電子郵件地址收到工作區的邀請。",
+  "deactivate_your_account_description": "一旦停用，您將無法被指派工作事項。若要重新啟用帳號，您需要使用此電子郵件地址收到工作區的邀請。",
   "deactivating": "停用中",
   "confirm": "確認",
   "confirming": "確認中",
@@ -945,6 +945,14 @@
       "loading": "正在載入預覽",
       "not_available": "此檔案無法預覽。請下載檔案以查看內容。",
       "load_failed": "無法載入檔案（{reason}）。"
+    },
+    "release_notes": {
+      "added": "新增",
+      "improved": "改善",
+      "fixed": "修正",
+      "release": "更新 {number}",
+      "close": "關閉更新清單",
+      "unread_hint": "{label}：有未讀的更新"
     }
   }
 }

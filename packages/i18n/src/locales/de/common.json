@@ -261,7 +261,7 @@
   "back_to_home": "Zurück zur Startseite",
   "workspace_name": "arbeitsbereich-name",
   "deactivate_your_account": "Ihr Konto deaktivieren",
-  "deactivate_your_account_description": "Nach der Deaktivierung können Ihnen keine Arbeitselemente mehr zugewiesen werden, und es fallen keine Gebühren für den Arbeitsbereich an. Um Ihr Konto wieder zu aktivieren, benötigen Sie eine Einladung zu einem Arbeitsbereich an diese E-Mail-Adresse.",
+  "deactivate_your_account_description": "Nach der Deaktivierung können Ihnen keine Arbeitselemente mehr zugewiesen werden. Um Ihr Konto wieder zu aktivieren, benötigen Sie eine Einladung zu einem Arbeitsbereich an diese E-Mail-Adresse.",
   "deactivating": "Wird deaktiviert",
   "confirm": "Bestätigen",
   "confirming": "Wird bestätigt",
@@ -945,6 +945,14 @@
       "loading": "Vorschau wird geladen",
       "not_available": "Für diese Datei ist keine Vorschau verfügbar. Lade sie herunter, um den Inhalt anzusehen.",
       "load_failed": "Die Datei konnte nicht geladen werden ({reason})."
+    },
+    "release_notes": {
+      "added": "Neu",
+      "improved": "Verbessert",
+      "fixed": "Behoben",
+      "release": "Update {number}",
+      "close": "Neuigkeiten schließen",
+      "unread_hint": "{label}: ungelesene Neuigkeiten"
     }
   }
 }

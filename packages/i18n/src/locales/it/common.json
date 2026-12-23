@@ -261,7 +261,7 @@
   "back_to_home": "Torna alla home",
   "workspace_name": "nome-spazio-di-lavoro",
   "deactivate_your_account": "Disattiva il tuo account",
-  "deactivate_your_account_description": "Una volta disattivato, non potrai più essere assegnato a elementi di lavoro né addebitato per il tuo spazio di lavoro. Per riattivare il tuo account, avrai bisogno di un invito a uno spazio di lavoro associato a questo indirizzo email.",
+  "deactivate_your_account_description": "Una volta disattivato, non potrai più essere assegnato a elementi di lavoro. Per riattivare il tuo account, avrai bisogno di un invito a uno spazio di lavoro associato a questo indirizzo email.",
   "deactivating": "Disattivazione in corso",
   "confirm": "Conferma",
   "confirming": "Conferma in corso",
@@ -945,6 +945,14 @@
       "loading": "Caricamento anteprima",
       "not_available": "L'anteprima non è disponibile per questo file. Scaricalo per vederne il contenuto.",
       "load_failed": "Impossibile caricare il file ({reason})."
+    },
+    "release_notes": {
+      "added": "Nuovo",
+      "improved": "Migliorato",
+      "fixed": "Corretto",
+      "release": "Aggiornamento {number}",
+      "close": "Chiudi novità",
+      "unread_hint": "{label}: ci sono novità non lette"
     }
   }
 }

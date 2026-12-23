@@ -7,7 +7,7 @@
 import React from "react";
 import { AuthRoot } from "@/components/account/auth-forms/auth-root";
 import type { EAuthModes } from "@/helpers/authentication.helper";
-import { AuthFooter } from "./footer";
+import { AuthFooter } from "@/lantabura/branding/hidden"; // lantabura: hidden
 import { AuthHeader } from "./header";
 
 type AuthBaseProps = {

@@ -261,7 +261,7 @@
   "back_to_home": "返回首页",
   "workspace_name": "工作区名称",
   "deactivate_your_account": "停用您的账户",
-  "deactivate_your_account_description": "一旦停用，您将无法被分配工作项，也不会被计入工作区的账单。要重新激活您的账户，您需要收到发送到此电子邮件地址的工作区邀请。",
+  "deactivate_your_account_description": "一旦停用，您将无法被分配工作项。要重新激活您的账户，您需要收到发送到此电子邮件地址的工作区邀请。",
   "deactivating": "正在停用",
   "confirm": "确认",
   "confirming": "确认中",
@@ -945,6 +945,14 @@
       "loading": "正在加载预览",
       "not_available": "此文件无法预览。请下载文件以查看其内容。",
       "load_failed": "无法加载文件（{reason}）。"
+    },
+    "release_notes": {
+      "added": "新增",
+      "improved": "改进",
+      "fixed": "修复",
+      "release": "更新 {number}",
+      "close": "关闭更新列表",
+      "unread_hint": "{label}：有未读的更新"
     }
   }
 }

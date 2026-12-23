@@ -261,7 +261,7 @@
   "back_to_home": "Quay lại trang chủ",
   "workspace_name": "Tên không gian làm việc",
   "deactivate_your_account": "Vô hiệu hóa tài khoản của bạn",
-  "deactivate_your_account_description": "Khi đã vô hiệu hóa, bạn sẽ không được phân công công việc và sẽ không được tính vào hóa đơn của không gian làm việc. Để kích hoạt lại tài khoản, bạn cần nhận được lời mời không gian làm việc gửi đến địa chỉ email này.",
+  "deactivate_your_account_description": "Khi đã vô hiệu hóa, bạn sẽ không được phân công công việc. Để kích hoạt lại tài khoản, bạn cần nhận được lời mời không gian làm việc gửi đến địa chỉ email này.",
   "deactivating": "Đang vô hiệu hóa",
   "confirm": "Xác nhận",
   "confirming": "Đang xác nhận",
@@ -945,6 +945,14 @@
       "loading": "Đang tải xem trước",
       "not_available": "Không có bản xem trước cho tệp này. Hãy tải xuống để xem nội dung.",
       "load_failed": "Không thể tải tệp ({reason})."
+    },
+    "release_notes": {
+      "added": "Mới",
+      "improved": "Cải thiện",
+      "fixed": "Đã sửa",
+      "release": "Bản cập nhật {number}",
+      "close": "Đóng danh sách cập nhật",
+      "unread_hint": "{label}: có bản cập nhật chưa đọc"
     }
   }
 }

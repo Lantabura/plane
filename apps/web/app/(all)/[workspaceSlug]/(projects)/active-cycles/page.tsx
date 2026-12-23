@@ -12,6 +12,9 @@ import { useWorkspace } from "@/hooks/store/use-workspace";
 // local imports
 import { WorkspaceActiveCyclesUpgrade } from "@/components/active-cycles/workspace-active-cycles-upgrade";
 
+// lantabura: a teaser of a paid feature, the URL leads to Home
+export { clientLoader } from "@/lantabura/branding/redirect-to-home";
+
 function WorkspaceActiveCyclesPage() {
   const { currentWorkspace } = useWorkspace();
   // derived values

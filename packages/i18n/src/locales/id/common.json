@@ -261,7 +261,7 @@
   "back_to_home": "Kembali ke beranda",
   "workspace_name": "nama-workspace",
   "deactivate_your_account": "Nonaktifkan akun kamu",
-  "deactivate_your_account_description": "Setelah dinonaktifkan, kamu tidak bisa ditugaskan ke work item dan tidak ditagih untuk workspace. Untuk mengaktifkan akun lagi, kamu butuh undangan workspace ke alamat email ini.",
+  "deactivate_your_account_description": "Setelah dinonaktifkan, kamu tidak bisa ditugaskan ke work item. Untuk mengaktifkan akun lagi, kamu butuh undangan workspace ke alamat email ini.",
   "deactivating": "Menonaktifkan",
   "confirm": "Konfirmasi",
   "confirming": "Mengonfirmasi",
@@ -945,6 +945,14 @@
       "loading": "Memuat pratinjau",
       "not_available": "Pratinjau tidak tersedia untuk file ini. Silakan unduh file untuk melihat isinya.",
       "load_failed": "File tidak bisa dimuat ({reason})."
+    },
+    "release_notes": {
+      "added": "Baru",
+      "improved": "Lebih baik",
+      "fixed": "Diperbaiki",
+      "release": "Pembaruan {number}",
+      "close": "Tutup daftar pembaruan",
+      "unread_hint": "{label}: ada pembaruan yang belum dibaca"
     }
   }
 }

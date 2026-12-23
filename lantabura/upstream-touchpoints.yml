@@ -462,6 +462,154 @@ touchpoints:
       - "`createAttachment` deletes `attachmentsUploadStatusMap[issueId][tempId]` in `finally`, and `debouncedUpdateProgress` sets its progress"
     verify: "Acceptance r6-drop.mjs B1c: no upload row is left once the uploads end."
 
+  # ---------------------------------------------------------------- Plane's commercial interface (ui-ux/FEEDBACK-3.md)
+  - file: apps/web/components/navigation/top-navigation-root.tsx
+    markers: 1
+    feature: UX
+    purpose: "\"Star us on GitHub\" is hidden: its import points to an empty stub."
+    assumes:
+      - "`<StarUsOnGitHubLink />` is rendered without props in the top bar"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (shell-*-promo)."
+
+  - file: apps/web/components/sidebar/sidebar-wrapper.tsx
+    markers: 2
+    feature: UX
+    purpose: "The \"Community\" button (and its modal of paid plans) is hidden with a stub; `empty:hidden` drops the bar, which has no other content."
+    assumes:
+      - "`WorkspaceEditionBadge` is rendered without props as the only child of the `h-12 border-t` bar"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (shell-*-bar)."
+
+  - file: apps/web/components/workspace/sidebar/help-section/root.tsx
+    markers: 5
+    feature: UX
+    purpose: "The \"?\" menu has no Contact sales and no Forum; What's new opens the fork's release notes, with a dot on the icon, and the footer shows the fork's version."
+    assumes:
+      - "`HelpMenuRoot` holds `isProductUpdatesModalOpen`, renders `ProductUpdatesModal` with `isOpen` and `handleClose`, and `PlaneVersionNumber` in `MenuFooter`"
+      - "`HelpOutline` is the child of the trigger's IconButton"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (shell-*-help, notes-*)."
+
+  - file: packages/constants/src/settings/workspace.ts
+    markers: 1
+    feature: UX
+    purpose: "Billing & Plans has an empty `access`, which removes it from the settings sidebar, the mobile menu and the command palette."
+    assumes:
+      - "every list of `WORKSPACE_SETTINGS` filters with `allowPermissions(item.access, ...)`, which is false for an empty list"
+      - "the settings layout guards the URL with `WORKSPACE_SETTINGS_ACCESS`"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (settings-*, palette-settings)."
+
+  - file: "apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx"
+    markers: 1
+    feature: UX
+    purpose: "The URL of the hidden billing page redirects to the general settings."
+    assumes:
+      - "the page is a route module in app/routes/core.ts without a `clientLoader` of its own"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (settings-billing-*)."
+
+  - file: "apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/page.tsx"
+    markers: 1
+    feature: UX
+    purpose: "The URL of the active cycles teaser (a paid feature) redirects to Home."
+    assumes:
+      - "the page is a route module in app/routes/core.ts without a `clientLoader` of its own"
+      - "the page still is only a teaser; when upstream ships the feature in this edition, drop the redirect"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (active-cycles)."
+
+  - file: apps/web/components/power-k/config/help-commands.ts
+    markers: 2
+    feature: UX
+    purpose: "The commands for Plane's forum and bug tracker are invisible."
+    assumes:
+      - "`isVisible` hides a command from the palette, the search and the shortcuts"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (palette-*)."
+
+  - file: apps/web/components/auth-screens/auth-base.tsx
+    markers: 1
+    feature: UX
+    purpose: "\"Join 10,000+ teams\" and the company logos are hidden with a stub."
+    assumes:
+      - "`<AuthFooter />` is rendered without props"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (auth-sign-in, auth-sign-up)."
+
+  - file: apps/web/components/account/auth-forms/auth-root.tsx
+    markers: 2
+    feature: UX
+    purpose: "Plane's terms and privacy sentence is hidden with a stub."
+    assumes:
+      - "`TermsAndConditions` takes at most `authType`"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (auth-sign-in, auth-sign-up)."
+
+  - file: "apps/web/app/(all)/workspace-invitations/page.tsx"
+    markers: 2
+    feature: UX
+    purpose: "An inactive invitation shows no GitHub and forum buttons."
+    assumes:
+      - "the `AnchorButton` \"Or start from an empty project\" stays"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (auth-invitation)."
+
+  - file: "apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/page.tsx"
+    markers: 1
+    feature: UX
+    purpose: "The settings page without a project has no link to plane.so."
+    assumes:
+      - "\"Start your first project\" stays the only action"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (none in the script (needs a workspace without a project): look at the page)."
+
+  - file: apps/web/app/error/prod.tsx
+    markers: 1
+    feature: UX
+    purpose: "The error page names the administrator and has no link to Plane's support, status page and X account."
+    assumes:
+      - "`EmptyStateDetailed` takes `description` and `customButton`"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (none in the script: read the file)."
+
+  - file: apps/web/components/instance/maintenance-message.tsx
+    markers: 1
+    feature: UX
+    purpose: "The maintenance page names the administrator and has no link to Plane's support."
+    assumes:
+      - "`MaintenanceMessage` renders one heading and one text"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (none in the script: read the file)."
+
+  - file: apps/web/helpers/authentication.helper.tsx
+    markers: 1
+    feature: UX
+    purpose: "A deactivated account is sent to the administrator, not to support@plane.so."
+    assumes:
+      - "`EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED` has a `message` function"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (none in the script: read the file)."
+
+  - file: apps/web/app/root.tsx
+    markers: 3
+    feature: UX
+    purpose: "The tab title is \"Plane\" and link previews carry no slogan, image, app.plane.so URL or X account."
+    assumes:
+      - "`APP_TITLE` is the fallback title; `meta` of the root route is prerendered into index.html"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (meta-title, meta-html)."
+
+  - file: apps/web/components/onboarding/steps/profile/root.tsx
+    markers: 2
+    feature: UX
+    purpose: "New users are saved without consent to marketing e-mail; the box is hidden on a self-managed instance, so nobody agreed."
+    assumes:
+      - "`defaultValues.has_marketing_email_consent` is what a new profile is saved with"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (none in the script: read the file)."
+
+  - file: apps/web/components/navigation/project-actions-menu.tsx
+    markers: 1
+    feature: UX
+    purpose: "\"Publish project\" is hidden in the project header menu, so that nobody publishes office data by accident."
+    assumes:
+      - "the item is inside an `isAdmin && (` block"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (project-menu-header)."
+
+  - file: apps/web/components/workspace/sidebar/projects-list-item.tsx
+    markers: 1
+    feature: UX
+    purpose: "\"Publish project\" is hidden in the project's sidebar menu."
+    assumes:
+      - "the item is inside an `isAdmin && (` block"
+    verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (project-menu-sidebar)."
+
 # Upstream files and symbols the fork's code READS. No edit, no marker.
 dependencies:
   - file: apps/web/store/root.store.ts

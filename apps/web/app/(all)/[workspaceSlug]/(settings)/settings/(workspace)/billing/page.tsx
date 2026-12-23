@@ -17,6 +17,9 @@ import { useUserPermissions } from "@/hooks/store/user";
 import { BillingWorkspaceSettingsHeader } from "./header";
 import { BillingRoot } from "@/components/workspace/billing";
 
+// lantabura: hidden, the URL leads to the general settings
+export { clientLoader } from "@/lantabura/branding/redirect-to-general-settings";
+
 function BillingSettingsPage() {
   // store hooks
   const { workspaceUserInfo, allowPermissions } = useUserPermissions();

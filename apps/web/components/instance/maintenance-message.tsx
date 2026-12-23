@@ -5,14 +5,6 @@
  */
 
 export function MaintenanceMessage() {
-  const linkMap = [
-    {
-      key: "mail_to",
-      label: "Contact Support",
-      value: "mailto:support@plane.so",
-    },
-  ];
-
   return (
     <>
       <div className="flex flex-col gap-2.5">
@@ -21,22 +13,9 @@ export function MaintenanceMessage() {
         </h1>
         <span className="text-left text-body-sm-medium text-secondary">
           Some services might have failed to start. Please check your container logs to identify and resolve the issue.
-          If you&apos;re stuck, reach out to our support team for more help.
+          {/* lantabura: names the administrator instead of Plane's support */}
+          If you&apos;re stuck, please contact your administrator.
         </span>
-      </div>
-      <div className="mt-1 flex items-center justify-start gap-6">
-        {linkMap.map((link) => (
-          <div key={link.key}>
-            <a
-              href={link.value}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-body-xs-regular text-accent-primary hover:underline"
-            >
-              {link.label}
-            </a>
-          </div>
-        ))}
       </div>
     </>
   );

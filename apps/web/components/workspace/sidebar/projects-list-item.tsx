@@ -53,6 +53,7 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 // local imports
 import { HIGHLIGHT_CLASS, highlightIssueOnDrop } from "../../issues/issue-layouts/utils";
 import { ProjectNavigation } from "./project-navigation";
+import { PUBLISH_PROJECT_ENABLED } from "@/lantabura/branding/features"; // lantabura: hidden
 import { useNavigationItems } from "@/components/navigation/use-navigation-items";
 
 type Props = {
@@ -394,7 +395,7 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
                     <MenuContent side="bottom" align="start">
                       {/* TODO: Removed is_favorite logic due to the optimization in projects API */}
                       {/* publish project settings */}
-                      {isAdmin && (
+                      {PUBLISH_PROJECT_ENABLED && isAdmin && (
                         <MenuItem
                           icon={<Icon icon={ShareAltOutline} />}
                           label={t("publish_project")}

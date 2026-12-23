@@ -53,7 +53,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
         window.open("https://forum.plane.so", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      isVisible: () => false, // lantabura: hidden
       closeOnSelect: true,
     },
     {
@@ -66,7 +66,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
         window.open("https://github.com/makeplane/plane/issues/new/choose", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      isVisible: () => false, // lantabura: hidden
       closeOnSelect: true,
     },
   ];

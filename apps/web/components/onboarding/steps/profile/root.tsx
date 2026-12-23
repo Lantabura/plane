@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable no-unneeded-ternary, jsx-a11y/no-autofocus -- lantabura: warnings in upstream code, which block a commit that touches this file */
 
 import { useMemo, useState } from "react";
 import { observer } from "mobx-react";
@@ -53,7 +54,7 @@ const defaultValues: Partial<TProfileSetupFormValues> = {
   avatar_url: "",
   password: undefined,
   confirm_password: undefined,
-  has_marketing_email_consent: true,
+  has_marketing_email_consent: false, // lantabura: the box is never shown, so nobody agreed
 };
 
 export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepChange }: Props) {

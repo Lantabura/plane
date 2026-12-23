@@ -261,7 +261,7 @@
   "back_to_home": "Înapoi la început",
   "workspace_name": "nume-spațiu-de-lucru",
   "deactivate_your_account": "Dezactivează-ți contul",
-  "deactivate_your_account_description": "Odată dezactivat, nu vei mai putea primi activități sau fi taxat pentru spațiul tău de lucru. Pentru a-ți reactiva contul, vei avea nevoie de o invitație către un spațiu de lucru la această adresă de email.",
+  "deactivate_your_account_description": "Odată dezactivat, nu vei mai putea primi activități. Pentru a-ți reactiva contul, vei avea nevoie de o invitație către un spațiu de lucru la această adresă de email.",
   "deactivating": "Se dezactivează",
   "confirm": "Confirmă",
   "confirming": "Se confirmă",
@@ -945,6 +945,14 @@
       "loading": "Se încarcă previzualizarea",
       "not_available": "Previzualizarea nu este disponibilă pentru acest fișier. Descarcă-l pentru a-i vedea conținutul.",
       "load_failed": "Fișierul nu a putut fi încărcat ({reason})."
+    },
+    "release_notes": {
+      "added": "Nou",
+      "improved": "Îmbunătățit",
+      "fixed": "Remediat",
+      "release": "Actualizarea {number}",
+      "close": "Închide noutățile",
+      "unread_hint": "{label}: există noutăți necitite"
     }
   }
 }

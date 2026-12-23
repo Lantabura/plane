@@ -261,7 +261,7 @@
   "back_to_home": "Zpět na domovskou stránku",
   "workspace_name": "název-pracovního-prostoru",
   "deactivate_your_account": "Deaktivovat váš účet",
-  "deactivate_your_account_description": "Po deaktivaci nebudete moci být přiřazeni k pracovním položkám a nebude vám účtován poplatek za pracovní prostor. Pro opětovnou aktivaci účtu budete potřebovat pozvánku do pracovního prostoru na tento e-mail.",
+  "deactivate_your_account_description": "Po deaktivaci nebudete moci být přiřazeni k pracovním položkám. Pro opětovnou aktivaci účtu budete potřebovat pozvánku do pracovního prostoru na tento e-mail.",
   "deactivating": "Deaktivace",
   "confirm": "Potvrdit",
   "confirming": "Potvrzování",
@@ -945,6 +945,14 @@
       "loading": "Načítání náhledu",
       "not_available": "Náhled tohoto souboru není k dispozici. Stáhněte si ho a zobrazte jeho obsah.",
       "load_failed": "Soubor se nepodařilo načíst ({reason})."
+    },
+    "release_notes": {
+      "added": "Nové",
+      "improved": "Vylepšené",
+      "fixed": "Opravené",
+      "release": "Aktualizace {number}",
+      "close": "Zavřít novinky",
+      "unread_hint": "{label}: máte nepřečtené novinky"
     }
   }
 }

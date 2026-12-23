@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable no-shadow -- lantabura: warnings in upstream code, which block a commit that touches this file */
 
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
@@ -24,7 +25,7 @@ import {
 import { useOAuthConfig } from "@/hooks/oauth";
 import { useInstance } from "@/hooks/store/use-instance";
 // local imports
-import { TermsAndConditions } from "../terms-and-conditions";
+import { TermsAndConditions } from "@/lantabura/branding/hidden"; // lantabura: hidden
 import { AuthHeader, AuthHeaderBase } from "./auth-header";
 import { AuthFormRoot } from "./form-root";
 
