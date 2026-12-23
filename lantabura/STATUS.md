@@ -64,8 +64,8 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
   (211), CI green. C.0–C.5 as root over SSH: dump `plane-20261223-131148-pre-v1.5.1-lb.8.dump` (4.4 MB, 110 tables), no
   grants (C.2 skipped), swap diff the three image lines only, API down 120 s (13:12:28–13:14:28 UTC), 13 containers
   healthy, only the anonymous minio volume differs. The note in the app says 24 December: the deploy moved a day
-  forward after the images were pushed, and the owner chose to leave it. Four release dumps are left; deleting
-  `pre-v1.5.1-lb.5` waits for the owner's OK.
+  forward after the images were pushed, and the owner chose to leave it. `plane-20261217-011536-pre-v1.5.1-lb.5.dump` was deleted
+  with the owner's OK; three are left (`pre-v1.5.1-lb.8`, `pre-v1.5.1-lb.7.1`, `pre-v1.5.1-lb.6`).
 - **`lb.7.1` live, 2026-12-23** (UI/UX round 2 and the "..." menu fix; `lb.7` was skipped). Scheduled by the owner for
   17:00 WIB. C.0–C.5 as root over SSH: dump `plane-20261223-091601-pre-v1.5.1-lb.7.1.dump` (4.4 MB, 110 tables), no
   grants (C.2 skipped), swap diff the three image lines only, API down 115 s (10:00:22–10:02:17 UTC), 13 containers
