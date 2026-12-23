@@ -339,10 +339,11 @@ await check("project-menu-header", 'tabbed navigation: the "..." of a project ha
   const { page } = a;
   await api(a.context, "PATCH", navigation, { navigation_control_preference: "TABBED" });
   await openBoard(page);
+  // the last one: the collapsed second sidebar holds one too, outside the screen
   await page
     .locator(`xpath=//button[@aria-label="${T.projectMenu}"][not(ancestor::*[@id="main-sidebar"])]`)
     .filter({ visible: true })
-    .first()
+    .last()
     .click();
   const items = await menuItems(page);
   await closeMenu(page);

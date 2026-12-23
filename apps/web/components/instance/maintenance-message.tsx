@@ -11,9 +11,9 @@ export function MaintenanceMessage() {
         <h1 className="text-left text-h5-semibold text-primary">
           &#x1F6A7; Looks like Plane didn&apos;t start up correctly!
         </h1>
+        {/* lantabura: names the administrator instead of Plane's support */}
         <span className="text-left text-body-sm-medium text-secondary">
           Some services might have failed to start. Please check your container logs to identify and resolve the issue.
-          {/* lantabura: names the administrator instead of Plane's support */}
           If you&apos;re stuck, please contact your administrator.
         </span>
       </div>
