@@ -13,7 +13,7 @@ dc() { docker compose -f lantabura/local/docker-compose.yml "$@"; }
 ## Start
 
 ```bash
-lantabura/scripts/build-images.sh 1     # builds the three local images (the web build takes a while)
+lantabura/scripts/build-images.sh 8     # builds the three local images (the web build takes a while)
 dc up -d                                # migrate, create the DB role, seed, start
 dc logs -f seed                         # ends with the login line
 ```
@@ -47,7 +47,7 @@ dc down -v           # reset: delete the database and uploads
 - **Without your own web or realtime build** (backend smoke test; name the services so that
   `realtime` is left out):
   `WEB_IMAGE=makeplane/plane-frontend:v1.5.1 dc up -d proxy beat-worker seed db-grants`.
-- **Rebuild one image:** `IMAGES=web lantabura/scripts/build-images.sh 1 && dc up -d web`.
+- **Rebuild one image:** `IMAGES=web lantabura/scripts/build-images.sh 8 && dc up -d web`.
 - **Pages (`live`), `/spaces`, `/god-mode`:** `dc --profile extras up -d`.
 - **Another upload limit** (bytes; default 5 MB): `FILE_SIZE_LIMIT=52428800 dc up -d`. No image build. The API caches the
   value for 2 hours, so on a running stack also clear it: `dc exec plane-redis valkey-cli FLUSHALL`.

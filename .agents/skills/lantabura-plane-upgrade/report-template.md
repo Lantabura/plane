@@ -42,6 +42,7 @@ Manifest changes (`lantabura/upstream-touchpoints.yml`): <none | entries changed
 | `grants.ts`                            |        |                                                    |
 | `topics.ts`                            |        | (each warning: field, fallback accepted or mapped) |
 | `locales.ts`                           |        |                                                    |
+| `branding.ts`                          |        | (new commercial interface found, and how hidden)   |
 | `bun test lantabura/checks`            |        |                                                    |
 | `pnpm --filter=@plane/i18n sync:check` |        |                                                    |
 

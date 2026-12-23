@@ -35,7 +35,14 @@ These hold for every person and every coding agent working on the fork.
   Never comment out upstream code to replace it: the commented block still conflicts on merge, and it hides
   upstream fixes and prop changes from the typecheck.
 
-- **Before a release:** the unit tests, the four checks, `pnpm check`, and acceptance on Chromium and Firefox pass
+- **Plane's commercial interface stays hidden** for every role: selling (prices, plans, upgrades, sales) and
+  promotion (GitHub star, forum, social media, changelog). The name, the logo and the documentation links stay. Hide
+  with the pieces in `apps/web/lantabura/branding/`; `lantabura/checks/branding.ts` guards it. Never raise its
+  baseline just to get green. Scope: [`lantabura/ui-ux/FEEDBACK-3.md`](lantabura/ui-ux/FEEDBACK-3.md).
+- **Every release has a release note**, patches included: plain Indonesian for people who are not technical, in
+  `apps/web/lantabura/release-notes/notes.ts`. The owner approves the wording before the images are built
+  (`lantabura/deploy/RUNBOOK.md`, A.2); `build-images.sh` refuses a release without a note.
+- **Before a release:** the unit tests, the five checks, `pnpm check`, and acceptance on Chromium and Firefox pass
   locally. A failure is reported, never worked around or hidden by weakening a check.
 - **Subagents:** ask the owner how many and which model. The original owner allows at most two (Sonnet 5.5, high
   effort on Claude) because of the token budget.
@@ -64,6 +71,8 @@ On a new machine (Linux x86_64; the images are `linux/amd64`):
 | -------------------------------------------- | ------------------------------------------------------------ |
 | `apps/realtime/`                             | New service: polls Postgres, sends change events over SSE    |
 | `apps/web/lantabura/`                        | Frontend module that applies those events to the open pages  |
+| `apps/web/lantabura/branding/`               | Hides Plane's commercial and promotional interface           |
+| `apps/web/lantabura/release-notes/`          | The fork's own "What's new" window and its notes             |
 | `apps/web/caddy/Caddyfile`                   | No rate limit and one-year caching for `/assets/*`           |
 | `apps/proxy/Caddyfile.ce`                    | Real visitor IP from Cloudflare; routes `/realtime/*`        |
 | `lantabura/`                                 | Specification, build script, proxy image, deploy, local test |
@@ -123,8 +132,9 @@ The pieces it uses:
 
 - [`lantabura/upstream-touchpoints.yml`](lantabura/upstream-touchpoints.yml): every edit to an upstream file and
   every upstream file the fork reads. Change it in the same commit as the edit.
-- [`lantabura/checks/`](lantabura/checks/README.md): `bun run lantabura/checks/{touchpoints,grants,topics,locales}.ts`.
-  They also run in CI. `touchpoints.ts --upstream-diff <old>..<new>` says how much of the fork a release hits.
+- [`lantabura/checks/`](lantabura/checks/README.md):
+  `bun run lantabura/checks/{touchpoints,grants,topics,locales,branding}.ts`. They also run in CI.
+  `touchpoints.ts --upstream-diff <old>..<new>` says how much of the fork a release hits.
 - [`lantabura/acceptance/`](lantabura/acceptance/README.md): the acceptance criteria and the Playwright scripts
   for the local stack.
 

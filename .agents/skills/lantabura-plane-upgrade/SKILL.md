@@ -134,7 +134,7 @@ After the user answered the opening and chose the mode:
 
 [verify.md](verify.md) lists the commands. In short, all of these must pass, on the upgrade branch:
 
-- the four fork checks (`touchpoints`, `grants`, `topics`, `locales`) and `bun test lantabura/checks`;
+- the five fork checks (`touchpoints`, `grants`, `topics`, `locales`, `branding`) and `bun test lantabura/checks`;
 - `pnpm check`, `bun test` in `apps/realtime`, `pnpm --filter=web test`, `pnpm --filter=@plane/i18n sync:check`;
 - new English keys translated to Indonesian (`.claude/skills/translate/SKILL.md`, path given explicitly
   because your tool may not load it, plus the fork's rules in `lantabura/R-ID.md`);
@@ -142,6 +142,18 @@ After the user answered the opening and chose the mode:
 - `lantabura/acceptance` on Chromium and on Firefox against the local stack of the new version.
 
 A `topics.ts` warning is a judgement call: read it, decide, and put the decision in the report.
+
+**New commercial interface.** The fork hides everything Plane shows for its own business (prices, upgrades, sales,
+GitHub star, forum, changelog; `lantabura/ui-ux/FEEDBACK-3.md`). After the upgrade, look for new ones: run
+`branding.ts`, read the release notes, and walk through the sidebar, the top bar, the "?" menu, the settings, the
+command palette and the sign-in page on the local stack. Hide what you find the same way
+(`apps/web/lantabura/branding/`), and extend the check. Never just raise the baseline `lantabura/checks/branding.yml`
+to get green: an entry is only right for what a user cannot reach or what is kept on purpose.
+
+**Release note.** `build-images.sh <N>` refuses to build unless the note for `lb.<N>` is the first one in
+`apps/web/lantabura/release-notes/notes.ts`. Draft it before the first image build (RUNBOOK A.2).
+Numbering restarts at `lb.1` with a new tag, while the notes already hold an `lb.1` and their unit test wants every
+version once, newest first: ask the owner how to number this release before you build.
 
 ## 6. Overlap with upstream features
 

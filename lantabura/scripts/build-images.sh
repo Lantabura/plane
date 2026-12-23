@@ -8,6 +8,9 @@
 # --push always needs all three and a clean git tree. It never pushes `latest` and
 # never overwrites a tag that already exists in the registry, so a rollback to an
 # older lb.<N> always gets the same image.
+#
+# The note for lb.<N> must be the first one in apps/web/lantabura/release-notes/notes.ts, because the app shows
+# that version and that text.
 set -euo pipefail
 
 PLANE_VERSION="v1.5.1"
@@ -37,6 +40,22 @@ TAG="${PLANE_VERSION}-lb.${N}"
 REVISION="$(git rev-parse HEAD)"
 DIRTY=""
 [[ -z "$(git status --porcelain)" ]] || DIRTY=1
+
+# grep, not bun: a build machine may lack bun. `|| true` keeps "no match" from ending the script without a message.
+NOTES="apps/web/lantabura/release-notes/notes.ts"
+[[ -f "$NOTES" ]] || {
+  echo "$NOTES is missing: lb.${N} needs a release note." >&2
+  exit 1
+}
+NOTE_VERSIONS="$(grep -oE '^[[:space:]]*version: "[^"]+"' "$NOTES" | cut -d'"' -f2 || true)"
+if ! grep -qxF "lb.${N}" <<<"$NOTE_VERSIONS"; then
+  echo "No release note for lb.${N} in $NOTES. Write it, get the owner's OK on the wording, then build." >&2
+  exit 1
+fi
+if [[ "${NOTE_VERSIONS%%$'\n'*}" != "lb.${N}" ]]; then
+  echo "The first release note in $NOTES is ${NOTE_VERSIONS%%$'\n'*}, not lb.${N}. The newest release comes first." >&2
+  exit 1
+fi
 
 image_ref() { echo "${REGISTRY}/plane-$1:${TAG}"; }
 

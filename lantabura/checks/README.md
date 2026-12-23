@@ -9,6 +9,7 @@ bun run lantabura/checks/touchpoints.ts
 bun run lantabura/checks/grants.ts
 bun run lantabura/checks/topics.ts
 bun run lantabura/checks/locales.ts
+bun run lantabura/checks/branding.ts
 bun test lantabura/checks          # the checks' own unit tests (fixtures in tests/fixtures)
 ```
 
@@ -97,6 +98,31 @@ languages). Missing or extra keys fail.
 collisions between namespaces. It needs `pnpm install`, so this script is standalone (it only reads JSON)
 and the skill runs both. Fix missing Indonesian keys with `.claude/skills/translate/SKILL.md` and the
 fork's rules in `lantabura/R-ID.md` ("kamu", terms kept in English).
+
+## `branding.ts`
+
+Plane's own commercial and promotional interface stays hidden
+([`FEEDBACK-3.md`](../ui-ux/FEEDBACK-3.md)). The check reads `apps/web` and `packages/*/src` (no tests, generated or
+locale files, comments ignored) and compares them with the baseline [`branding.yml`](branding.yml).
+
+**Errors:**
+
+- _Importers:_ the files that import a commercial component (alias, relative, dynamic, or through a barrel file)
+  differ from the baseline, or `apps/web` has a new file with a commercial name (`upgrade`, `billing`, `pro`, ...).
+- _Links:_ a file mentions one of Plane's commercial, social or support addresses, or a constant for one, more
+  often than the baseline says.
+- _Dormant teasers:_ something upstream ships switched off could wake up (bulk operations banner, "Pro" badges,
+  the AI menu, active cycles in the navigation, the marketing box).
+- _Hides:_ one of the fork's hides is undone (billing, the two redirects, the empty components, the Forum and Report
+  a bug commands, "Publish project", marketing consent, page metadata, the deactivate account text).
+- A rule finds nothing where something must be: upstream moved or renamed it. Find the new place, hide it there,
+  then update the rule in `lib/branding.ts`.
+
+**Warning:** fewer links than the baseline. Lower the baseline, so they cannot come back unseen.
+
+After an upgrade, **hide first**. Add a baseline entry only for something that a user cannot reach or that is kept on
+purpose (documentation), and say which in its reason. The check does not see text inside images, wording in locale
+files, or what the `@makeplane/propel` package renders: look at the pages too.
 
 ## Adding a check
 

@@ -33,9 +33,17 @@ TO=v1.5.1-lb.$N; FROM=v1.5.1-lb.$M
 ## A. Laptop
 
 1. **Done and green.** On the release branch (`lantabura/v1.5.1-realtime`, or a branch cut from it), the work is
-   merged and these pass: `bun test` in `apps/realtime`, `pnpm --filter=web test`, the four checks in
+   merged and these pass: `bun test` in `apps/realtime`, `pnpm --filter=web test`, the five checks in
    `lantabura/checks` (plus `bun test lantabura/checks`), `pnpm check`, `pnpm --filter=@plane/i18n sync:check`.
-2. **Name the release in the compose** and commit it, so the image, the compose and the git tag name one commit:
+2. **Release note, then the compose.** Both are committed before the images are built, patches included.
+
+   Draft the note in `apps/web/lantabura/release-notes/notes.ts`, as the first entry (`version: "lb.<N>"`): plain
+   Indonesian for people who are not technical, what a user can do now, no component names, file names or commit
+   language. Show the text to the owner, **get their OK on the wording**, set the date to the day of the deploy, and
+   commit it. `build-images.sh` refuses a release whose note is missing or not the first. If the deploy moves to
+   another day before the push, correct the date and build again.
+
+   Name the release in the compose, so the image, the compose and the git tag name one commit:
 
    ```bash
    sed -i "s/:$FROM'/:$TO'/" lantabura/deploy/compose.yml

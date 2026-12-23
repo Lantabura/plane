@@ -151,6 +151,28 @@ reloaded.
 | 3   | A copy is the first of its list or column in every sorting, at once and when the board is loaded again; sorted by hand it is saved there. | `top-list-*`, `top-kanban-*`, `top-later-page`; unit                                          |
 | 4   | Delete deletes the work item.                                                                                                             | `delete`                                                                                      |
 
+## Branding and release notes (`v1.5.1-lb.8`)
+
+Scope: [`lantabura/ui-ux/FEEDBACK-3.md`](../ui-ux/FEEDBACK-3.md). Plane's selling and promotion is hidden for every role, and
+"What's new?" shows the fork's own release notes. All ids are of script `r9-branding.mjs`.
+
+| #   | Criterion                                                                                                                          | Covered by                                                          |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1   | Admin and member: no GitHub star, no "Community", no bar under the sidebar; the "?" menu has three entries and the fork's version. | `shell-admin-*`, `shell-member-*`                                   |
+| 2   | Billing is in no menu; its address ends on the general settings and never shows a price.                                           | `settings-nav`, `settings-billing-admin`, `settings-billing-member` |
+| 3   | The address of the active cycles teaser ends on Home.                                                                              | `active-cycles`                                                     |
+| 4   | Command palette (Ctrl+K and top bar): no forum, bug report or billing; documentation and shortcuts are found.                      | `palette-modal`, `palette-topbar`, `palette-settings`               |
+| 5   | Neither "..." menu of a project offers Publish.                                                                                    | `project-menu-sidebar`, `project-menu-header`                       |
+| 6   | Release notes: a dot until they are opened, newest first, nothing from plane.so, Escape closes, fits 375 px.                       | `notes-*`                                                           |
+| 7   | Signed out: no advertising, terms or privacy, signing in works; an invalid invitation leads home.                                  | `auth-sign-in`, `auth-sign-up`, `auth-invitation`                   |
+| 8   | Tab titles without the slogan; the served HTML has no preview image, address or account of Plane.                                  | `meta-title`, `meta-html`                                           |
+| 9   | Home, board, project and profile settings: no visible link to Plane's site or social pages, documentation excepted.                | `links-*`                                                           |
+| -   | No console errors.                                                                                                                 | `9-console`                                                         |
+
+Manual: the error page, the maintenance page and the message for a deactivated account name the administrator; project
+settings without any project; the Deactivate account dialog; a new user is saved with marketing consent `false`; the
+wording of the newest release note.
+
 ## Failing criterion
 
 A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work

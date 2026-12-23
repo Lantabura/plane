@@ -68,6 +68,10 @@ jobs:
       - name: locales
         run: bun run lantabura/checks/locales.ts
 
+      # Plane's commercial and promotional interface stays hidden.
+      - name: branding
+        run: bun run lantabura/checks/branding.ts
+
   web:
     name: web (vitest)
     runs-on: ubuntu-latest

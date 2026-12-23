@@ -11,6 +11,7 @@ bun run lantabura/checks/touchpoints.ts
 bun run lantabura/checks/grants.ts
 bun run lantabura/checks/topics.ts
 bun run lantabura/checks/locales.ts
+bun run lantabura/checks/branding.ts   # new commercial interface: hide it, do not raise the baseline
 bun test lantabura/checks
 pnpm --filter=@plane/i18n sync:check
 (cd apps/realtime && bun test)
@@ -108,7 +109,7 @@ answers 502; `dc start realtime`; health `ok` after a few seconds) and the `prof
 "half done: server side only"; the browser catch-up stays "needs a person".
 
 The CI workflow `.github/workflows/lantabura-tests.yml` runs a subset of section 1 (`bun test` in `apps/realtime`,
-the four checks plus `bun test lantabura/checks`, `pnpm --filter=web test`). Running section 1 covers it; say so in the
+the five checks plus `bun test lantabura/checks`, `pnpm --filter=web test`). Running section 1 covers it; say so in the
 report instead of running the steps twice.
 
 Stop the stack when done: `dc down -v` (and the dump deletion above).

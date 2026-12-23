@@ -1,0 +1,199 @@
+# Where Plane's commercial and promotional interface still exists in the code, and why it never shows.
+#
+# Read by lantabura/checks/branding.ts. After an upstream upgrade, a new use or a new link fails the check:
+# HIDE it first (lantabura/ui-ux/FEEDBACK-3.md). An entry here is only right for something a user cannot
+# reach, or that is kept on purpose, and its reason must say which of the two.
+#
+#   components    path (a file, or a folder ending with `/`), what it is, and every file outside it that
+#                 imports it, directly or through a barrel file, with the reason why that is fine
+#   other_files   files of apps/web with a commercial name that are no component of the list above
+#   links         files that mention an address or a constant of Plane's own pages: how often, and why.
+#                 All pages of docs.plane.so count as one address; comments do not count
+
+components:
+  - path: apps/web/app/(all)/[workspaceSlug]/(projects)/star-us-link.tsx
+    what: '"Star us on GitHub" in the top bar'
+    importers: {}
+  - path: apps/web/components/workspace/edition-badge.tsx
+    what: '"Community" at the bottom of the sidebar, opens the price modal'
+    importers: {}
+  - path: apps/web/components/auth-screens/footer.tsx
+    what: '"Join 10,000+ teams" on the sign-in pages'
+    importers: {}
+  - path: apps/web/components/account/terms-and-conditions.tsx
+    what: Plane's terms and privacy policy on the sign-in pages
+    importers: {}
+  - path: apps/web/components/common/latest-feature-block.tsx
+    what: a banner that leads to Plane's changelog
+    importers: {}
+  - path: apps/web/components/license/
+    what: the modal of paid plans and its cards
+    importers:
+      apps/web/components/workspace/edition-badge.tsx: commercial itself, no importers
+      apps/web/components/workspace/billing/comparison/plan-detail.tsx: commercial itself, behind the billing redirect
+  - path: apps/web/components/workspace/billing/
+    what: the "Billing & Plans" page
+    importers:
+      apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx: the URL redirects to General
+  - path: apps/web/components/workspace/upgrade-badge.tsx
+    what: the "Pro" badge
+    importers:
+      apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/header.tsx: the URL redirects to Home
+      apps/web/components/estimates/create/stage-one.tsx: dormant, a paid estimate system is skipped before the badge
+      apps/web/components/project/settings/features-list.tsx: dormant, isPro is false for every feature
+      apps/web/components/workspace/sidebar/extended-sidebar-item.tsx: dormant, only for active_cycles, which is not in the navigation
+      apps/web/components/workspace/sidebar/workspace-menu-item.tsx: dormant, only used by SidebarWorkspaceMenu, which nobody imports
+  - path: apps/web/components/active-cycles/workspace-active-cycles-upgrade.tsx
+    what: the teaser of active cycles
+    importers:
+      apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/page.tsx: the URL redirects to Home
+  - path: apps/web/components/common/pro-icon.tsx
+    what: the "Pro" icon
+    importers:
+      apps/web/components/active-cycles/workspace-active-cycles-upgrade.tsx: commercial itself, behind the active-cycles redirect
+  - path: apps/web/components/issues/bulk-operations/
+    what: the "Upgrade to One" banner under a selection of work items
+    importers:
+      apps/web/components/gantt-chart/chart/main-content.tsx: dormant, useBulkOperationStatus is false, so nothing can be selected
+      apps/web/components/issues/issue-layouts/list/default.tsx: dormant, useBulkOperationStatus is false, so nothing can be selected
+      apps/web/components/issues/issue-layouts/spreadsheet/spreadsheet-view.tsx: dormant, useBulkOperationStatus is false, so nothing can be selected
+  - path: apps/web/components/global/product-updates/
+    what: Plane's own changelog window, with links to its pages, forum and support
+    importers:
+      apps/web/components/global/index.ts: barrel file, nobody imports the window from it (the fork has its own release notes)
+  - path: apps/web/components/onboarding/steps/profile/consent.tsx
+    what: the box for Plane's marketing e-mail
+    importers:
+      apps/web/components/onboarding/steps/profile/root.tsx: dormant, only on Plane Cloud (is_self_managed), and the default is false
+  - path: apps/web/components/project/publish-project/
+    what: the window that makes a project public
+    importers:
+      apps/web/components/navigation/tab-navigation-root.tsx: dormant, only opened from the menu item behind PUBLISH_PROJECT_ENABLED
+      apps/web/components/workspace/sidebar/projects-list-item.tsx: dormant, only opened from the menu item behind PUBLISH_PROJECT_ENABLED
+
+other_files:
+  apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx: route file, the URL redirects to General
+  apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/header.tsx: header of the redirected billing page
+  apps/web/hooks/use-bulk-operation-status.ts: the switch that keeps bulk operations off, checked on its own
+
+links:
+  - file: apps/web/app/(all)/[workspaceSlug]/(projects)/star-us-link.tsx
+    mentions:
+      github.com/makeplane/plane: 1
+    reason: hidden component, no importers
+  - file: apps/web/components/account/terms-and-conditions.tsx
+    mentions:
+      plane.so/legals/terms-and-conditions: 1
+      plane.so/legals/privacy-policy: 1
+    reason: hidden component, no importers
+  - file: apps/web/components/active-cycles/workspace-active-cycles-upgrade.tsx
+    mentions:
+      MARKETING_PRICING_PAGE_LINK: 2
+    reason: behind the active-cycles redirect
+  - file: apps/web/components/common/latest-feature-block.tsx
+    mentions:
+      plane.so/changelog: 1
+    reason: dormant, no importers
+  - file: apps/web/components/estimates/root.tsx
+    mentions:
+      docs.plane.so: 1
+    reason: documentation, kept on purpose
+  - file: apps/web/components/global/product-updates/fallback.tsx
+    mentions:
+      plane.so/changelog: 2
+    reason: hidden component, no importers
+  - file: apps/web/components/global/product-updates/footer.tsx
+    mentions:
+      go.plane.so/p-docs: 1
+      go.plane.so/p-changelog: 1
+      support@plane.so: 1
+      forum.plane.so: 1
+      plane.so/pages: 1
+    reason: hidden component, no importers
+  - file: apps/web/components/inbox/sidebar/inbox-list-item.tsx
+    mentions:
+      intake@plane.so: 1
+    reason: compares the address of the intake bot, never shown
+  - file: apps/web/components/issues/bulk-operations/root.tsx
+    mentions:
+      MARKETING_PLANE_ONE_PAGE_LINK: 2
+    reason: dormant, useBulkOperationStatus is false
+  - file: apps/web/components/license/modal/card/plan-upgrade.tsx
+    mentions:
+      TALK_TO_SALES_URL: 2
+    reason: hidden component, the price modal has no way in
+  - file: apps/web/components/license/modal/upgrade-modal.tsx
+    mentions:
+      SUBSCRIPTION_REDIRECTION_URLS: 2
+      SUBSCRIPTION_WEBPAGE_URLS: 4
+      TALK_TO_SALES_URL: 2
+    reason: hidden component, the price modal has no way in
+  - file: apps/web/components/power-k/config/help-commands.ts
+    mentions:
+      docs.plane.so: 1
+      forum.plane.so: 1
+      github.com/makeplane/plane/issues/new/choose: 1
+    reason: documentation is kept on purpose; the forum and bug commands have isVisible false
+  - file: apps/web/components/workspace/billing/comparison/plan-detail.tsx
+    mentions:
+      SUBSCRIPTION_REDIRECTION_URLS: 2
+      TALK_TO_SALES_URL: 2
+    reason: behind the billing redirect
+  - file: apps/web/components/workspace/billing/comparison/plans.tsx
+    mentions:
+      plane.so/talk-to-sales: 1
+    reason: behind the billing redirect
+  - file: apps/web/components/workspace/sidebar/help-section/root.tsx
+    mentions:
+      go.plane.so/p-docs: 1
+    reason: documentation, kept on purpose
+  - file: packages/constants/src/endpoints.ts
+    mentions:
+      WEBSITE_URL: 1
+      plane.so: 1
+      SUPPORT_EMAIL: 1
+      support@plane.so: 1
+      MARKETING_PRICING_PAGE_LINK: 1
+      plane.so/pricing: 1
+      MARKETING_CONTACT_US_PAGE_LINK: 1
+      plane.so/contact: 1
+      MARKETING_PLANE_ONE_PAGE_LINK: 1
+      plane.so/one: 1
+    reason: definitions only, each use is listed here
+  - file: packages/constants/src/metadata.ts
+    mentions:
+      SITE_NAME: 1
+      SITE_TITLE: 1
+      SITE_DESCRIPTION: 1
+      SITE_KEYWORDS: 1
+      SITE_URL: 1
+      TWITTER_USER_NAME: 1
+      app.plane.so: 2
+      plane.so: 1
+      planepowers: 1
+      SPACE_SITE_NAME: 1
+      SPACE_SITE_TITLE: 1
+      SPACE_SITE_DESCRIPTION: 1
+      SPACE_SITE_KEYWORDS: 1
+      SPACE_SITE_URL: 1
+      SPACE_TWITTER_USER_NAME: 1
+    reason: definitions only, apps/web uses none of them
+  - file: packages/constants/src/payment.ts
+    mentions:
+      TALK_TO_SALES_URL: 9
+      SUBSCRIPTION_REDIRECTION_URLS: 1
+      SUBSCRIPTION_WEBPAGE_URLS: 1
+      plane.so/talk-to-sales: 1
+      app.plane.so/upgrade/pro/self-hosted: 2
+      app.plane.so/upgrade/business/self-hosted: 2
+      plane.so/pro: 1
+      plane.so/business: 2
+    reason: definitions only, each use is listed here
+  - file: packages/constants/src/settings/docs.ts
+    mentions:
+      docs.plane.so: 10
+    reason: documentation, kept on purpose (the Docs buttons on settings pages)
+  - file: packages/utils/src/get-icon-for-link.ts
+    mentions:
+      linkedin.com: 1
+    reason: picks an icon for a link that a user added
