@@ -1,78 +1,81 @@
-# UI/UX feedback, round 2 (planned for `lb.7`)
+# UI/UX feedback, round 2 (release `lb.7`)
 
-Status: **requirements proposed on 2026-12-23, not built yet**. The open decisions at the end wait for the owner.
-Work branch `lantabura/ui-ux-feedback`. Round 1: `FEEDBACK-1.md`.
+Scoped with the owner on 2026-12-23. Work branch `lantabura/ui-ux-feedback`. Round 1: `FEEDBACK-1.md`.
+`lb.7` holds only this; later feedback goes to `lb.8`.
 
-## Request
+## Request and scope
 
-The owner, 2026-12-23: bring the drag and drop UI/UX of round 1 to the comment box.
-
-## Today (read in the code, not yet reproduced in a browser)
-
-- The comment editor (`LiteTextEditor`) already takes dropped images through the same upstream handler as the
-  description (`packages/editor/src/plugins/drop.ts`). It has the problems round 1 fixed there: no overlay, an
-  image splits the line under the pointer, a drop outside the text is not inserted, other files get no message.
-- A file dragged over the work item lights up the description and the attachments, not the comment box.
-- The API accepts only JPEG, PNG, WebP and GIF as comment assets (`apps/api/plane/app/views/asset/v2.py`). There is
-  no attachment that belongs to a comment.
-- **Sending too early.** The editor keeps one `uploadInProgress` flag for all images. With several images the first
-  one to finish clears it, so Comment and Enter work again while others still upload, and the comment is saved
-  with images that have no source. The description saves again after each upload; a comment is sent once.
-
-## Where it applies
-
-Both comment editors, on the full work item page and in the peek view:
-
-- the new comment box (`components/comments/comment-create.tsx`), on the All and Comments tabs;
-- the edit form of an existing comment (`components/comments/card/edit-form.tsx`), while it is open.
-
-Intake renders the same components, so it gets them too. A comment that is only shown, and an archived work item,
-is not a target.
+Bring the drag and drop UI/UX of round 1 to the comment box: the new comment and the edit form, on the full work
+item page, in the peek view and in Intake. In Intake the description and the attachments get the round 1 behaviour
+too. No backend change: the API takes only JPEG, PNG, WebP and GIF as comment assets, so every other file becomes an
+attachment of the work item, linked from the comment.
 
 ## A. Overlay
 
-- The whole comment box is the target, toolbar and button included. Its overlay shows together with the other two,
-  with the same look, emphasis under the pointer, and removal on drop, leave and Esc.
-- Caption: "Insert into the comment · Images JPG, PNG, WebP, GIF". The composer is low: the text must fit without
-  the page jumping when a drag starts.
-- Other files: "Comments accept images only"; a mix: "Only the images will be inserted into the comment".
+- Dragging a file shows the overlays of the description, the attachments and the comment box together. The whole
+  comment box is the target, toolbar and button included. No substitute when the box is not on screen.
+- It accepts every file, so it has no warning tone. Caption: images show in the comment, other files go to
+  Attachments, max X MB per file, up to 10 files.
 
-## B. Drop
+## B. Files dropped on or pasted into a comment
 
-- Images go on their own line under the line under the pointer, or at the end; several go one under the other.
-- In an empty comment the image comes first, without a blank line above it.
-- Up to 10 images per drop. Too large or too many: skipped with the round 1 toasts, not the editor's English
-  `alert()`; the rest is inserted.
-- Other files are not inserted; a toast says so and points to Attachments (open decision 1).
-- Text already typed stays, and nothing is sent by the drop itself.
+| File                                                          | Result                                                               |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| JPG, PNG, WebP, GIF                                           | Image in the comment, not in Attachments                             |
+| Any other type                                                | Uploaded to Attachments; the comment gets a link "📎 name" to it     |
+| Over the size limit, or past 10 per drop (all types together) | Skipped, with the round 1 toasts                                     |
+| Upload failed or refused by the API                           | Taken out of the comment, one toast with the count; the rest is kept |
 
-## C. Sending waits for every image
+- Drop: each on its own line under the top-level block under the pointer, or at the end. In an empty comment the first
+  one comes first, without a blank line above. Paste: at the cursor.
+- While a file uploads, the comment box shows "Uploading name…"; the link appears when the upload is done.
+- Comment, Save and Enter stay blocked until every upload of that comment has ended. (Upstream clears its one
+  `uploadInProgress` flag when the first of several images ends, so a comment could be sent with broken images.)
+  Holds for images from the toolbar button too.
+- Everybody who can comment can attach this way, also where the attachments section is read-only for them (the API
+  allows it).
 
-- Comment, Save and Enter stay blocked until all uploads of that comment have ended.
-- A failed upload does not block forever: a toast says how many images failed, and they are not sent as broken images.
-- Holds for images from a drop, a paste and the toolbar button.
+## C. The link
 
-## How
+- A plain click opens the lightbox of round 1; a click with a modifier key downloads, as does the link in an e-mail.
+- Removing the link or the comment, or never sending it, does not delete the attachment (undo would bring back a dead
+  link, other comments may link it, and only an admin or the uploader may delete).
+- When the attachment was deleted the link stays; a click shows a toast that says so.
 
-- Wrap both components in `apps/web/lantabura/drop-zone/` and point one import at each wrapper
-  (`issue-activity/root.tsx`, `comments/card/display.tsx`), with markers and `upstream-touchpoints.yml` entries.
-- Reuse `drag-state.ts`, `drop-overlay.tsx`, `files.ts` and `editor-drop.ts`; share the drop handling with
-  `description-input.tsx` instead of copying it.
-- C: count the uploads in a wrapped `activityOperations.uploadCommentAsset`. If blocking the submit from the wrapper
-  is not reliable, use a small marked edit of the two upstream submit conditions.
-- No backend change. New strings in `lantabura.drop_zone` for every locale (`translate` skill).
+## D. Description and Intake
+
+- Description: at most 10 images per drop or paste, too large ones skipped with a toast instead of the editor's
+  `alert()`. Other files still get the toast that points to Attachments, now on paste too.
+- Intake: the description and the attachments work as in round 1 (overlay, several files, also from the picker).
+  The Intake attachments section has hard-coded English text; it becomes translated.
+
+## Technical contract
+
+New code in `apps/web/lantabura/`. Upstream edits are marked `lantabura:` and listed in `upstream-touchpoints.yml`.
+
+- **Wrappers** `lantabura/comment-drop/comment-create.tsx` and `comment-edit-form.tsx`, imported instead of the
+  upstream ones in `issue-activity/root.tsx` and `comments/card/display.tsx`.
+- **Submit gate:** a new optional prop on both upstream components,
+  `submitGate?: { blocked: boolean; isBlocked: () => boolean }`. `blocked` goes into `canSubmit`; the submit function
+  returns first thing when `isBlocked()`. It is a function on a ref because the editor's Enter extension may hold an
+  old closure.
+- **What blocks:** file uploads of this comment in flight, and image nodes _present in the document_ whose upload is
+  in flight (`uploadCommentAsset` running for that node id) or about to start (status `pending` with a `drop` entry in
+  the editor's `imageComponent` file map). Never the status alone: an old comment may hold a broken image, and it
+  must stay editable.
+- **Link:** `📎 name` with an absolute `href` (attachment `asset_url` on this origin). The insert position follows
+  edits made during the upload.
+- **Clicks:** one listener on the window (capture) mounted with the lightbox host, for anchors inside `.ProseMirror`
+  whose path is a work item attachment URL. ProseMirror opens links on mouseup, so mousedown must not reach it.
+- **DOM attributes:** container `data-lantabura-comment-box="create" | "edit"`; upload row
+  `data-lantabura-comment-uploading`; overlay `data-lantabura-drop-target="comment"`; Intake attachments container
+  `data-lantabura-intake-attachments`.
+- **Strings** in `lantabura.drop_zone`: `comment_caption` (`size`, `max`), `comment_uploading` (`name`),
+  `comment_upload_failed` (`count`), `attachment_deleted_title`, `attachment_deleted`, `intake_pick`,
+  `intake_uploading`.
 
 ## Tests
 
-- Unit: insert position in an empty document, the limits for images, the upload counter (parallel, failed).
-- `lantabura/acceptance/r7-comment-drop.mjs`, added to `run.sh`; page and peek, new comment and edit: overlays,
-  wrong file type, two images on their own lines, blocked submit with one slow upload, one failed upload, and the
-  images still there after a reload. On Chromium also real drags through CDP, as in `r6-drop.mjs` section R.
-- `r6-drop.mjs` and `r6-preview.mjs` keep passing; the full acceptance runs on both browsers.
-
-## Open decisions
-
-1. **Files that are not images, dropped on a comment.** (a) Recommended: a toast points to Attachments, as in the
-   description. (b) Upload them to the work item's attachments and put a link in the comment.
-2. **Intake description.** Round 1 did not cover it, so in Intake the comment box would have the overlay and the
-   description would not. Recommended: include it; it is one import swap.
+- Unit: limits across types, insert position in an empty document, position mapping, gate, link URL parsing.
+- `lantabura/acceptance/r7-comment.mjs`, in `run.sh`; real drags through CDP on Chromium as in `r6-drop.mjs`.
+- The full acceptance on both browsers, with `r6-*` still passing.

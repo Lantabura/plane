@@ -16,7 +16,7 @@ const TONE_CLASSES: Record<TDropOverlayTone, string> = {
 
 type Props = {
   /** Which target this is; the acceptance script finds the overlays by it. */
-  target: "description" | "attachments";
+  target: "description" | "attachments" | "comment";
   tone: TDropOverlayTone;
   /** Bold first line, shown while the pointer is over the target. */
   title?: string;

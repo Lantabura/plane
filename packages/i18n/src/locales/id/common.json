@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "File ini sudah dihapus dari Lampiran.",
+      "attachment_deleted_title": "File tidak tersedia",
       "attachments_caption": "Tambahkan lampiran · Dokumen, gambar, audio, video, arsip · maks. {size} MB per file · hingga {max} file",
+      "comment_caption": "Sisipkan ke komentar · Gambar tampil di komentar, file lain masuk ke Lampiran · maks. {size} MB per file · hingga {max} file",
+      "comment_upload_failed": "{count} file tidak bisa diunggah dan tidak dimasukkan ke komentar",
+      "comment_uploading": "Mengunggah {name}…",
       "description_caption": "Sisipkan ke deskripsi · Gambar JPG, PNG, WebP, GIF",
       "description_images_only": "Deskripsi hanya menerima gambar",
       "description_mixed": "Hanya gambar yang akan disisipkan ke deskripsi",
       "drop_here": "Lepaskan file di sini",
+      "intake_pick": "Klik atau seret file ke sini",
+      "intake_uploading": "Mengunggah…",
       "not_inserted": "{count} file bukan gambar. Lepaskan di Lampiran saja.",
       "not_inserted_title": "Tidak disisipkan ke deskripsi",
       "skipped_over_limit": "{count} file dilewati: maksimal {max} file per unggahan",

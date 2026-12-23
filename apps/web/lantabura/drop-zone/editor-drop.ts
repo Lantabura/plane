@@ -36,10 +36,10 @@ export function blockInsertPos(editor: TDropEditor, point: { left: number; top: 
   return $pos.depth > 0 ? $pos.after(1) : hit.pos;
 }
 
-/** Inserts `images` one under the other at the drop point; returns how many the editor took. */
-export function insertDroppedImages(editor: TDropEditor, images: File[], point: { left: number; top: number }): number {
+/** Inserts `images` one under the other from `at` on; returns how many the editor took. */
+export function insertImagesAt(editor: TDropEditor, images: File[], at: number): number {
   if (!editor.commands.insertImageComponent || !editor.isEditable) return 0;
-  let pos = blockInsertPos(editor, point);
+  let pos = at;
   let inserted = 0;
   for (const file of images) {
     // the image component is a leaf block of size 1
@@ -54,3 +54,10 @@ export function insertDroppedImages(editor: TDropEditor, images: File[], point: 
   }
   return inserted;
 }
+
+/** Inserts `images` one under the other at the drop point; returns how many the editor took. */
+export const insertDroppedImages = (
+  editor: TDropEditor,
+  images: File[],
+  point: { left: number; top: number }
+): number => insertImagesAt(editor, images, blockInsertPos(editor, point));
