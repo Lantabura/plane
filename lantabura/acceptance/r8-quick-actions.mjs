@@ -34,6 +34,16 @@ const created = new Set();
 const get = (id) => api(a.context, "GET", `${base}/issues/${id}/`).catch(() => null);
 const NAME = '[role="dialog"] input[name="name"]';
 
+/**
+ * Before the browser leaves the page: Firefox logs "uncaught exception: undefined" when an app page is left while it
+ * is busy or within about 3 s of its load (lb.6 does it too), which says nothing about this menu.
+ */
+const settle = () => networkQuiet(page, { quietMs: 2000 });
+const openBoard = async () => {
+  await settle();
+  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`).catch(() => {});
+};
+
 /** Opens the menu of the work item `name` and picks the item matching `re`. */
 const pick = async (name, re) => {
   const label = page.getByText(name, { exact: true }).first();
@@ -90,7 +100,7 @@ for (const [layout, display] of Object.entries(LAYOUTS)) {
     });
     created.add(issue.id);
     await setLayout(a.context, display);
-    await page.goto(`${BASE}/${WS}/projects/${P}/issues/`).catch(() => {});
+    await openBoard();
     await page.getByText(name, { exact: true }).first().waitFor();
     await networkQuiet(page);
 
@@ -143,11 +153,6 @@ const isFirst = (id) =>
     const others = [...document.querySelectorAll(`[id^="issue_"][id$="${group}"]`)].filter((el) => el !== own);
     return others.length > 0 && others.every((el) => el.getBoundingClientRect().top > own.getBoundingClientRect().top);
   }, id);
-/**
- * Before the browser leaves the page: Firefox logs "uncaught exception: undefined" when an app page is left within
- * about 3 s of its load (lb.6 does it too), which says nothing about the copies.
- */
-const settle = () => networkQuiet(page, { quietMs: 2000 });
 /** To another page and back inside the app: the list comes from the server again. */
 const leaveAndReturn = async () => {
   // by its text: the name of the project links to its work items too, and a click on it folds the menu
@@ -175,7 +180,7 @@ for (const layout of ["list", "kanban"]) {
       const issue = await api(a.context, "POST", `${base}/issues/`, { name, priority: "none", state_id: todo });
       created.add(issue.id);
       await setLayout(a.context, { layout, group_by: "state", order_by: sort });
-      await page.goto(`${BASE}/${WS}/projects/${P}/issues/`).catch(() => {});
+      await openBoard();
       // the rows out of view are empty boxes until they are scrolled to
       const row = page.locator(`[id^="issue_${issue.id}_"]`).first();
       await row.waitFor({ state: "attached" });
@@ -190,13 +195,12 @@ for (const layout of ["list", "kanban"]) {
       await leaveAndReturn();
       await page.locator(`[id^="issue_${made.id}_"]`).first().waitFor({ state: "attached" });
       const later = made && (await poll(() => isFirst(made.id), 5000));
-      await settle();
       let reloaded = "not asked";
       if (sort === "sort_order") {
+        await settle();
         await page.reload();
         await page.locator(`[id^="issue_${made.id}_"]`).first().waitFor({ state: "attached" });
         reloaded = await poll(() => isFirst(made.id), 5000);
-        await settle();
       }
       record(id, what, atOnce && later && reloaded, `at once ${!!atOnce}, loaded again ${!!later}, reload ${reloaded}`);
     } catch (error) {
@@ -212,7 +216,7 @@ try {
   for (let n = 0; n < 60; n += 10)
     for (const issue of await Promise.all(Array.from({ length: 10 }, (_, i) => make(n + i)))) created.add(issue.id);
   await setLayout(a.context, { layout: "kanban", group_by: "state", order_by: "created_at" });
-  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`).catch(() => {});
+  await openBoard();
   const oldest = "Test work item 07"; // of the seed, in Todo
   await page.getByText(oldest, { exact: true }).first().waitFor();
   await networkQuiet(page);
@@ -247,7 +251,7 @@ try {
   const issue = await api(a.context, "POST", `${base}/issues/`, { name });
   created.add(issue.id);
   await setLayout(a.context, LAYOUTS.kanban);
-  await page.goto(`${BASE}/${WS}/projects/${P}/issues/`).catch(() => {});
+  await openBoard();
   await page.getByText(name, { exact: true }).first().waitFor();
   await networkQuiet(page);
   await pick(name, /^(Delete|Hapus)$/);
@@ -264,6 +268,7 @@ try {
   record("delete", "kanban: Delete deletes the work item", false, String(error).split("\n")[0].slice(0, 200));
 }
 
+await settle();
 const relevant = consoleErrors.filter((e) => !isIgnoredConsole(e));
 record("9-console", "no console errors", relevant.length === 0, relevant.slice(0, 3).join(" || "));
 const ids = [...created];
