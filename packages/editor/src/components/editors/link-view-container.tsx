@@ -26,6 +26,7 @@ export function LinkViewContainer({ editor, containerRef }: Props) {
 
   const editorState = useEditorState({
     editor,
+    // oxlint-disable-next-line eslint/no-shadow -- lantabura: upstream's own warning; the pre-commit hook denies warnings
     selector: ({ editor }: { editor: Editor }) => ({
       linkExtensionStorage: editor.storage.link,
     }),
@@ -81,6 +82,8 @@ export function LinkViewContainer({ editor, containerRef }: Props) {
 
       const referenceProps = getReferenceProps();
       Object.entries(referenceProps).forEach(([key, value]) => {
+        // lantabura: a handler as an attribute is its source text, a SyntaxError at the next key press
+        if (typeof value === "function") return;
         target.setAttribute(key, value as string);
       });
 

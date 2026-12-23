@@ -57,16 +57,16 @@ describe("files", () => {
     await settle();
     s.pending[2].resolve(HREF);
     await settle();
-    expect(show(s.editor)).toEqual(["text", "<a>:📎: 1</a>", "[img-a]", "<a>:📎: 2</a>", "<a>:📎: 3</a>"]);
+    expect(show(s.editor)).toEqual(["text", ":📎: <a>1</a>", "[img-a]", ":📎: <a>2</a>", ":📎: <a>3</a>"]);
     expect(s.last().uploading).toEqual([]);
     expect(s.onUploaded).toHaveBeenCalledTimes(1);
   });
 
   it.each([
-    ["an empty comment", [p()], 1, ["<a>:📎: 1</a>", "<a>:📎: 2</a>"]],
-    ["the end of a line", [p("ab")], 3, ["ab", "<a>:📎: 1</a>", "<a>:📎: 2</a>"]],
-    ["the start of a line", [p("ab")], 1, ["<a>:📎: 1</a>", "<a>:📎: 2</a>", "ab"]],
-    ["the middle of a line", [p("ab")], 2, ["a", "<a>:📎: 1</a>", "<a>:📎: 2</a>", "b"]],
+    ["an empty comment", [p()], 1, [":📎: <a>1</a>", ":📎: <a>2</a>"]],
+    ["the end of a line", [p("ab")], 3, ["ab", ":📎: <a>1</a>", ":📎: <a>2</a>"]],
+    ["the start of a line", [p("ab")], 1, [":📎: <a>1</a>", ":📎: <a>2</a>", "ab"]],
+    ["the middle of a line", [p("ab")], 2, ["a", ":📎: <a>1</a>", ":📎: <a>2</a>", "b"]],
   ])("keeps the order of files pasted at %s", async (_name, content, cursor, expected) => {
     const s = setup(content);
     s.editor.commands.setTextSelection(cursor);
@@ -82,7 +82,7 @@ describe("files", () => {
     s.editor.view.dispatch(s.editor.state.tr.insert(1, s.editor.schema.nodes.paragraph.create()));
     s.pending[0].resolve(HREF);
     await settle();
-    expect(show(s.editor)).toEqual(["[img-a]", "<a>:📎: 1</a>", ""]);
+    expect(show(s.editor)).toEqual(["[img-a]", ":📎: <a>1</a>", ""]);
   });
 
   it("links under the text typed into the empty comment meanwhile", async () => {
@@ -92,7 +92,7 @@ describe("files", () => {
     s.editor.view.dispatch(s.editor.state.tr.insertText("see", 1));
     s.pending[0].resolve(HREF);
     await settle();
-    expect(show(s.editor)).toEqual(["see", "<a>:📎: 1</a>"]);
+    expect(show(s.editor)).toEqual(["see", ":📎: <a>1</a>"]);
   });
 
   it("blocks until the last one ended and reports the failed ones once", async () => {
@@ -110,7 +110,7 @@ describe("files", () => {
     expect(s.uploads.isBlocked()).toBe(false);
     expect(s.last().blocked).toBe(false);
     expect(s.onFailed.mock.calls).toEqual([[2]]);
-    expect(show(s.editor)).toEqual(["text", "<a>:📎: 3</a>"]);
+    expect(show(s.editor)).toEqual(["text", ":📎: <a>3</a>"]);
   });
 
   it("finishes the uploads of a closed comment box without a link", async () => {

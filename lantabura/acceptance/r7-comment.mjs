@@ -42,14 +42,15 @@ const base = `/api/workspaces/${WS}/projects/${P}`;
 
 // ---- what the page does on its own: console errors, dialogs, new pages, downloads, comments sent ----
 const consoleErrors = [];
-/** Set while this script makes uploads fail: the two messages upstream logs for a failed upload are expected then. */
+/** Set while this script makes uploads fail: the messages upstream logs for a failed upload are expected then. */
 let uploadsFail = false;
-const EXPECTED_WHEN_FAILING = /^(useFileUpload: Error in uploading file|Error in uploading issue attachment)/;
+const EXPECTED_WHEN_FAILING =
+  /^(useFileUpload: Error in uploading file|Error in uploading (issue attachment|page asset))/;
 page.on("console", (m) => {
   if (m.type() !== "error" || (uploadsFail && EXPECTED_WHEN_FAILING.test(m.text()))) return;
   consoleErrors.push(m.text().slice(0, 200));
 });
-page.on("pageerror", (e) => consoleErrors.push(`pageerror: ${String(e).slice(0, 200)}`));
+page.on("pageerror", (e) => consoleErrors.push(`pageerror: ${String(e.stack ?? e).slice(0, 300)}`));
 const alerts = [];
 page.on("dialog", (d) => {
   // `beforeunload` is the browser asking about unsaved changes, not the editor's alert()
@@ -188,8 +189,8 @@ const blocks = (box = CREATE) =>
   page.evaluate(
     (sel) =>
       Array.from(document.querySelector(sel)?.children ?? [])
-        // widgets of ProseMirror (the gap cursor) are not content
-        .filter((el) => !/ProseMirror-/.test(el.className))
+        // widgets of ProseMirror are not content (a selected image has a `ProseMirror-` class too)
+        .filter((el) => !/ProseMirror-(gapcursor|widget|separator|trailingBreak)/.test(el.className))
         .map((el) => (el.classList.contains("node-imageComponent") ? "[image]" : (el.textContent ?? "").trim())),
     editorOf(box)
   );
@@ -204,9 +205,12 @@ const isLinked = async (file, box = CREATE) =>
 const submitOf = (box) =>
   page.locator(box).getByRole("button", { name: box === EDIT ? /^(Save|Simpan)$/ : /^(Comment|Komentar)$/ });
 const canSubmit = async (box = CREATE) => (await submitOf(box).count()) === 1 && (await submitOf(box).isEnabled());
-/** Focus without a click: a click could land on a link or an image. */
-const focusEditor = (box, at = "end") =>
-  page.evaluate(({ sel, at }) => document.querySelector(sel).editor.commands.focus(at), { sel: editorOf(box), at });
+/** Focus without a click: a click could land on a link or an image. The editor takes the focus a frame later. */
+const focusEditor = async (box, at = "end") => {
+  const sel = editorOf(box);
+  await page.evaluate(({ sel, at }) => void document.querySelector(sel).editor.commands.focus(at), { sel, at });
+  await poll(() => page.evaluate((sel) => document.activeElement === document.querySelector(sel), sel), 3000);
+};
 const isBoxEmpty = async (box = CREATE) => (await blocks(box)).every((b) => b === "");
 /** Starts a check with an empty box, also after a check that failed halfway. */
 const clearBox = async () => {

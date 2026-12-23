@@ -63,7 +63,8 @@ New code in `apps/web/lantabura/`. Upstream edits are marked `lantabura:` and li
   in flight (`uploadCommentAsset` running for that node id) or about to start (status `pending` with a `drop` entry in
   the editor's `imageComponent` file map). Never the status alone: an old comment may hold a broken image, and it
   must stay editable.
-- **Link:** `📎 name` with an absolute `href` (attachment `asset_url` on this origin). The insert position follows
+- **Link:** a line `📎 name`; the name is the link, with an absolute `href` (attachment `asset_url` on this origin).
+  The icon stands outside, because the editor's link popup acts on the first node of a link only. The insert position follows
   edits made during the upload.
 - **Clicks:** one listener on the window (capture) mounted with the lightbox host, for anchors inside `.ProseMirror`
   whose path is a work item attachment URL. ProseMirror opens links on mouseup, so mousedown must not reach it.

@@ -380,6 +380,17 @@ touchpoints:
       - "its root is `sticky bottom-0 z-[4] bg-surface-1 sm:static`; the wrapper repeats these classes"
     verify: "Acceptance r7-comment `G1`, `G2`: Comment and Enter do nothing during an upload, and work after it without typing."
 
+  - file: packages/editor/src/components/editors/link-view-container.tsx
+    markers: 2
+    feature: UX
+    purpose: >-
+      Hovering a link wrote event handlers into HTML attributes (`onkeydown="function(){...}"`), a SyntaxError at the
+      next key press on that link. Attachment links in comments are clicked often, so handlers are skipped. Drop the
+      edit when upstream fixes it. One `oxlint-disable-next-line` silences upstream's own warning for the pre-commit hook.
+    assumes:
+      - "`handleLinkHover` copies `getReferenceProps()` onto the anchor with `setAttribute`"
+    verify: "Acceptance r7-comment `9-console` (hover and click a link, then Esc)."
+
   - file: apps/web/components/issues/issue-detail/issue-activity/root.tsx
     markers: 1
     feature: UX

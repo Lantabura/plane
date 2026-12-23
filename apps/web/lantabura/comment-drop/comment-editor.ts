@@ -97,6 +97,9 @@ export function placeFiles(editor: TCommentEditor, files: File[], point: TInsert
   return others;
 }
 
+/** Stands before the link, not in it: the editor's link popup acts on the first node of a link only. */
+const FILE_ICON = "📎 ";
+
 /** Inserts the link to an uploaded file on its own line at `pos`; returns the position right after that line. */
 export function insertFileLink(editor: TCommentEditor, pos: number, link: { name: string; href: string }): number {
   const { schema, selection, tr } = editor.state;
@@ -110,13 +113,17 @@ export function insertFileLink(editor: TCommentEditor, pos: number, link: { name
     !!above?.isTextblock &&
     !!above.lastChild?.marks.some(({ type }) => type === mark.type);
 
-  tr.replaceWith(from, to, schema.nodes.paragraph.create(null, schema.text(`📎 ${link.name}`, [mark])));
+  const line = schema.nodes.paragraph.create(null, [schema.text(FILE_ICON), schema.text(link.name, [mark])]);
+  tr.replaceWith(from, to, line);
   // a file name such as "backup.zip" reads as a web address
   editor.view.dispatch(tr.setMeta("preventAutolink", true));
 
-  // The emoji extension has replaced the emoji characters with nodes that carry no marks: link the whole line again.
-  const end = from + (editor.state.doc.nodeAt(from)?.nodeSize ?? 0);
-  editor.view.dispatch(editor.state.tr.addMark(from + 1, end - 1, mark).setMeta("preventAutolink", true));
+  // The emoji extension has replaced emoji characters with nodes that carry no marks: link the whole name again.
+  const inserted = editor.state.doc.nodeAt(from);
+  const end = from + (inserted?.nodeSize ?? 0);
+  // the icon is such a node of size 1 now, followed by its space
+  const nameAt = from + 1 + (inserted?.firstChild?.isText ? FILE_ICON.length : 2);
+  editor.view.dispatch(editor.state.tr.addMark(nameAt, end - 1, mark).setMeta("preventAutolink", true));
   if (isCursorBehindLink) editor.commands.setTextSelection(end - 1);
   return end;
 }

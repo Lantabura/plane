@@ -56,33 +56,33 @@ describe("placeFiles", () => {
 });
 
 describe("insertFileLink", () => {
-  it("links the paperclip and the name, in place of the empty line", () => {
+  it("puts a paperclip and the linked name in place of the empty line", () => {
     const editor = createTestEditor();
     expect(insertFileLink(editor, 1, link("report.pdf"))).toBe(editor.state.doc.content.size);
-    expect(show(editor)).toEqual(["<a>:📎: report.pdf</a>"]);
+    expect(show(editor)).toEqual([":📎: <a>report.pdf</a>"]);
     expect(editor.state.doc.firstChild?.lastChild?.marks[0].attrs.href).toBe(HREF);
   });
 
   it("keeps one link around emoji in the name", () => {
     const editor = createTestEditor();
     insertFileLink(editor, 1, link("party 🎉.zip"));
-    expect(show(editor)).toEqual(["<a>:📎: party :🎉:.zip</a>"]);
+    expect(show(editor)).toEqual([":📎: <a>party :🎉:.zip</a>"]);
   });
 
   it("splits a line at the cursor, but never a code block", () => {
     const text = createTestEditor([p("abcd")]);
     insertFileLink(text, 3, link("f"));
-    expect(show(text)).toEqual(["ab", "<a>:📎: f</a>", "cd"]);
+    expect(show(text)).toEqual(["ab", ":📎: <a>f</a>", "cd"]);
 
     const block = createTestEditor([code("abcd"), p("x")]);
     insertFileLink(block, 3, link("f"));
-    expect(show(block)).toEqual(["codeBlock(abcd)", "<a>:📎: f</a>", "x"]);
+    expect(show(block)).toEqual(["codeBlock(abcd)", ":📎: <a>f</a>", "x"]);
   });
 
   it("stays inside a list item", () => {
     const editor = createTestEditor([list("ab", "cd")]);
     insertFileLink(editor, 5, link("f"));
-    expect(show(editor)).toEqual(["bulletList(listItem(ab|<a>:📎: f</a>)|listItem(cd))"]);
+    expect(show(editor)).toEqual(["bulletList(listItem(ab|:📎: <a>f</a>)|listItem(cd))"]);
   });
 
   it("leaves the cursor in the text, and moves it on from the link above", () => {
@@ -96,13 +96,13 @@ describe("insertFileLink", () => {
     expect(empty.state.selection.from).toBe(end - 1);
     const next = insertFileLink(empty, end, link("g"));
     expect(empty.state.selection.from).toBe(next - 1);
-    expect(show(empty)).toEqual(["<a>:📎: f</a>", "<a>:📎: g</a>"]);
+    expect(show(empty)).toEqual([":📎: <a>f</a>", ":📎: <a>g</a>"]);
   });
 
   it("accepts a position beyond the end", () => {
     const editor = createTestEditor([p("abc")]);
     insertFileLink(editor, 999, link("f"));
-    expect(show(editor)).toEqual(["abc", "<a>:📎: f</a>"]);
+    expect(show(editor)).toEqual(["abc", ":📎: <a>f</a>"]);
   });
 });
 

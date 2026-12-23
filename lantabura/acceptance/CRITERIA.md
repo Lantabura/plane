@@ -117,6 +117,26 @@ Manual: a real drag from the file manager (the scripts use synthetic and CDP dra
 mixed files onto both targets; a video and an audio file in the lightbox; dark and light theme; Indonesian and
 English.
 
+## UI/UX feedback round 2 (`v1.5.1-lb.7`)
+
+Scope: [`lantabura/ui-ux/FEEDBACK-2.md`](../ui-ux/FEEDBACK-2.md). The comment box (new and edit) on the full page, in the
+peek and in Intake; the description and attachments of Intake. Unit tests in `apps/web/lantabura/comment-drop/`.
+
+| #   | Criterion                                                                                                            | Covered by                                             |
+| --- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1   | A file dragged in shows the overlays of description, attachments and comment together; the box keeps its height.     | script `r7-comment.mjs` `O1`–`O5` (page, peek, Intake) |
+| 2   | Images go into the comment on their own line, other files to Attachments with a link; images are not in Attachments. | `C1`–`C3`, `V1`, `page-R1`, `page-R2`, `peek-R1`; unit |
+| 3   | Up to 10 files per drop of all types; too large or beyond 10 are skipped with a toast, never an alert.               | `M1`–`M4`, `D1`, `8-alert`                             |
+| 4   | Nothing can be sent while a file uploads; afterwards the button works without typing.                                | `G1`–`G2c`; unit                                       |
+| 5   | A failed file is taken out with one toast; the rest can be sent.                                                     | `F1`, `F2`; unit                                       |
+| 6   | The link opens the lightbox; a deleted attachment gives a toast; removing the link keeps the attachment.             | `L1`, `L2`, `X1`, `E3`, `peek-L1`, `peek-L2`           |
+| 7   | The edit form works the same, and what was sent shows after a reload.                                                | `E1`, `E2`, `P1`, `P2`                                 |
+| 8   | Intake: the attachments take several files, dropped or picked.                                                       | `intake-A1`, `intake-A2`, `intake-C1`                  |
+| -   | No console errors.                                                                                                   | `9-console`                                            |
+
+Manual: a real drag from the file manager onto the comment, a file copied in the file manager and pasted (Firefox
+too, its synthetic paste carries no files), images from the toolbar button, a phone-sized window, a guest.
+
 ## Failing criterion
 
 A criterion that fails after an upgrade is a **stop** in the upgrade skill: report it, do not work
