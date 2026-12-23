@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "ეს ფაილი დანართებიდან წაიშალა.",
+      "attachment_deleted_title": "ფაილი მიუწვდომელია",
       "attachments_caption": "დანართების დამატება · დოკუმენტები, სურათები, აუდიო, ვიდეო, არქივები · მაქს. {size} MB თითო ფაილზე · მაქსიმუმ {max} ფაილი",
+      "comment_caption": "კომენტარში ჩასმა · სურათები კომენტარში გამოჩნდება, სხვა ფაილები დანართებში დაემატება · მაქს. {size} MB თითო ფაილზე · მაქსიმუმ {max} ფაილი",
+      "comment_upload_failed": "{count, plural, one {# ფაილი ვერ აიტვირთა და კომენტარში არ არის} other {# ფაილი ვერ აიტვირთა და კომენტარში არ არის}}",
+      "comment_uploading": "იტვირთება {name}…",
       "description_caption": "აღწერაში ჩასმა · სურათები JPG, PNG, WebP, GIF",
       "description_images_only": "აღწერა მხოლოდ სურათებს იღებს",
       "description_mixed": "აღწერაში მხოლოდ სურათები ჩაისმება",
       "drop_here": "ჩააგდეთ ფაილები აქ",
+      "intake_pick": "დააწკაპუნეთ ან გადმოიტანეთ ფაილები აქ",
+      "intake_uploading": "იტვირთება…",
       "not_inserted": "{count, plural, one {# ფაილი} other {# ფაილი}} არ არის სურათი. ჩააგდეთ დანართებში.",
       "not_inserted_title": "აღწერაში არ ჩაისვა",
       "skipped_over_limit": "{count, plural, one {# ფაილი} other {# ფაილი}} გამოტოვებულია: ერთ ჯერზე მაქსიმუმ {max} ფაილი",

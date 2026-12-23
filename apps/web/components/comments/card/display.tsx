@@ -21,7 +21,7 @@ import { calculateTimeAgo, getFileURL, renderFormattedDate, renderFormattedTime 
 import { LiteTextEditor } from "@/components/editor/lite-text";
 // local imports
 import { CommentReactions } from "../comment-reaction";
-import { CommentCardEditForm } from "./edit-form";
+import { CommentCardEditForm } from "@/lantabura/comment-drop/comment-edit-form"; // lantabura: drop zone around the form
 import { EmojiReactionButton, EmojiReactionPicker } from "@plane/blocks/emoji-reaction";
 import { useMember } from "@/hooks/store/use-member";
 

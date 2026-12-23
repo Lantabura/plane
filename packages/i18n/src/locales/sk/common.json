@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Tento súbor bol z Príloh odstránený.",
+      "attachment_deleted_title": "Súbor nie je k dispozícii",
       "attachments_caption": "Pridať prílohy · Dokumenty, obrázky, zvuk, video, archívy · max. {size} MB na súbor · až {max} súborov",
+      "comment_caption": "Vložiť do komentára · Obrázky sa zobrazia v komentári, ostatné súbory sa uložia do Príloh · max. {size} MB na súbor · až {max} súborov",
+      "comment_upload_failed": "Súbory, ktoré sa nepodarilo nahrať a nie sú v komentári: {count}",
+      "comment_uploading": "Nahrávanie {name}…",
       "description_caption": "Vložiť do popisu · Obrázky JPG, PNG, WebP, GIF",
       "description_images_only": "Popis prijíma iba obrázky",
       "description_mixed": "Do popisu sa vložia iba obrázky",
       "drop_here": "Pustite súbory sem",
+      "intake_pick": "Kliknite alebo presuňte súbory sem",
+      "intake_uploading": "Nahrávanie…",
       "not_inserted": "Súbory, ktoré nie sú obrázky: {count}. Pustite ich do Príloh.",
       "not_inserted_title": "Nevložené do popisu",
       "skipped_over_limit": "Preskočené súbory: {count} (najviac {max} súborov naraz)",

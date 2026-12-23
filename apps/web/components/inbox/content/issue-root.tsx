@@ -14,9 +14,11 @@ import type { TIssue, TNameDescriptionLoader } from "@plane/types";
 import { EFileAssetType, EInboxIssueSource, EInboxIssueStatus } from "@plane/types";
 // components
 import { DescriptionVersionsRoot } from "@/components/core/description-versions";
-import { DescriptionInput } from "@/components/editor/rich-text/description-input";
+// lantabura: description with a drop overlay (wraps the upstream component)
+import { DescriptionInput } from "@/lantabura/drop-zone/description-input";
 import { DescriptionInputLoader } from "@/components/editor/rich-text/description-input/loader";
-import { IssueAttachmentRoot } from "@/components/issues/attachment";
+// lantabura: translated attachments section, takes several files
+import { IntakeAttachmentRoot } from "@/lantabura/drop-zone/intake-attachment-root";
 import type { TIssueOperations } from "@/components/issues/issue-detail";
 import { IssueActivity } from "@/components/issues/issue-detail/issue-activity";
 import { IssueReaction } from "@/components/issues/issue-detail/reactions";
@@ -204,7 +206,7 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
       </div>
 
       <div className="py-4">
-        <IssueAttachmentRoot
+        <IntakeAttachmentRoot
           workspaceSlug={workspaceSlug}
           projectId={projectId}
           issueId={issue.id}

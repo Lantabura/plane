@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Ten plik został usunięty z sekcji Załączniki.",
+      "attachment_deleted_title": "Plik niedostępny",
       "attachments_caption": "Dodaj załączniki · Dokumenty, obrazy, audio, wideo, archiwa · maks. {size} MB na plik · do {max} plików",
+      "comment_caption": "Wstaw do komentarza · Obrazy są widoczne w komentarzu, inne pliki trafiają do sekcji Załączniki · maks. {size} MB na plik · do {max} plików",
+      "comment_upload_failed": "Nie udało się przesłać i dodać do komentarza plików: {count}",
+      "comment_uploading": "Przesyłanie {name}…",
       "description_caption": "Wstaw do opisu · Obrazy JPG, PNG, WebP, GIF",
       "description_images_only": "Opis przyjmuje tylko obrazy",
       "description_mixed": "Do opisu zostaną wstawione tylko obrazy",
       "drop_here": "Upuść pliki tutaj",
+      "intake_pick": "Kliknij lub przeciągnij pliki tutaj",
+      "intake_uploading": "Przesyłanie…",
       "not_inserted": "Pliki, które nie są obrazami: {count}. Upuść je w sekcji Załączniki.",
       "not_inserted_title": "Nie wstawiono do opisu",
       "skipped_over_limit": "Pominięte pliki: {count} (maks. {max} plików naraz)",

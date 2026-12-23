@@ -26,6 +26,7 @@ import { findIssueIdOfAttachment, getPreviewKind, wrapIndex } from "./kind";
 import { PreviewBody } from "./preview-body";
 import type { TPreviewTarget } from "./state";
 import { closeAttachmentPreview, getPreviewTarget, openAttachmentPreview, subscribePreview } from "./state";
+import { useAttachmentLinkClicks } from "./use-link-clicks";
 
 // keys that belong to the element that has the focus
 const OWN_ARROW_KEYS_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT", "VIDEO", "AUDIO"]);
@@ -173,8 +174,12 @@ const PreviewDialog = observer(function PreviewDialog({ target }: { target: TPre
   );
 });
 
-/** Mounted once in the workspace layout. Renders the lightbox while an attachment is open. */
+/**
+ * Mounted once in the workspace layout. Renders the lightbox while an attachment is open, and opens it for links to
+ * attachments in comments and descriptions.
+ */
 export function AttachmentPreviewHost() {
+  useAttachmentLinkClicks();
   const target = useSyncExternalStore(subscribePreview, getPreviewTarget, () => null);
   if (!target) return null;
   return <PreviewDialog target={target} />;

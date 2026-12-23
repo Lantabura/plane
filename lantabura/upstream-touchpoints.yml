@@ -84,13 +84,16 @@ touchpoints:
     verify: "Unit tests `pnpm --filter=web test` (local-writes.test.ts); acceptance R1 item 9 (own change never jumps back)."
 
   - file: apps/web/components/comments/card/display.tsx
-    markers: 1
+    markers: 2
     feature: R1
-    purpose: Pass `value` to the comment editor so a remote edit of a comment shows up.
+    purpose: >-
+      Pass `value` to the comment editor so a remote edit of a comment shows up. Also (UI/UX feedback, lb.7) the
+      import of `CommentCardEditForm` points at the fork's wrapper, a drop target for files.
     assumes:
       - "`CommentCardDisplay` renders `<LiteTextEditor ... initialValue={comment.comment_html} />`"
       - "the editor accepts a controlled `value` prop (packages/editor)"
-    verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text."
+      - "`CommentCardEditForm` (./edit-form) takes the same props as the wrapper in apps/web/lantabura/comment-drop/comment-edit-form.tsx"
+    verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text; acceptance r7-comment (edit form)."
 
   - file: apps/web/components/issues/issue-modal/base.tsx
     markers: 2
@@ -111,12 +114,19 @@ touchpoints:
     verify: "Manual R3 part 2 criterion 2: switch a project view to Kanban without saving, focus another window and come back; it stays Kanban."
 
   - file: apps/web/components/inbox/content/issue-root.tsx
-    markers: 2
+    markers: 4
     feature: R3
-    purpose: The "changed by X" notice for a remote description change of the open intake work item.
+    purpose: >-
+      The "changed by X" notice for a remote description change of the open intake work item. UI/UX feedback (lb.7):
+      `DescriptionInput` comes from the fork's wrapper (drop overlay, image limits), and `IntakeAttachmentRoot`
+      replaces `IssueAttachmentRoot` (translated, several files).
     assumes:
       - "`InboxIssueMainContent` has `editorRef` and `isSubmitting` for its description editor"
-    verify: "Manual R3 part 2 criterion 5: A edits the description of the intake item B has open; B sees the notice."
+      - "`DescriptionInput` takes the same props as the wrapper in apps/web/lantabura/drop-zone/description-input.tsx"
+      - "`IssueAttachmentRoot` takes `workspaceSlug`, `projectId`, `issueId`, `disabled`, and nothing else"
+    verify: >-
+      Manual R3 part 2 criterion 5: A edits the description of the intake item B has open; B sees the notice.
+      Acceptance r7-comment: Intake shows the overlays, and its attachments take several files.
 
   - file: apps/web/components/inbox/sidebar/inbox-list-item.tsx
     markers: 2
@@ -281,7 +291,7 @@ touchpoints:
       (1) every locale gets the namespace `lantabura.realtime` in common.json (3 keys:
       description_changed_by, load_latest, someone); (2) `id/*.json` values rewritten (terminology
       "kamu", glossary in lantabura/R-ID.md); (3) UI/UX feedback (lb.6): every locale gets `lantabura.drop_zone`
-      (12 keys, the first key of `lantabura`) and `lantabura.attachment_preview` (10 keys, the last). JSON cannot
+      (19 keys since lb.7, the first key of `lantabura`) and `lantabura.attachment_preview` (10 keys, the last). JSON cannot
       hold a comment.
     assumes:
       - "namespace file `common.json` exists in every locale (the new `lantabura` object is its last key)"
@@ -346,6 +356,37 @@ touchpoints:
       - "`IssueAttachmentActionButton` has `workspaceSlug`, `projectId`, `issueId`, `issueServiceType` in scope and calls `useDropzone({ onDrop, maxSize, multiple, ... })`"
       - "`FileRejection` is imported from react-dropzone (rejected files are fed to the batch uploader, which skips them with a notice)"
     verify: "Acceptance r6-drop: the paperclip file input has the `multiple` attribute."
+
+  # ---------------------------------------------------------------- UI/UX feedback round 2: comments (lb.7)
+  - file: apps/web/components/comments/card/edit-form.tsx
+    markers: 4
+    feature: UX
+    purpose: Optional prop `submitGate` - Save is disabled and `onEnter` returns first while files of the comment upload.
+    assumes:
+      - "`CommentCardEditForm` computes `canSubmit` and saves only through `onEnter` (button and Enter)"
+      - "images upload through `activityOperations.uploadCommentAsset(blockId, file, comment.id)`"
+    verify: "Acceptance r7-comment: edit form; the gate itself is checked on the new comment (`G1`, `G2`)."
+
+  - file: apps/web/components/comments/comment-create.tsx
+    markers: 5
+    feature: UX
+    purpose: >-
+      Optional prop `submitGate` - Comment is disabled and `onSubmit` returns before its `try` (whose `finally`
+      clears the editor) while files upload. One `oxlint-disable-next-line` silences upstream's own warning, which
+      the pre-commit hook denies.
+    assumes:
+      - "`CommentCreate` computes `canSubmit` and sends only through `onSubmit` (button and Enter)"
+      - "images upload through `activityOperations.uploadCommentAsset(blockId, file)`"
+      - "its root is `sticky bottom-0 z-[4] bg-surface-1 sm:static`; the wrapper repeats these classes"
+    verify: "Acceptance r7-comment `G1`, `G2`: Comment and Enter do nothing during an upload, and work after it without typing."
+
+  - file: apps/web/components/issues/issue-detail/issue-activity/root.tsx
+    markers: 1
+    feature: UX
+    purpose: Point the new comment at the fork's wrapper, a drop target for files.
+    assumes:
+      - "`IssueActivity` renders `CommentCreate` with `workspaceSlug`, `entityId` (the work item), `activityOperations`, `projectId`"
+    verify: "Acceptance r7-comment: drop files on the new comment (full page, peek, Intake)."
 
   # ---------------------------------------------------------------- docs / agents
   - file: AGENTS.md
@@ -563,7 +604,7 @@ dependencies:
   # ---------------------------------------------------------------- UI/UX feedback: attachment preview (lb.6)
   - file: apps/web/hooks/store/use-issue-detail.ts
     feature: UX
-    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    used_by: apps/web/lantabura/attachment-preview/attachment-preview.tsx, use-link-clicks.ts
     symbols: [useIssueDetail]
     purpose: The lightbox reads the work item's attachment ids and the attachment through the detail store of the work item or epic.
 
@@ -594,14 +635,14 @@ dependencies:
 
   - file: packages/editor/src/plugins/drop.ts
     feature: UX
-    used_by: apps/web/lantabura/drop-zone/description-input.tsx
-    symbols: [handleDrop, ACCEPTED_IMAGE_MIME_TYPES]
+    used_by: apps/web/lantabura/drop-zone/description-input.tsx, apps/web/lantabura/comment-drop/comment-drop-zone.tsx
+    symbols: [handleDrop, ACCEPTED_IMAGE_MIME_TYPES, handlePaste]
     purpose: The editor drops only images and ignores other files silently; the overlay and the toast say so. The fork's wrapper takes file drops before it (a prevented drop is left alone by ProseMirror), so this handler no longer runs for them. If the editor starts to take other files, revisit the description overlay.
 
   - file: packages/editor/src/extensions/custom-image/extension.tsx
     feature: UX
-    used_by: apps/web/lantabura/drop-zone/editor-drop.ts
-    symbols: [insertImageComponent]
+    used_by: apps/web/lantabura/drop-zone/editor-drop.ts, apps/web/lantabura/comment-drop/comment-editor.ts
+    symbols: [insertImageComponent, fileMap]
     purpose: >-
       The wrapper inserts the dropped images with `insertImageComponent({ file, pos, event: "drop" })` after the
       block under the pointer (or at the end), as `insertFilesSafely` in drop.ts does at the exact point. It finds
@@ -616,13 +657,13 @@ dependencies:
 
   - file: apps/web/hooks/use-file-size.ts
     feature: UX
-    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, attachments-drop-target.tsx
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, attachments-drop-target.tsx, description-input.tsx, apps/web/lantabura/comment-drop/comment-drop-zone.tsx
     symbols: [useFileSize, maxFileSize]
     purpose: The instance's file size limit (`FILE_SIZE_LIMIT`), for the caption and the size skip.
 
   - file: apps/web/store/issue/issue-details/attachment.store.ts
     feature: UX
-    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/attachment-preview/attachment-preview.tsx
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/attachment-preview/attachment-preview.tsx, use-link-clicks.ts, apps/web/lantabura/comment-drop/comment-drop-zone.tsx
     symbols:
       [
         createAttachment,
@@ -636,6 +677,79 @@ dependencies:
 
   - file: apps/web/store/issue/issue-details/root.store.ts
     feature: UX
-    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx
+    used_by: apps/web/lantabura/drop-zone/use-batch-upload.ts, empty-attachments-drop-zone.tsx, apps/web/lantabura/comment-drop/comment-drop-zone.tsx
     symbols: [fetchActivities, setLastWidgetAction, openWidgets]
     purpose: Activity refresh after a batch, and whether the attachments section is open.
+
+  # ---------------------------------------------------------------- UI/UX feedback round 2: comments, links, Intake (lb.7)
+  - file: packages/editor/src/extensions/custom-image/types.ts
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-editor.ts
+    symbols: [PENDING, UploadEntity]
+    purpose: The submit gate reads the image status `pending` and the `drop` entries of the file map.
+
+  - file: packages/editor/src/extensions/custom-image/components/uploader.tsx
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-uploads.ts
+    symbols: [imageEntityId, uploadInProgress]
+    purpose: The node id is the `blockId` of the upload; `uploadInProgress` is cleared after the image got its source, in the same task. The fork clears it too once nothing blocks.
+
+  - file: packages/editor/src/extensions/emoji/emoji.ts
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-editor.ts
+    symbols: [appendTransaction]
+    purpose: It replaces emoji characters with nodes without marks, so the fork links the line again after inserting it.
+
+  - file: packages/editor/src/extensions/custom-link/helpers/autolink.ts
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-editor.ts
+    symbols: [preventAutolink]
+    purpose: Transaction meta that keeps a file name such as "backup.zip" from becoming a web link.
+
+  - file: packages/editor/src/extensions/enter-key.ts
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-drop-zone.tsx
+    symbols: [EnterKeyExtension, activeDropbarExtensions]
+    purpose: Enter is consumed without a newline while the gate blocks, and left to an open mention dropdown.
+
+  - file: packages/editor/src/types/slash-commands-suggestion.ts
+    feature: UX
+    used_by: apps/web/lantabura/comment-drop/comment-editor.ts
+    symbols: [CommandProps]
+    purpose: Source of the tiptap `Editor` type, which this app does not depend on directly.
+
+  - file: packages/editor/src/extensions/custom-link/helpers/clickHandler.ts
+    feature: UX
+    used_by: apps/web/lantabura/attachment-preview/use-link-clicks.ts
+    symbols: [clickHandler, handleClick]
+    purpose: Opens links with `window.open` on mouseup, after a mousedown ProseMirror has seen. The fork stops the plain left mousedown on attachment links in the window's capture phase. If links open on another event, revisit it.
+
+  - file: apps/api/plane/db/models/asset.py
+    feature: UX
+    used_by: apps/web/lantabura/attachment-preview/link.ts
+    symbols: [asset_url, ISSUE_ATTACHMENT]
+    purpose: The URL shape of a work item attachment, which `parseAttachmentLink` matches.
+
+  - file: packages/constants/src/endpoints.ts
+    feature: UX
+    used_by: apps/web/lantabura/attachment-preview/use-link-clicks.ts
+    symbols: [API_BASE_URL]
+    purpose: The second origin, next to the app's own, whose attachment links open the lightbox.
+
+  - file: apps/web/components/issues/attachment/root.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/intake-attachment-root.tsx
+    symbols: [IssueAttachmentRoot]
+    purpose: Model of the fork's Intake attachments section (with attachment-upload.tsx, v1.5.1). Port layout or prop changes.
+
+  - file: apps/web/components/issues/attachment/attachments-list.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/intake-attachment-root.tsx
+    symbols: [IssueAttachmentsList]
+    purpose: The upload rows and attachment cards of the Intake section.
+
+  - file: apps/web/components/issues/issue-detail-widgets/attachments/helper.tsx
+    feature: UX
+    used_by: apps/web/lantabura/drop-zone/intake-attachment-root.tsx
+    symbols: [useAttachmentOperations]
+    purpose: Delete operation and upload status for the Intake list.

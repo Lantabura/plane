@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Acest fișier a fost șters din Atașamente.",
+      "attachment_deleted_title": "Fișier indisponibil",
       "attachments_caption": "Adaugă atașamente · Documente, imagini, audio, video, arhive · max. {size} MB per fișier · până la {max} fișiere",
+      "comment_caption": "Inserează în comentariu · Imaginile apar în comentariu, celelalte fișiere ajung în Atașamente · max. {size} MB per fișier · până la {max} fișiere",
+      "comment_upload_failed": "Fișiere care nu au putut fi încărcate și nu sunt în comentariu: {count}",
+      "comment_uploading": "Se încarcă {name}…",
       "description_caption": "Inserează în descriere · Imagini JPG, PNG, WebP, GIF",
       "description_images_only": "Descrierea acceptă doar imagini",
       "description_mixed": "Doar imaginile vor fi inserate în descriere",
       "drop_here": "Plasează fișierele aici",
+      "intake_pick": "Faceți clic sau trageți fișierele aici",
+      "intake_uploading": "Se încarcă…",
       "not_inserted": "Fișiere care nu sunt imagini: {count}. Plasează-le în Atașamente.",
       "not_inserted_title": "Nu a fost inserat în descriere",
       "skipped_over_limit": "Fișiere omise: {count} (cel mult {max} fișiere odată)",

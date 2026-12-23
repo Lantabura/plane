@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "此文件已从附件中删除。",
+      "attachment_deleted_title": "文件不可用",
       "attachments_caption": "添加附件 · 文档、图片、音频、视频、压缩包 · 每个文件最大 {size} MB · 最多 {max} 个文件",
+      "comment_caption": "插入到评论 · 图片显示在评论中，其他文件会添加到附件 · 每个文件最大 {size} MB · 最多 {max} 个文件",
+      "comment_upload_failed": "{count, plural, one {# 个文件} other {# 个文件}}无法上传，未插入到评论中",
+      "comment_uploading": "正在上传 {name}…",
       "description_caption": "插入到描述 · 图片 JPG、PNG、WebP、GIF",
       "description_images_only": "描述仅接受图片",
       "description_mixed": "只有图片会插入到描述中",
       "drop_here": "将文件拖放到此处",
+      "intake_pick": "点击或将文件拖放到此处",
+      "intake_uploading": "正在上传…",
       "not_inserted": "{count, plural, one {# 个文件} other {# 个文件}}不是图片。请改为拖放到附件中。",
       "not_inserted_title": "未插入到描述",
       "skipped_over_limit": "已跳过 {count, plural, one {# 个文件} other {# 个文件}}：每次最多 {max} 个文件",

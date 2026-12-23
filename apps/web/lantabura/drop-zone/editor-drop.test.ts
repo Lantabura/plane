@@ -5,7 +5,8 @@
  */
 
 import { describe, expect, it, vi } from "vitest";
-import { blockInsertPos, insertDroppedImages } from "./editor-drop";
+import { createTestEditor, img, p, show } from "../comment-drop/test-editor";
+import { blockInsertPos, insertDroppedImages, insertImagesAt } from "./editor-drop";
 import type { TDropEditor } from "./editor-drop";
 
 type TInsert = (props: { file: File; pos: number; event: "drop" }) => boolean;
@@ -16,6 +17,9 @@ const BLOCKS = [
   { from: 12, to: 24 },
 ];
 
+const line = (childCount: number) => ({ isTextblock: true, childCount, nodeSize: 12, type: { spec: {} } });
+const root = { ...line(2), isTextblock: false };
+
 const fakeEditor = (hit: number | null, insert = vi.fn<TInsert>(() => true), isEditable = true): TDropEditor => {
   let size = 24;
   return {
@@ -25,13 +29,16 @@ const fakeEditor = (hit: number | null, insert = vi.fn<TInsert>(() => true), isE
         get content() {
           return { size };
         },
+        childCount: 2,
+        firstChild: line(1),
+        nodeAt: () => line(1),
         resolve: (pos) => {
           const block = BLOCKS.find((b) => pos > b.from && pos < b.to);
-          return { depth: block ? 1 : 0, after: () => block?.to ?? pos };
+          return { depth: block ? 1 : 0, parent: block ? line(1) : root, after: () => block?.to ?? pos };
         },
       },
     },
-    view: { posAtCoords: () => (hit === null ? null : { pos: hit }) },
+    view: { posAtCoords: () => (hit === null ? null : { pos: hit, inside: -1 }) },
     // like tiptap, each read of `commands` is bound to the state of that moment: a second command through the
     // same object would dispatch a stale transaction, so the fake refuses it
     get commands() {
@@ -63,6 +70,34 @@ describe("blockInsertPos", () => {
 
   it("is the end of the description when the pointer is not over the text", () => {
     expect(blockInsertPos(fakeEditor(null), point)).toBe(24);
+  });
+});
+
+describe("blockInsertPos in a real document", () => {
+  const at = (content: object[], hit: { pos: number; inside: number } | null) =>
+    blockInsertPos(createTestEditor(content, hit) as unknown as TDropEditor, point);
+
+  it("is inside the line of an empty document, which the image replaces", () => {
+    expect(at([p()], null)).toBe(1);
+    expect(at([p()], { pos: 1, inside: 0 })).toBe(1);
+  });
+
+  it("is after an empty line that is not the only one", () => {
+    expect(at([p("a"), p()], { pos: 4, inside: 3 })).toBe(5);
+  });
+
+  it("is after the image under the pointer, and never 0", () => {
+    expect(at([img("x"), p("a")], { pos: 0, inside: 0 })).toBe(1);
+    expect(at([img("x"), p("a")], { pos: 0, inside: -1 })).toBe(1);
+    expect(at([p("a")], { pos: 0, inside: -1 })).toBe(3);
+  });
+});
+
+describe("insertImagesAt", () => {
+  it("replaces an empty line and keeps the images together", () => {
+    const editor = createTestEditor([p("a"), p(), p("b")]);
+    insertImagesAt(editor as unknown as TDropEditor, [file("1"), file("2")], 4);
+    expect(show(editor)).toEqual(["a", "[img-1]", "[img-2]", "b"]);
   });
 });
 

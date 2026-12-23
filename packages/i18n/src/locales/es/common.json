@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Este archivo se eliminó de Archivos adjuntos.",
+      "attachment_deleted_title": "Archivo no disponible",
       "attachments_caption": "Añadir archivos adjuntos · Documentos, imágenes, audio, vídeo, archivos comprimidos · máx. {size} MB por archivo · hasta {max} archivos",
+      "comment_caption": "Insertar en el comentario · Las imágenes se muestran en el comentario, los demás archivos van a Archivos adjuntos · máx. {size} MB por archivo · hasta {max} archivos",
+      "comment_upload_failed": "{count, plural, one {No se pudo subir # archivo y no está} other {No se pudieron subir # archivos y no están}} en el comentario",
+      "comment_uploading": "Subiendo {name}…",
       "description_caption": "Insertar en la descripción · Imágenes JPG, PNG, WebP, GIF",
       "description_images_only": "La descripción solo acepta imágenes",
       "description_mixed": "Solo las imágenes se insertarán en la descripción",
       "drop_here": "Suelta los archivos aquí",
+      "intake_pick": "Haga clic o arrastre archivos aquí",
+      "intake_uploading": "Subiendo…",
       "not_inserted": "{count, plural, one {# archivo no es una imagen. Suéltalo} other {# archivos no son imágenes. Suéltalos}} en Archivos adjuntos.",
       "not_inserted_title": "No se insertó en la descripción",
       "skipped_over_limit": "{count, plural, one {# archivo omitido} other {# archivos omitidos}}: hasta {max} archivos por vez",

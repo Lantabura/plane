@@ -16,7 +16,7 @@ import { useTranslation } from "@plane/i18n";
 //types
 import type { TFileSignedURLResponse, TIssueComment } from "@plane/types";
 // components
-import { CommentCreate } from "@/components/comments/comment-create";
+import { CommentCreate } from "@/lantabura/comment-drop/comment-create"; // lantabura: drop zone around the form
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 // local imports

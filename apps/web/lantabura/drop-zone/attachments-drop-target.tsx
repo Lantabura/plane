@@ -22,6 +22,8 @@ type Props = {
   issueId: string;
   issueServiceType?: TIssueServiceType;
   disabled?: boolean;
+  /** See `useAttachmentBatchUpload`. */
+  isWidget?: boolean;
   /** Room for the overlay when there is nothing to cover. */
   className?: string;
   children?: ReactNode;
@@ -33,7 +35,7 @@ type Props = {
  * never reacts to a file drag, and draws the overlay itself.
  */
 export const AttachmentsDropTarget = observer(function AttachmentsDropTarget(props: Props) {
-  const { workspaceSlug, projectId, issueId, issueServiceType, disabled, className, children } = props;
+  const { workspaceSlug, projectId, issueId, issueServiceType, disabled, isWidget, className, children } = props;
   // refs
   const containerRef = useRef<HTMLDivElement>(null);
   // hooks
@@ -44,6 +46,7 @@ export const AttachmentsDropTarget = observer(function AttachmentsDropTarget(pro
     projectId,
     issueId,
     issueServiceType,
+    isWidget,
   });
   // derived values
   const isActive = drag.active && !disabled;

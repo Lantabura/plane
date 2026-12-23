@@ -28,13 +28,14 @@ type TCommentCreate = {
   activityOperations: TCommentsOperations;
   projectId?: string;
   onSubmitCallback?: (elementId: string) => void;
+  submitGate?: { blocked: boolean; isBlocked: () => boolean }; // lantabura: holds the comment back while files upload
 };
 
 // services
 const fileService = new FileService();
 
 export const CommentCreate = observer(function CommentCreate(props: TCommentCreate) {
-  const { workspaceSlug, entityId, activityOperations, projectId, onSubmitCallback } = props;
+  const { workspaceSlug, entityId, activityOperations, projectId, onSubmitCallback, submitGate } = props; // lantabura: submitGate
   // translation
   const { t } = useTranslation();
   // states
@@ -60,6 +61,7 @@ export const CommentCreate = observer(function CommentCreate(props: TCommentCrea
   });
 
   const onSubmit = async (formData: Partial<TIssueComment>) => {
+    if (submitGate?.isBlocked()) return; // lantabura: before the try, so that nothing is reset
     try {
       const comment = await activityOperations.createComment(formData);
       if (comment?.id) onSubmitCallback?.(comment.id);
@@ -87,9 +89,11 @@ export const CommentCreate = observer(function CommentCreate(props: TCommentCrea
 
   const commentHTML = watch("comment_html");
   const isEmpty = isCommentEmpty(commentHTML ?? undefined);
-  const canSubmit = !isEmpty && isEditorReady && !!editorRef.current?.isEditorReadyToDiscard();
+  // lantabura: submitGate
+  const canSubmit = !isEmpty && isEditorReady && !submitGate?.blocked && !!editorRef.current?.isEditorReadyToDiscard();
 
   return (
+    // oxlint-disable-next-line eslint-plugin-jsx-a11y/no-static-element-interactions -- lantabura: upstream's own warning; the pre-commit hook denies warnings in any file it commits
     <div
       className="sticky bottom-0 z-[4] bg-surface-1 sm:static"
       onKeyDown={(e) => {

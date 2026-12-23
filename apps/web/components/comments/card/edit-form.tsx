@@ -25,6 +25,7 @@ type Props = {
   projectId?: string;
   readOnlyEditorRef: EditorRefApi | null;
   setIsEditing: (isEditing: boolean) => void;
+  submitGate?: { blocked: boolean; isBlocked: () => boolean }; // lantabura: holds the comment back while files upload
   workspaceId: string;
   workspaceSlug: string;
 };
@@ -37,6 +38,7 @@ export const CommentCardEditForm = observer(function CommentCardEditForm(props: 
     projectId,
     readOnlyEditorRef,
     setIsEditing,
+    submitGate, // lantabura: see the prop
     workspaceId,
     workspaceSlug,
   } = props;
@@ -59,10 +61,11 @@ export const CommentCardEditForm = observer(function CommentCardEditForm(props: 
 
   const isEmpty = isCommentEmpty(commentHTML);
   const isEditorReadyToDiscard = editorRef.current?.isEditorReadyToDiscard();
-  const canSubmit = !isEmpty && isEditorReady && !!isEditorReadyToDiscard;
+  const canSubmit = !isEmpty && isEditorReady && !!isEditorReadyToDiscard && !submitGate?.blocked; // lantabura: submitGate
 
   const onEnter = async (formData: Partial<TIssueComment>) => {
     if (isSubmitting || !comment) return;
+    if (submitGate?.isBlocked()) return; // lantabura: files are uploading
 
     setIsEditing(false);
 

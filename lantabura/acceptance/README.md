@@ -43,22 +43,24 @@ BASE_URL=http://localhost:8091 ./run.sh                # Chromium and Firefox, a
 BASE_URL=http://localhost:8091 ./run.sh firefox
 BASE_URL=http://localhost:8091 BROWSER=firefox node r2.mjs      # one script, one browser
 ONLY=guest,counts BASE_URL=... node smoke.mjs                   # some checks of smoke.mjs (ids in the file)
+ONLY=peek BASE_URL=... node r7-comment.mjs                      # one part: page, peek, intake
 ```
 
 `run.sh` writes one log per browser and script to `out/` (git-ignored, with the screenshots) and exits 1
 when any check failed.
 
-| Script         | What                                                                                                                           |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `rid.mjs`      | R-ID: Indonesian is the default (signed out, profile `en`), glossary words on a work item, language dropdown.                  |
-| `smoke.mjs`    | R1: filters, saved views, swimlanes, calendar, Gantt (highlight, hold while dragging), guest, column counts of unloaded pages. |
-| `r2.mjs`       | R2 core: states, labels, cycles, modules, members, settings pages, burst of 10 changes costs at most 1-2 requests.             |
-| `r3.mjs`       | R3 part 1 (`lb.4`): sidebar, removed member, Your Work, workspace views, estimates, default state, List highlight.             |
-| `repro.mjs`    | The original R2 bug (a card moved into a state B has never seen): before/after screenshots. Evidence, not part of `run.sh`.    |
-| `load.mjs`     | Page load only: counts page errors on B. Handy to compare two images.                                                          |
-| `fresh-run.sh` | Fresh stack per browser, both browsers in parallel, stacks removed at the end (see Run).                                       |
-| `browsers.mjs` | Pre-flight: Playwright can start each browser. No stack needed; `run.sh` runs it first.                                        |
-| `debug/`       | One-off investigation scripts used while building R2 (`dbg*`, `probe*`). Not acceptance; kept as examples.                     |
+| Script           | What                                                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `rid.mjs`        | R-ID: Indonesian is the default (signed out, profile `en`), glossary words on a work item, language dropdown.                                                |
+| `smoke.mjs`      | R1: filters, saved views, swimlanes, calendar, Gantt (highlight, hold while dragging), guest, column counts of unloaded pages.                               |
+| `r2.mjs`         | R2 core: states, labels, cycles, modules, members, settings pages, burst of 10 changes costs at most 1-2 requests.                                           |
+| `r3.mjs`         | R3 part 1 (`lb.4`): sidebar, removed member, Your Work, workspace views, estimates, default state, List highlight.                                           |
+| `r7-comment.mjs` | UI/UX round 2 (`lb.7`): files dropped on or pasted into a comment (page, peek, Intake), the submit gate with slow and failing uploads, links to attachments. |
+| `repro.mjs`      | The original R2 bug (a card moved into a state B has never seen): before/after screenshots. Evidence, not part of `run.sh`.                                  |
+| `load.mjs`       | Page load only: counts page errors on B. Handy to compare two images.                                                                                        |
+| `fresh-run.sh`   | Fresh stack per browser, both browsers in parallel, stacks removed at the end (see Run).                                                                     |
+| `browsers.mjs`   | Pre-flight: Playwright can start each browser. No stack needed; `run.sh` runs it first.                                                                      |
+| `debug/`         | One-off investigation scripts used while building R2 (`dbg*`, `probe*`). Not acceptance; kept as examples.                                                   |
 
 ## Browsers
 

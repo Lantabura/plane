@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Bu dosya Ekler'den silindi.",
+      "attachment_deleted_title": "Dosya kullanılamıyor",
       "attachments_caption": "Ek ekle · Belgeler, görseller, ses, video, arşivler · dosya başına en fazla {size} MB · en fazla {max} dosya",
+      "comment_caption": "Yoruma ekle · Görseller yorumda gösterilir, diğer dosyalar Ekler'e eklenir · dosya başına en fazla {size} MB · en fazla {max} dosya",
+      "comment_upload_failed": "{count, plural, one {# dosya yüklenemedi ve yorumda yer almıyor} other {# dosya yüklenemedi ve yorumda yer almıyor}}",
+      "comment_uploading": "{name} yükleniyor…",
       "description_caption": "Açıklamaya ekle · Görseller JPG, PNG, WebP, GIF",
       "description_images_only": "Açıklama yalnızca görsel kabul eder",
       "description_mixed": "Açıklamaya yalnızca görseller eklenecek",
       "drop_here": "Dosyaları buraya bırakın",
+      "intake_pick": "Tıklayın veya dosyaları buraya sürükleyin",
+      "intake_uploading": "Yükleniyor…",
       "not_inserted": "{count, plural, one {# dosya görsel değil} other {# dosya görsel değil}}. Bunun yerine Ekler'e bırakın.",
       "not_inserted_title": "Açıklamaya eklenmedi",
       "skipped_over_limit": "{count, plural, one {# dosya atlandı} other {# dosya atlandı}}: tek seferde en fazla {max} dosya",

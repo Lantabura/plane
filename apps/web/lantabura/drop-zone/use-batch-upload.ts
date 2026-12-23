@@ -20,6 +20,8 @@ type Args = {
   projectId: string;
   issueId: string;
   issueServiceType?: TIssueServiceType;
+  /** False where the attachments are not one of the collapsible widgets (Intake), whose open state is shared. */
+  isWidget?: boolean;
 };
 
 /**
@@ -29,7 +31,7 @@ type Args = {
  * the activity list is refreshed once per batch.
  */
 export function useAttachmentBatchUpload(args: Args) {
-  const { workspaceSlug, projectId, issueId, issueServiceType = EIssueServiceType.ISSUES } = args;
+  const { workspaceSlug, projectId, issueId, issueServiceType = EIssueServiceType.ISSUES, isWidget = true } = args;
   // hooks
   const { t } = useTranslation();
   const { maxFileSize } = useFileSize();
@@ -79,11 +81,21 @@ export function useAttachmentBatchUpload(args: Args) {
           });
         }
         void fetchActivities(workspaceSlug, projectId, issueId);
-        setLastWidgetAction("attachments");
+        if (isWidget) setLastWidgetAction("attachments");
       };
       queueRef.current = queueRef.current.then(run, run);
     },
-    [workspaceSlug, projectId, issueId, maxFileSize, createAttachment, fetchActivities, setLastWidgetAction, t]
+    [
+      workspaceSlug,
+      projectId,
+      issueId,
+      isWidget,
+      maxFileSize,
+      createAttachment,
+      fetchActivities,
+      setLastWidgetAction,
+      t,
+    ]
   );
 
   return { uploadFiles, maxFileSize, maxFiles: MAX_FILES_PER_DROP };

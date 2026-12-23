@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Ce fichier a été supprimé des Pièces jointes.",
+      "attachment_deleted_title": "Fichier non disponible",
       "attachments_caption": "Ajouter des pièces jointes · Documents, images, audio, vidéo, archives · max. {size} Mo par fichier · jusqu’à {max} fichiers",
+      "comment_caption": "Insérer dans le commentaire · Les images s’affichent dans le commentaire, les autres fichiers vont dans Pièces jointes · max. {size} Mo par fichier · jusqu’à {max} fichiers",
+      "comment_upload_failed": "{count, plural, one {# fichier n’a pas pu être envoyé et n’est pas} many {# fichiers n’ont pas pu être envoyés et ne sont pas} other {# fichiers n’ont pas pu être envoyés et ne sont pas}} dans le commentaire",
+      "comment_uploading": "Envoi de {name}…",
       "description_caption": "Insérer dans la description · Images JPG, PNG, WebP, GIF",
       "description_images_only": "La description n’accepte que des images",
       "description_mixed": "Seules les images seront insérées dans la description",
       "drop_here": "Déposez les fichiers ici",
+      "intake_pick": "Cliquez ou glissez des fichiers ici",
+      "intake_uploading": "Envoi…",
       "not_inserted": "{count, plural, one {# fichier n’est pas une image. Déposez-le} many {# fichiers ne sont pas des images. Déposez-les} other {# fichiers ne sont pas des images. Déposez-les}} plutôt dans Pièces jointes.",
       "not_inserted_title": "Non inséré dans la description",
       "skipped_over_limit": "{count, plural, one {# fichier ignoré} many {# fichiers ignorés} other {# fichiers ignorés}} : {max} fichiers maximum par dépôt",

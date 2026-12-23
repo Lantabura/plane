@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Diese Datei wurde aus Anhänge gelöscht.",
+      "attachment_deleted_title": "Datei nicht verfügbar",
       "attachments_caption": "Anhänge hinzufügen · Dokumente, Bilder, Audio, Video, Archive · max. {size} MB pro Datei · bis zu {max} Dateien",
+      "comment_caption": "In den Kommentar einfügen · Bilder erscheinen im Kommentar, andere Dateien unter Anhänge · max. {size} MB pro Datei · bis zu {max} Dateien",
+      "comment_upload_failed": "{count, plural, one {# Datei konnte nicht hochgeladen werden und ist} other {# Dateien konnten nicht hochgeladen werden und sind}} nicht im Kommentar",
+      "comment_uploading": "{name} wird hochgeladen…",
       "description_caption": "In die Beschreibung einfügen · Bilder JPG, PNG, WebP, GIF",
       "description_images_only": "Die Beschreibung akzeptiert nur Bilder",
       "description_mixed": "Nur die Bilder werden in die Beschreibung eingefügt",
       "drop_here": "Dateien hier ablegen",
+      "intake_pick": "Klicken oder Dateien hierher ziehen",
+      "intake_uploading": "Wird hochgeladen…",
       "not_inserted": "{count, plural, one {# Datei ist kein Bild} other {# Dateien sind keine Bilder}}. Lege sie stattdessen bei Anhänge ab.",
       "not_inserted_title": "Nicht in die Beschreibung eingefügt",
       "skipped_over_limit": "{count, plural, one {# Datei} other {# Dateien}} übersprungen: bis zu {max} Dateien pro Ablage",

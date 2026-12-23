@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Dit bestand is verwijderd uit Bijlagen.",
+      "attachment_deleted_title": "Bestand niet beschikbaar",
       "attachments_caption": "Bijlagen toevoegen · Documenten, afbeeldingen, audio, video, archieven · max. {size} MB per bestand · tot {max} bestanden",
+      "comment_caption": "Invoegen in de reactie · Afbeeldingen worden in de reactie getoond, andere bestanden gaan naar Bijlagen · max. {size} MB per bestand · tot {max} bestanden",
+      "comment_upload_failed": "{count, plural, one {# bestand kon niet worden geüpload en staat} other {# bestanden konden niet worden geüpload en staan}} niet in de reactie",
+      "comment_uploading": "{name} uploaden…",
       "description_caption": "Invoegen in de beschrijving · Afbeeldingen JPG, PNG, WebP, GIF",
       "description_images_only": "De beschrijving accepteert alleen afbeeldingen",
       "description_mixed": "Alleen de afbeeldingen worden in de beschrijving ingevoegd",
       "drop_here": "Zet bestanden hier neer",
+      "intake_pick": "Klik of sleep bestanden hierheen",
+      "intake_uploading": "Uploaden…",
       "not_inserted": "{count, plural, one {# bestand is geen afbeelding. Zet het} other {# bestanden zijn geen afbeeldingen. Zet ze}} in plaats daarvan neer bij Bijlagen.",
       "not_inserted_title": "Niet ingevoegd in de beschrijving",
       "skipped_over_limit": "{count, plural, one {# bestand} other {# bestanden}} overgeslagen: maximaal {max} bestanden per keer",

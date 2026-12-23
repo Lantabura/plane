@@ -909,11 +909,18 @@
   },
   "lantabura": {
     "drop_zone": {
+      "attachment_deleted": "Tệp này đã bị xóa khỏi Tệp đính kèm.",
+      "attachment_deleted_title": "Tệp không khả dụng",
       "attachments_caption": "Thêm tệp đính kèm · Tài liệu, hình ảnh, âm thanh, video, tệp nén · tối đa {size} MB mỗi tệp · tối đa {max} tệp",
+      "comment_caption": "Chèn vào bình luận · Hình ảnh hiển thị trong bình luận, các tệp khác được thêm vào Tệp đính kèm · tối đa {size} MB mỗi tệp · tối đa {max} tệp",
+      "comment_upload_failed": "{count, plural, one {Không thể tải lên # tệp nên tệp không có} other {Không thể tải lên # tệp nên tệp không có}} trong bình luận",
+      "comment_uploading": "Đang tải lên {name}…",
       "description_caption": "Chèn vào mô tả · Hình ảnh JPG, PNG, WebP, GIF",
       "description_images_only": "Mô tả chỉ chấp nhận hình ảnh",
       "description_mixed": "Chỉ hình ảnh sẽ được chèn vào mô tả",
       "drop_here": "Thả tệp vào đây",
+      "intake_pick": "Nhấp hoặc kéo tệp vào đây",
+      "intake_uploading": "Đang tải lên…",
       "not_inserted": "{count, plural, one {# tệp không phải hình ảnh} other {# tệp không phải hình ảnh}}. Hãy thả vào Tệp đính kèm.",
       "not_inserted_title": "Chưa chèn vào mô tả",
       "skipped_over_limit": "{count, plural, one {Đã bỏ qua # tệp} other {Đã bỏ qua # tệp}}: tối đa {max} tệp mỗi lần thả",
