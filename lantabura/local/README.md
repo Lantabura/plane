@@ -43,7 +43,8 @@ dc down -v           # reset: delete the database and uploads
 
 ## Variations
 
-- **Other image tags:** set `WEB_IMAGE`, `PROXY_IMAGE`, `REALTIME_IMAGE`.
+- **Other image tags:** set `WEB_IMAGE`, `PROXY_IMAGE`, `REALTIME_IMAGE`, on every `dc up`. Without them the compose file
+  starts its default tag (`lb.8`), whatever was built last.
 - **Without your own web or realtime build** (backend smoke test; name the services so that
   `realtime` is left out):
   `WEB_IMAGE=makeplane/plane-frontend:v1.5.1 dc up -d proxy beat-worker seed db-grants`.

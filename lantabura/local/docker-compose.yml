@@ -166,7 +166,7 @@ services:
         condition: service_completed_successfully
 
   realtime:
-    image: ${REALTIME_IMAGE:-ghcr.io/lantabura/plane-realtime:v1.5.1-lb.1}
+    image: ${REALTIME_IMAGE:-ghcr.io/lantabura/plane-realtime:v1.5.1-lb.8}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://plane_realtime:plane_realtime@plane-db:5432/plane
@@ -184,13 +184,13 @@ services:
       start_period: 10s
 
   web:
-    image: ${WEB_IMAGE:-ghcr.io/lantabura/plane-web:v1.5.1-lb.1}
+    image: ${WEB_IMAGE:-ghcr.io/lantabura/plane-web:v1.5.1-lb.8}
     restart: unless-stopped
     depends_on:
       - api
 
   proxy:
-    image: ${PROXY_IMAGE:-ghcr.io/lantabura/plane-proxy:v1.5.1-lb.1}
+    image: ${PROXY_IMAGE:-ghcr.io/lantabura/plane-proxy:v1.5.1-lb.8}
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ":80"
