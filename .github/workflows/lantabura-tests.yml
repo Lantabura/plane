@@ -100,12 +100,16 @@ jobs:
           restore-keys: |
             pnpm-store-${{ runner.os }}-
 
-      # Only web and what it depends on. The tests import no built package output.
+      # Only web and what it depends on. The tests of web import no built package output.
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts --filter=web...
 
       - name: Run tests
         run: pnpm --filter=web test
+
+      # helper.ts of @plane/services imports the built @plane/constants
+      - name: Build @plane/constants
+        run: pnpm --filter=@plane/constants... run build
 
       - name: Run the fork's tests in @plane/services
         run: pnpm --filter=@plane/services exec vitest run src/file/lantabura
