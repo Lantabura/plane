@@ -51,6 +51,8 @@ on a newer Plane.
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
 
+- **Upstream's check for untranslated texts** (`pnpm --filter=@plane/i18n check:hardcoded`) as a sixth fork check, and the
+  two English texts of `lb.8` it finds (`upgrades/v1.5.3.md`, "Checks"). Agreed 2026-12-24, for a later release.
 - **Uploads backup to another place:** `/mnt/data/plane/uploads` (about 6.5 GB) and every dump sit on the same
   NAS disk (see Known gaps).
 - **Automating the R1 criteria 1–9** (`acceptance/CRITERIA.md`), deferred since 2026-12-16; checked by hand now.
@@ -64,6 +66,8 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
   grants (C.2 skipped), swap diff the three image lines and `NUM_PROXIES`, `APP_RELEASE` in `.env` `v1.5.3`, API down 117 s
   (08:02:50–08:04:47 UTC), 13 containers healthy, no migrations, only the anonymous minio volume differs, the 46 proxy
   errors are from while `api` started. The API sees the visitor's address behind Cloudflare.
+  `plane-20261220-082511-pre-v1.5.1-lb.6.dump` was deleted with the owner's OK; three are left (`pre-v1.5.3-lb.9`,
+  `pre-v1.5.1-lb.8`, `pre-v1.5.1-lb.7.1`).
 
 - **`lb.8` live, 2026-12-23** (UI/UX round 3, `ui-ux/FEEDBACK-3.md`). Acceptance passed in Chromium (219) and Firefox
   (211), CI green. C.0–C.5 as root over SSH: dump `plane-20261223-131148-pre-v1.5.1-lb.8.dump` (4.4 MB, 110 tables), no
@@ -131,8 +135,6 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 
 ## Waiting for the user
 
-- **Four questions of the `v1.5.3` upgrade:** `upgrades/v1.5.3.md`, "Open questions" (two about the upgrade skill, one about
-  a text check, one about the oldest release dump).
 - **Uploads have no copy elsewhere:** `/mnt/data/plane/uploads` (6.5 GB) and every dump sit on the same disk
   (`/dev/sda1`, a 3.6 TB USB HDD in the same server; the system SSD is `nvme0n1`). Coolify backs up only the
   database. Deferred until after `lb.4`; the destination (laptop, another

@@ -41,9 +41,10 @@ When nothing conflicts, the merge can still break a touchpoint silently (an upst
 fork's code calls). Step 2 finds those.
 
 Finish the merge: `git add -A && git commit` (message `merge: upstream $TAG into the Lantabura fork`). After a conflict
-the pre-commit hook lints every file of the merge, upstream's too, and denies warnings. A refusal is a stop; the hook
-stays on. What the user may approve: a file-level `oxlint-disable` of the named rule with a `lantabura:` comment
-and its own manifest entry ("Lint exception only"), as in `v1.5.3`.
+the pre-commit hook lints every file of the merge, upstream's too, and denies warnings. The hook
+stays on. For a warning in upstream's own code, add a file-level `oxlint-disable` of the named rule with a `lantabura:`
+comment and its own manifest entry ("Lint exception only"), and list it in the report (the user's standing approval,
+2026-12-24). A warning in the fork's code is fixed; any other refusal is a stop.
 
 ## 2. Re-check the touchpoints and dependencies
 
