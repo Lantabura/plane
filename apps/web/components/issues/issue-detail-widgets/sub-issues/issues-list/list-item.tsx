@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable no-shadow, jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions -- lantabura: upstream code, whose warnings block the merge commit */
 import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 import {
@@ -158,7 +159,7 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
               )}
             </div>
 
-            <div className="flex w-full cursor-pointer items-center gap-3 truncate">
+            <div className="flex w-full cursor-pointer items-center gap-3">
               <WithDisplayPropertiesHOC displayProperties={displayProperties || {}} displayPropertyKey="key">
                 <div className="flex-shrink-0">
                   {projectDetail && (
@@ -174,7 +175,7 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
                 </div>
               </WithDisplayPropertiesHOC>
               <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
-                <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
+                <span className="w-0 min-w-24 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
               </Tooltip>
             </div>
 

@@ -1,10 +1,10 @@
+// oxlint-disable no-shadow
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
 
-/* oxlint-disable no-shadow -- lantabura: five warnings in upstream code, which block a commit that touches this file */
 import { useEffect, useRef, useState } from "react";
 import { isEqual, xor } from "lodash-es";
 import { observer } from "mobx-react";
@@ -439,7 +439,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
   return (
     /* The modal it replaces passed no `handleClose`, so only its own form dismisses it. */
     <Dialog open={isOpen} disablePointerDismissal onOpenChange={() => {}}>
-      <DialogContent size="lg">
+      <DialogContent size="lg" onClick={(e) => e.stopPropagation()}>
         {withDraftIssueWrapper ? (
           <DraftIssueLayout {...commonIssueModalProps} changesMade={changesMade} onChange={handleFormChange} />
         ) : (

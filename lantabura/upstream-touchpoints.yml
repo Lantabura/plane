@@ -52,16 +52,16 @@ touchpoints:
       must stay before `reverse_proxy /* web:3000`. Local stack: `curl -s -o /dev/null -w '%{http_code}' localhost:8080/realtime/events` is 204, and `lantabura/reference/proxy.Caddyfile.live` still matches what production runs.
 
   - file: apps/web/caddy/Caddyfile
-    markers: 2
+    markers: 1
     feature: infra
-    purpose: Exempt /assets/* from the per-IP rate limit and give hashed assets a one-year immutable Cache-Control.
+    purpose: Exempt /assets/* from the per-IP request limit (upstream v1.5.3 limits every path to 3000 a minute and caches hashed assets itself).
     assumes:
-      - "`rate_limit { zone static { key {client_ip} events 300 ... } }` block in the site block"
-      - "`root * /usr/share/caddy/html` and an SPA `try_files` fallback to index.html"
+      - "`rate_limit { zone static { key {client_ip} ... } }` block in the site block, ordered before `handle`"
+      - "upstream's `handle @asset` sends `max-age=31536000, immutable`"
       - "matcher syntax `rate_limit @matcher { ... }` (caddy-ratelimit plugin) in the web image"
     verify: >-
       Diff against upstream. Local stack: `curl -sI localhost:8080/assets/<hash>.js | grep -i cache-control`
-      shows `max-age=31536000, immutable`, and a page load (~300 asset requests) answers no 429.
+      shows `max-age=31536000, immutable`, and more than 3000 asset requests in a minute answer no 429.
 
   # ---------------------------------------------------------------- R1: realtime
   - file: apps/web/app/(all)/[workspaceSlug]/layout.tsx
@@ -96,7 +96,7 @@ touchpoints:
     verify: "Acceptance R1 item 3: A edits a comment, B's open peek shows the new text; acceptance r7-comment (edit form)."
 
   - file: apps/web/components/issues/issue-modal/base.tsx
-    markers: 7
+    markers: 6
     feature: R3
     purpose: A work item created in the modal counts as a visit (one read of its detail), so it shows in Recents. A copy ("Make a copy") goes to the top of its list.
     assumes:
@@ -333,16 +333,13 @@ touchpoints:
     verify: "Acceptance r6-drop `B4`: every file input of the work item page has `multiple`."
 
   - file: packages/services/src/file/helper.ts
-    markers: 2
+    markers: 1
     feature: UX
-    purpose: >-
-      A file whose first bytes match no signature gets its type from `getTextFallbackType`
-      (packages/services/src/file/lantabura/text-type.ts) instead of "", so TXT, CSV, MD, JSON, SQL and XML files
-      can be uploaded; the API still checks its ATTACHMENT_MIME_TYPES.
+    purpose: LOG, XML and SQL files can be attached, next to the text types upstream knows since v1.5.3 (TXT, CSV, JSON, MD).
     assumes:
-      - '`validateAndDetectFileType` returns the `file-type` signature type, else a fallback (upstream: `""`)'
-      - "`getFileMetaDataForUpload` sends that type as `type` to the API"
-    verify: "`pnpm --filter=@plane/services test` (`text-type.test.ts`); acceptance r6-drop `B5` (a .txt and a .csv drop upload)."
+      - "`TEXT_MIME_TYPES_BY_EXTENSION` maps extensions to types, and `detectTextMimeType` checks that the content is text"
+      - "the API allows the types in ATTACHMENT_MIME_TYPES"
+    verify: "`pnpm --filter=@plane/services test` (`text-types.test.ts`); acceptance r6-drop `B5` (a .txt and a .csv drop upload)."
 
   - file: apps/web/components/issues/issue-detail-widgets/root.tsx
     markers: 2
@@ -388,18 +385,6 @@ touchpoints:
       - "images upload through `activityOperations.uploadCommentAsset(blockId, file)`"
       - "its root is `sticky bottom-0 z-[4] bg-surface-1 sm:static`; the wrapper repeats these classes"
     verify: "Acceptance r7-comment `G1`, `G2`: Comment and Enter do nothing during an upload, and work after it without typing."
-
-  - file: apps/web/components/issues/issue-modal/modal.tsx
-    markers: 2
-    feature: UX
-    purpose: >-
-      Clicks inside the create/update modal stop at the modal. Opened from the ... menu of a card (board, list,
-      calendar), they bubbled through React to the card's wrapper, whose `preventDefault` cancelled the submit, so Edit
-      and Make a copy saved nothing (upstream bug in v1.5.1). Drop the edit when upstream fixes it.
-    assumes:
-      - "`CreateUpdateIssueModal` renders `CreateUpdateIssueModalBase` as its only child, only while open"
-      - "the modal's form is sent by the native `submit` of its button"
-    verify: "Acceptance r8-quick-actions: Edit and Make a copy save from the board, list, calendar and spreadsheet."
 
   - file: packages/editor/src/components/editors/link-view-container.tsx
     markers: 2
@@ -478,6 +463,30 @@ touchpoints:
     assumes:
       - "`WorkspaceEditionBadge` is rendered without props as the only child of the `h-12 border-t` bar"
     verify: "`bun run lantabura/checks/branding.ts`; acceptance r9-branding.mjs (shell-*-bar)."
+
+  - file: apps/web/components/ui/loader/layouts/list-layout-loader.tsx
+    markers: 1
+    feature: infra
+    purpose: Lint exception only. Upstream v1.5.3 changed the file and its warnings fail the pre-commit hook of the merge commit. No behaviour. Drop it when upstream clears the warnings.
+    assumes:
+      - "upstream code with oxlint warnings, which `pnpm check:lint` allows and the hook denies"
+    verify: "`pnpm exec oxlint --deny-warnings apps/web/components/ui/loader/layouts/list-layout-loader.tsx`"
+
+  - file: apps/web/components/issues/issue-detail-widgets/sub-issues/issues-list/list-item.tsx
+    markers: 1
+    feature: infra
+    purpose: Lint exception only. Upstream v1.5.3 changed the file and its warnings fail the pre-commit hook of the merge commit. No behaviour. Drop it when upstream clears the warnings.
+    assumes:
+      - "upstream code with oxlint warnings, which `pnpm check:lint` allows and the hook denies"
+    verify: "`pnpm exec oxlint --deny-warnings apps/web/components/issues/issue-detail-widgets/sub-issues/issues-list/list-item.tsx`"
+
+  - file: packages/utils/src/theme/color-conversion.ts
+    markers: 1
+    feature: infra
+    purpose: Lint exception only. Upstream v1.5.3 changed the file and its warnings fail the pre-commit hook of the merge commit. No behaviour. Drop it when upstream clears the warnings.
+    assumes:
+      - "upstream code with oxlint warnings, which `pnpm check:lint` allows and the hook denies"
+    verify: "`pnpm exec oxlint --deny-warnings packages/utils/src/theme/color-conversion.ts`"
 
   - file: apps/web/components/workspace/sidebar/help-section/root.tsx
     markers: 5

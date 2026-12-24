@@ -130,7 +130,9 @@ for (const [who, { page }] of Object.entries({ a, b })) {
 // ---- the workspace shell, for both roles ----
 // exactly the release of this checkout: package.json of the web app and the first release note
 const ROOT = new URL("../../", import.meta.url);
-const PLANE = JSON.parse(readFileSync(new URL("apps/web/package.json", ROOT), "utf8")).version;
+const PLANE = /PLANE_VERSION = "([\d.]+)"/.exec(
+  readFileSync(new URL("apps/web/lantabura/release-notes/plane-version.ts", ROOT), "utf8")
+)[1];
 const NEWEST = /version: "(lb\.[\d.]+)"/.exec(
   readFileSync(new URL("apps/web/lantabura/release-notes/notes.ts", ROOT), "utf8")
 )[1];

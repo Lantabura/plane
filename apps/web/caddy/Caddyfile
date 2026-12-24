@@ -3,32 +3,24 @@
 		trusted_proxies static private_ranges
 	}
 
-	order rate_limit before file_server
+	order rate_limit before handle
 }
 
 :3000 {
 	root * /usr/share/caddy/html
 
-	# Per-client-IP rate limiting for static asset requests
-	# lantabura: /assets/* is exempt. One Plane page load fetches ~300 content-hashed JS/CSS
-	# files, which alone exceeded the 300/min limit.
+	# Per-client-IP request limit. A cold page load fetches several hundred files and
+	# users behind one NAT or proxy share an IP, so keep this well above one load.
+	# lantabura: /assets/* is exempt. A whole office shares one IP, and about ten page loads in a
+	# minute (~300 content-hashed files each) would reach the limit.
 	@not_assets not path /assets/*
 	rate_limit @not_assets {
 		zone static {
 			key {client_ip}
-			events 300
+			events {$WEB_ASSET_RATE_LIMIT:3000}
 			window 1m
 		}
 	}
-
-	# lantabura: /assets/* filenames contain a content hash, so they never change in place and
-	# browsers and Cloudflare may cache them for a year. Only for files that exist, so the
-	# index.html SPA fallback for a missing asset is never cached.
-	@hashed_assets {
-		path /assets/*
-		file
-	}
-	header @hashed_assets Cache-Control "public, max-age=31536000, immutable"
 
 	# Security headers (HSTS is set at the TLS terminator)
 	header {
@@ -37,9 +29,32 @@
 		X-XSS-Protection "1; mode=block"
 	}
 
-	# SPA fallback
-	try_files {path} /index.html
-	file_server
+	# Build output under /assets is content-hashed, so a file never changes once served.
+	@asset {
+		path /assets/*
+		file
+	}
+	handle @asset {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# A missing hashed file (a tab open across an upgrade) must 404, not get index.html.
+	@missing_asset {
+		path /assets/*
+		not file
+	}
+	handle @missing_asset {
+		header Cache-Control "no-store"
+		respond 404
+	}
+
+	# SPA fallback and unhashed files (index.html, sw.js, manifests) always revalidate
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
 
 	# Access logs to stdout (default in Caddy)
 	log {

@@ -42,7 +42,8 @@ Two drop targets exist in the panel: the description editor (red box) and the at
 Upstream v1.5.1 names an upload's type from its first bytes only (`packages/services/src/file/helper.ts`), so a
 TXT, CSV, MD, JSON or SQL file got an empty type and the API refused it: text files could not be attached at all.
 A file without a signature now gets its type from a short list of text types (the browser's type, else the
-extension: `packages/services/src/file/lantabura/text-type.ts`). The API still checks its allowlist. It applies to
+extension). Since `lb.9` upstream does this for TXT, CSV, JSON and MD, and checks that the content is text; the fork
+only adds LOG, XML and SQL to its list. The API still checks its allowlist. It applies to
 every upload of the web app (attachments, editor assets, covers); the server refuses text types where only images
 are allowed, as before.
 

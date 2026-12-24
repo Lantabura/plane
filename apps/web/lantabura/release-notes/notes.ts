@@ -27,6 +27,21 @@ export type ReleaseNote = {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "lb.9",
+    number: "9",
+    date: "2026-12-24",
+    summary: "Plane diperbarui ke versi yang lebih baru: lebih aman, dan beberapa gangguan kecil sudah diperbaiki.",
+    improved: [
+      "Keamanan data dan akun ditingkatkan.",
+      "Sub-work item yang kamu buka di tampilan Daftar tetap terbuka setelah halaman dimuat ulang.",
+      "Beberapa halaman lebih nyaman dibuka dari HP, seperti pengaturan, kalender, dan daftar sub-work item.",
+    ],
+    fixed: [
+      "Work item yang diarsipkan sekarang muncul di halaman Arsip meskipun daftarnya dikelompokkan.",
+      "Pilihan “7 hari terakhir” dan “30 hari terakhir” di Analitik sekarang menghitung jumlah hari dengan tepat.",
+    ],
+  },
+  {
     version: "lb.8",
     number: "8",
     date: "2026-12-24",

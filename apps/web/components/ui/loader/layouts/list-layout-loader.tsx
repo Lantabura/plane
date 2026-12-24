@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable react/no-array-index-key -- lantabura: upstream code, whose warnings block the merge commit */
 import { Fragment, forwardRef } from "react";
 import { range } from "lodash-es";
 // plane ui
@@ -23,7 +24,7 @@ export const ListLoaderItemRow = forwardRef(function ListLoaderItemRow(
   return (
     <Row
       ref={ref}
-      className={cn("flex h-11 items-center justify-between py-3", {
+      className={cn("flex h-11 items-center justify-between overflow-hidden py-3", {
         "bg-surface-1": renderForPlaceHolder,
         "border-t border-subtle": !renderForPlaceHolder,
       })}

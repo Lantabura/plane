@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { RELEASE_NOTES } from "./notes";
+import { PLANE_VERSION } from "./plane-version";
 import { compareVersions, formatDate, fullVersion, newestNote } from "./release-notes";
 
 const timeZone = process.env.TZ;
@@ -23,6 +24,11 @@ describe("newest note", () => {
 
   it("completes the version of Plane", () => {
     expect(fullVersion("1.5.1", { version: "lb.8", number: "8", date: "2026-12-24", summary: "" })).toBe("v1.5.1-lb.8");
+  });
+
+  it("names the Plane version the images are built from", () => {
+    const script = readFileSync(new URL("../../../../lantabura/scripts/build-images.sh", import.meta.url), "utf8");
+    expect(/^PLANE_VERSION="v(.*)"$/m.exec(script)?.[1]).toBe(PLANE_VERSION);
   });
 });
 

@@ -52,12 +52,7 @@ export const CreateUpdateIssueModal = observer(function CreateUpdateIssueModal(p
       dataForPreload={dataForPreload}
       allowedProjectIds={props.allowedProjectIds}
     >
-      {/* lantabura: opened from a card's menu, the modal is a React child of the card, whose wrapper prevents every click
-          that bubbles up to it; the click on Save then never submitted the form. */}
-      {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions -- lantabura: only stops clicks */}
-      <div className="contents" onClick={(e) => e.stopPropagation()}>
-        <CreateUpdateIssueModalBase {...props} />
-      </div>
+      <CreateUpdateIssueModalBase {...props} />
     </IssueModalProvider>
   );
 });
