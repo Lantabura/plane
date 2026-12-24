@@ -32,7 +32,7 @@ Do not ask while a stop is unresolved or while the overlap question (SKILL.md se
 3. **Grants (RUNBOOK C.2):** apply `apps/realtime/sql/grants.sql` and `verify.sql`. It is idempotent and safe
    before the swap. If the new grants reference a table or column the old schema does not have yet, apply
    them **after** the migrations ran (a missing column fails the whole file, it is in one transaction).
-4. **Swap the compose:** the three `ghcr.io/lantabura` image tags (RUNBOOK C.3, `swap.sh`) **and**
+4. **Swap the compose** (`swap.sh` does all of this when `FROM` and `TO` name different Plane versions): the three `ghcr.io/lantabura` image tags (RUNBOOK C.3, `swap.sh`) **and**
    `APP_RELEASE` in the Coolify environment of the Plane service change **together**, to the new tag:
    `web` and `proxy` no longer follow `APP_RELEASE`, while `api`, `worker`, `beat-worker`, `migrator`, `live`,
    `space` and `admin` do; changing only one leaves frontend and backend on different versions. Then restart
@@ -50,6 +50,8 @@ Do not ask while a stop is unresolved or while the overlap question (SKILL.md se
 
 - Same Plane version (`<tag>-lb.N` to `-lb.N-1`): `swap.sh` back to the previous tags and restart (RUNBOOK
   "Rollback").
-- **Across Plane versions:** restore the dump from step 2 into the database, put the old compose
+- **Across Plane versions, no new migrations between them:** as above; `swap.sh` also sets `APP_RELEASE` back. Say in
+  the report that there were none.
+- **Across Plane versions, migrations ran:** restore the dump from step 2 into the database, put the old compose
   (`lantabura/deploy/compose.yml` of the old branch) and the old `APP_RELEASE` back, restart. Restoring needs
   permission like any other server step, and loses data written since the dump: say so before doing it.

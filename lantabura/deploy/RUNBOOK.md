@@ -1,12 +1,13 @@
-# Release runbook: Plane fork `v1.5.1-lb.<N>`
+# Release runbook: Plane fork `<plane tag>-lb.<N>`
 
 How a new fork release (`lb.<N>`) goes from the laptop to the staging server, the way `lb.2` and `lb.3` were
 shipped. Treat the server as production. A release replaces only the three `ghcr.io/lantabura` images
 (`plane-web`, `plane-proxy`, `plane-realtime`) of the existing Coolify service (`rq9vi9ymq7vqo6yl7iq2qv2g`,
 service id 6), so every volume stays. The backend, workers, `space`, `admin` and `live` keep the official
-`makeplane/*:${APP_RELEASE}` images (`APP_RELEASE=v1.5.1` in the Coolify environment of the service).
+`makeplane/*:${APP_RELEASE}` images (`APP_RELEASE` in the Coolify environment of the service, `v1.5.3` since `lb.9`).
 
-An **upgrade to a newer Plane** also changes `APP_RELEASE` and runs migrations: follow
+An **upgrade to a newer Plane** also changes `APP_RELEASE` (`swap.sh` does it when `FROM` and `TO` name different
+Plane versions, `pre.sh` pulls the official images) and runs migrations: follow
 [`.agents/skills/lantabura-plane-upgrade/deploy.md`](../../.agents/skills/lantabura-plane-upgrade/deploy.md) on
 top of this file. The first deploy of the fork (`lb.1`: new `realtime` service, grants, password variable,
 Caddyfile binds removed) and the pending cleanup of the old resources are in
@@ -27,12 +28,12 @@ release that was pushed but never deployed gets `<N>.<M>` (`lb.4.1`), because a 
 
 ```bash
 N=4; M=3
-TO=v1.5.1-lb.$N; FROM=v1.5.1-lb.$M
+TO=v1.5.3-lb.$N; FROM=v1.5.3-lb.$M      # each with its own Plane version: lb.9 is TO=v1.5.3-lb.9 FROM=v1.5.1-lb.8
 ```
 
 ## A. Laptop
 
-1. **Done and green.** On the release branch (`lantabura/v1.5.1-realtime`, or a branch cut from it), the work is
+1. **Done and green.** On the release branch (`lantabura/v1.5.3-realtime`, or a branch cut from it), the work is
    merged and these pass: `bun test` in `apps/realtime`, `pnpm --filter=web test`, the five checks in
    `lantabura/checks` (plus `bun test lantabura/checks`), `pnpm check`, `pnpm --filter=@plane/i18n sync:check`.
 2. **Release note, then the compose.** Both are committed before the images are built, patches included.
@@ -60,11 +61,11 @@ TO=v1.5.1-lb.$N; FROM=v1.5.1-lb.$M
    its README). Then the manual rows of `lantabura/acceptance/CRITERIA.md` that the release touches. A `FAIL` that a
    single repeat does not clear stops the release.
 5. **Schema check.** If `apps/realtime/sql/grants.sql` changed since the last release
-   (`git diff v1.5.1-lb.$M -- apps/realtime/sql/grants.sql`), the server needs step B.2.
+   (`git diff $FROM -- apps/realtime/sql/grants.sql`), the server needs step B.2.
 
 ## B. Push (ask first)
 
-1. The branch: `git push origin lantabura/v1.5.1-realtime`. CI (`Lantabura tests`) must be green.
+1. The branch: `git push origin lantabura/v1.5.3-realtime`. CI (`Lantabura tests`) must be green.
 2. The images: `lantabura/scripts/build-images.sh $N --push`. It needs a clean tree, builds the same commit again
    (from the cache) and refuses a tag that already exists on GHCR, so a pushed tag never changes.
 3. The git tag, on the commit of A.2 (the one the images were built from):
@@ -92,7 +93,7 @@ Run as **root** on the server: the Coolify web terminal (Terminal → `localhost
 **C.0 Get the scripts** of the release tag (the repository is public):
 
 ```bash
-N=4; M=3; export TO=v1.5.1-lb.$N FROM=v1.5.1-lb.$M W=/root/lantabura-release
+N=4; M=3; export TO=v1.5.3-lb.$N FROM=v1.5.3-lb.$M W=/root/lantabura-release
 mkdir -p $W && cd $W
 for f in common.sh pre.sh swap.sh swap.php restart.sh restart.php post.sh; do
   curl -fsSLO https://raw.githubusercontent.com/Lantabura/plane/$TO/lantabura/deploy/release/$f
@@ -192,13 +193,14 @@ Between two releases of the **same** Plane version (`lb.<N>` → `lb.<M>`) no da
 changes no schema, and extra grants are harmless.
 
 ```bash
-FROM=v1.5.1-lb.$N TO=v1.5.1-lb.$M bash swap.sh    # same checks as C.3
+FROM=v1.5.3-lb.$N TO=v1.5.3-lb.$M bash swap.sh    # same checks as C.3
 bash restart.sh
-TO=v1.5.1-lb.$M bash post.sh
+TO=v1.5.3-lb.$M bash post.sh
 ```
 
-Tags on GHCR are never overwritten, so this runs exactly the old build. Across Plane versions (migrations ran) a
-rollback means restoring the dump of C.1: see the upgrade skill's `deploy.md`. Restoring a dump is only for
+Tags on GHCR are never overwritten, so this runs exactly the old build. The same commands go back across Plane
+versions **only when the newer one had no new migrations** (`v1.5.3` had none: `lb.9` → `lb.8` this way; `swap.sh` sets
+`APP_RELEASE` back too, and `NUM_PROXIES` stays, which `v1.5.1` understands). When migrations ran, a rollback means restoring the dump of C.1: see the upgrade skill's `deploy.md`. Restoring a dump is only for
 damaged data or a cross-version rollback; it discards everything written since the dump.
 
 ## Where release files go
