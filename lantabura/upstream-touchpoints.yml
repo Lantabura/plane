@@ -333,13 +333,13 @@ touchpoints:
     verify: "Acceptance r6-drop `B4`: every file input of the work item page has `multiple`."
 
   - file: packages/services/src/file/helper.ts
-    markers: 1
+    markers: 4
     feature: UX
-    purpose: LOG, XML and SQL files can be attached, next to the text types upstream knows since v1.5.3 (TXT, CSV, JSON, MD).
+    purpose: LOG, XML and SQL files can be attached, next to the text types upstream knows since v1.5.3 (TXT, CSV, JSON, MD), and text in UTF-16 is taken for text (`lantabura/utf16.ts`).
     assumes:
-      - "`TEXT_MIME_TYPES_BY_EXTENSION` maps extensions to types, and `detectTextMimeType` checks that the content is text"
+      - "`TEXT_MIME_TYPES_BY_EXTENSION` maps extensions to types, and `detectTextMimeType` checks that the content is text with `isPlainTextContent`, which refuses zero bytes"
       - "the API allows the types in ATTACHMENT_MIME_TYPES"
-    verify: "`pnpm --filter=@plane/services test` (`text-types.test.ts`); acceptance r6-drop `B5` (a .txt, .csv, .log, .xml and .sql drop upload)."
+    verify: "`pnpm --filter=@plane/services test` (`text-types.test.ts`); acceptance r6-drop `B5` (a .txt, .csv, .log, .xml, .sql and UTF-16 .sql drop upload)."
 
   - file: apps/web/components/issues/issue-detail-widgets/root.tsx
     markers: 2

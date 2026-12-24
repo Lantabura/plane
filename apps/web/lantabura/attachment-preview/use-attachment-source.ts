@@ -5,6 +5,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { decodeText } from "./decode-text";
 
 export type TAttachmentSource =
   | { status: "loading" }
@@ -44,7 +45,7 @@ export function useAttachmentSource(url: string | undefined, mode: TMode, mime: 
         const response = await fetch(url, { credentials: "include", signal: controller.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         if (mode === "text") {
-          const text = await response.text();
+          const text = decodeText(await response.arrayBuffer());
           if (!controller.signal.aborted) setSource({ status: "ready", text });
           return;
         }

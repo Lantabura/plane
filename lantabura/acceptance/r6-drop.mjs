@@ -91,9 +91,12 @@ const fire = (selector, type, files = []) =>
       const el = document.querySelector(selector);
       if (!el) throw new Error(`no element for ${selector}`);
       const pngBytes = Uint8Array.from(atob(pngBase64), (c) => c.charCodeAt(0));
+      // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs in the page, which has no outer scope
+      const encode = ({ text, utf16 }) =>
+        utf16 ? Uint16Array.from("\ufeff" + text, (c) => c.charCodeAt(0)) : new TextEncoder().encode(text);
       const dataTransfer = new DataTransfer();
       for (const f of files) {
-        const bytes = f.png ? pngBytes : f.text ? new TextEncoder().encode(f.text) : new Uint8Array(f.size);
+        const bytes = f.png ? pngBytes : f.text ? encode(f) : new Uint8Array(f.size);
         dataTransfer.items.add(new File([bytes], f.name, { type: f.type }));
       }
       el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
@@ -259,17 +262,18 @@ await overlaysOf("page");
     text("app.log", "", "10:00 started\n"),
     text("feed.xml", "text/xml", "<feed><entry/></feed>\n"),
     text("dump.sql", "", "SELECT 1;\n"),
+    { ...text("utf16.sql", "", "SELECT 1;\r\nGO\r\n"), utf16: true },
   ];
   await dragInto(EDITOR, files);
   await until(async () => (await overlay("attachments")) !== null, 3000);
   await fire(OVERLAY("attachments"), "dragover", files);
   await fire(OVERLAY("attachments"), "drop", files);
-  const done = await until(async () => (await attachmentCount()) === 20, 30000);
+  const done = await until(async () => (await attachmentCount()) === 21, 30000);
   record(
     "B5",
-    "a .txt, .csv, .log, .xml and .sql dropped on Attachments upload",
+    "a .txt, .csv, .log, .xml, .sql and UTF-16 .sql dropped on Attachments upload",
     done !== null,
-    `${await attachmentCount()} attachments (expected 20)`
+    `${await attachmentCount()} attachments (expected 21)`
   );
 }
 

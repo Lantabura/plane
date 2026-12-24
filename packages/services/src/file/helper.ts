@@ -9,6 +9,8 @@ import { fileTypeFromBuffer } from "file-type";
 // plane imports
 import type { TFileMetaDataLite, TFileSignedURLResponse } from "@plane/types";
 import { DANGEROUS_EXTENSIONS } from "@plane/constants";
+// lantabura: UTF-16 text has zero bytes
+import { isUtf16Text } from "./lantabura/utf16";
 
 /**
  * @description Filename validation - checks for double extensions and dangerous patterns
@@ -103,6 +105,7 @@ const TEXT_CONTROL_BYTES = new Set([0x09, 0x0a, 0x0c, 0x0d]);
 const isPlainTextContent = async (file: File): Promise<boolean> => {
   try {
     const bytes = new Uint8Array(await file.slice(0, 4096).arrayBuffer());
+    if (isUtf16Text(bytes)) return true; // lantabura: exports of SQL Server and Excel
     return bytes.every((byte) => (byte >= 0x20 && byte !== 0x7f) || TEXT_CONTROL_BYTES.has(byte));
   } catch {
     return false;
@@ -138,6 +141,8 @@ const validateAndDetectFileType = async (file: File): Promise<string> => {
   try {
     const signatureType = await detectMimeTypeFromSignature(file);
     if (signatureType) {
+      // lantabura: file-type takes the byte order mark of UTF-16 text for the start of an MP3
+      if (signatureType === "audio/mpeg") return (await detectTextMimeType(file)) || signatureType;
       return signatureType;
     }
   } catch (_error) {
