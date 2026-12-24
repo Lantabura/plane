@@ -93,7 +93,7 @@ const fire = (selector, type, files = []) =>
       const pngBytes = Uint8Array.from(atob(pngBase64), (c) => c.charCodeAt(0));
       const dataTransfer = new DataTransfer();
       for (const f of files) {
-        const bytes = f.png ? pngBytes : new Uint8Array(f.size);
+        const bytes = f.png ? pngBytes : f.text ? new TextEncoder().encode(f.text) : new Uint8Array(f.size);
         dataTransfer.items.add(new File([bytes], f.name, { type: f.type }));
       }
       el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
@@ -250,18 +250,26 @@ await overlaysOf("page");
 }
 
 {
-  // B5: text files have no signature; the fork names their type, so they upload (upstream refused them)
-  const files = [file("notes.txt", "text/plain", 64), file("data.csv", "text/csv", 64)];
+  // B5: text files have no signature; upstream names TXT and CSV, the fork adds LOG, XML and SQL. Real text, because
+  // upstream looks at the content since v1.5.3 and refuses zero bytes with a text extension.
+  const text = (name, type, content) => ({ ...file(name, type), text: content });
+  const files = [
+    text("notes.txt", "text/plain", "plain text\n"),
+    text("data.csv", "text/csv", "id,name\n1,Plane\n"),
+    text("app.log", "", "10:00 started\n"),
+    text("feed.xml", "text/xml", "<feed><entry/></feed>\n"),
+    text("dump.sql", "", "SELECT 1;\n"),
+  ];
   await dragInto(EDITOR, files);
   await until(async () => (await overlay("attachments")) !== null, 3000);
   await fire(OVERLAY("attachments"), "dragover", files);
   await fire(OVERLAY("attachments"), "drop", files);
-  const done = await until(async () => (await attachmentCount()) === 17, 30000);
+  const done = await until(async () => (await attachmentCount()) === 20, 30000);
   record(
     "B5",
-    "a .txt and a .csv dropped on Attachments upload",
+    "a .txt, .csv, .log, .xml and .sql dropped on Attachments upload",
     done !== null,
-    `${await attachmentCount()} attachments (expected 17)`
+    `${await attachmentCount()} attachments (expected 20)`
   );
 }
 

@@ -339,7 +339,7 @@ touchpoints:
     assumes:
       - "`TEXT_MIME_TYPES_BY_EXTENSION` maps extensions to types, and `detectTextMimeType` checks that the content is text"
       - "the API allows the types in ATTACHMENT_MIME_TYPES"
-    verify: "`pnpm --filter=@plane/services test` (`text-types.test.ts`); acceptance r6-drop `B5` (a .txt and a .csv drop upload)."
+    verify: "`pnpm --filter=@plane/services test` (`text-types.test.ts`); acceptance r6-drop `B5` (a .txt, .csv, .log, .xml and .sql drop upload)."
 
   - file: apps/web/components/issues/issue-detail-widgets/root.tsx
     markers: 2

@@ -38,7 +38,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     ],
     fixed: [
       "Work item yang diarsipkan sekarang muncul di halaman Arsip meskipun daftarnya dikelompokkan.",
-      "Pilihan “7 hari terakhir” dan “30 hari terakhir” di Analitik sekarang menghitung jumlah hari dengan tepat.",
+      "Pilihan “Last 7 days” dan “Last 30 days” di Analitik sekarang menghitung jumlah hari dengan tepat.",
     ],
   },
   {
