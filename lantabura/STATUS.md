@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-24 (`v1.5.3-lb.9` ready locally).
+Last update: 2026-12-24 (`v1.5.3-lb.9` pushed, waits for the deploy).
 
 ## Live on staging
 
@@ -47,9 +47,12 @@ on a newer Plane.
 
 1. **E-mail templates and demo project** (`ui-ux/FEEDBACK-3.md`, "Not in `lb.8`"): after `lb.8` is stable, its own server
    step.
-2. **Upgrade to Plane `v1.5.3` (`v1.5.3-lb.9`):** built and green on the local branch `lantabura/v1.5.3-realtime`, 2026-12-24;
-   not pushed, not deployed. Waits for the owner's trial and for the wording and date of the release note. Report and
-   deploy notes: [`upgrades/v1.5.3.md`](upgrades/v1.5.3.md).
+2. **Deploy `v1.5.3-lb.9`** (upgrade to Plane `v1.5.3`): ready since 2026-12-24, the owner names the moment. Branch, images and
+   git tag (`f90d169be9`) are pushed, CI and acceptance green, the owner's local trial fine. Follow the RUNBOOK from C.0 with
+   `FROM=v1.5.1-lb.8 TO=v1.5.3-lb.9`; skip C.2 (no new grants). This `swap.sh` also changes `APP_RELEASE` and adds
+   `NUM_PROXIES` and has never run on the server: read its diff before the restart. After it, check that `last_login_ip` of a
+   fresh sign-in is the visitor's address, and tell the admins about god-mode and invitations
+   ([`upgrades/v1.5.3.md`](upgrades/v1.5.3.md)).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
 
@@ -149,7 +152,7 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 | Ref                              | Where      | What                                                                 |
 | -------------------------------- | ---------- | -------------------------------------------------------------------- |
 | `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
-| `lantabura/v1.5.3-realtime`      | one laptop | The upgrade to `v1.5.3`, release `lb.9`                              |
+| `lantabura/v1.5.3-realtime`      | origin     | The upgrade to `v1.5.3`, release `lb.9`                              |
 | `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
 | `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6` to `lb.8`; equal to the fork                   |
 | tags `v1.5.1-lb.1` to `lb.8`     | origin     | Source commit of each release; `lb.8` is live                        |
