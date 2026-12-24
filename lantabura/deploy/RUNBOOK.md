@@ -7,7 +7,7 @@ service id 6), so every volume stays. The backend, workers, `space`, `admin` and
 `makeplane/*:${APP_RELEASE}` images (`APP_RELEASE` in the Coolify environment of the service, `v1.5.3` since `lb.9`).
 
 An **upgrade to a newer Plane** also changes `APP_RELEASE` (`swap.sh` does it when `FROM` and `TO` name different
-Plane versions, `pre.sh` pulls the official images) and runs migrations: follow
+Plane versions, `pre.sh` pulls the official images) and may run database migrations: follow
 [`.agents/skills/lantabura-plane-upgrade/deploy.md`](../../.agents/skills/lantabura-plane-upgrade/deploy.md) on
 top of this file. The first deploy of the fork (`lb.1`: new `realtime` service, grants, password variable,
 Caddyfile binds removed) and the pending cleanup of the old resources are in
@@ -61,7 +61,7 @@ TO=v1.5.3-lb.$N; FROM=v1.5.3-lb.$M      # each with its own Plane version: lb.9 
    its README). Then the manual rows of `lantabura/acceptance/CRITERIA.md` that the release touches. A `FAIL` that a
    single repeat does not clear stops the release.
 5. **Schema check.** If `apps/realtime/sql/grants.sql` changed since the last release
-   (`git diff $FROM -- apps/realtime/sql/grants.sql`), the server needs step B.2.
+   (`git diff $FROM -- apps/realtime/sql/grants.sql`), the server needs step C.2.
 
 ## B. Push (ask first)
 
@@ -124,9 +124,9 @@ A column the live schema lacks fails the whole file (one transaction); then stop
 
 **C.3 Swap the tags** (no restart yet): `bash swap.sh`. It does what saving the compose in the Coolify UI does,
 but only replaces the three `ghcr.io/lantabura/...:$FROM` tags with `$TO`, and aborts unless it finds exactly
-three of `$FROM` and none of `$TO`. Expected output: `SWAP-OK dirty=yes $TO=3`, a diff of **only the three
-image lines**, the minio bind `/mnt/data/plane/uploads:/export`, and every volume name starting with
-`rq9vi9ymq7vqo6yl7iq2qv2g_`. Any other volume name means an empty database after the restart: **do not restart**;
+three of `$FROM` and none of `$TO`. Expected output: `SWAP-OK dirty=yes $TO=3 APP_RELEASE=<plane tag>`, a diff of **only
+the three image lines** (an upgrade can add lines: the skill's `deploy.md`, step 4), the minio bind
+`/mnt/data/plane/uploads:/export`, and every volume name starting with `rq9vi9ymq7vqo6yl7iq2qv2g_`. Any other volume name means an empty database after the restart: **do not restart**;
 run the swap back (`FROM=$TO TO=$FROM bash swap.sh`) and report.
 
 A Coolify update since the last release makes the generated compose differ in more than the three image lines,
@@ -139,8 +139,8 @@ of the service: check that nothing else (environment, ports, volumes, binds) dif
 script is preferred because it checks the counts and never touches anything else.)
 
 **C.4 Restart:** `bash restart.sh` (the **Restart** button, not "Pull latest images"). Downtime starts: about
-30 seconds for `lb.3`, about 2 minutes for `lb.4.1` (the API answered only at 08:10:47 UTC after a restart at
-08:08:37; its container reports healthy earlier). From the laptop you can watch it come back:
+2 minutes until the API answers (115 to 120 s for `lb.7.1`, `lb.8` and `lb.9`); its container reports healthy
+earlier. From the laptop you can watch it come back:
 
 ```bash
 until curl -sf -m 5 https://<plane-domain>/realtime/health | grep -q '"ok":true'; do sleep 5; done
@@ -189,19 +189,21 @@ which is a symlink to `coolify/plane-db` above. Each schedule prunes only its ow
 
 ## Rollback
 
-Between two releases of the **same** Plane version (`lb.<N>` → `lb.<M>`) no database restore is needed: the fork
-changes no schema, and extra grants are harmless.
+Going back needs a database restore **only when the newer release brought new migrations**. Between two releases of one
+Plane version that is never so: the fork changes no schema, and extra grants are harmless. Across Plane versions the
+upgrade report says it (`v1.5.3` had none). Without new migrations, for both cases:
 
 ```bash
-FROM=v1.5.3-lb.$N TO=v1.5.3-lb.$M bash swap.sh    # same checks as C.3
+NEW=$TO OLD=$FROM                      # of the release to undo, for example v1.5.3-lb.9 and v1.5.1-lb.8
+FROM=$NEW TO=$OLD bash swap.sh         # same checks as C.3; sets APP_RELEASE back too
 bash restart.sh
-TO=v1.5.3-lb.$M bash post.sh
+FROM=$NEW TO=$OLD bash post.sh
 ```
 
-Tags on GHCR are never overwritten, so this runs exactly the old build. The same commands go back across Plane
-versions **only when the newer one had no new migrations** (`v1.5.3` had none: `lb.9` → `lb.8` this way; `swap.sh` sets
-`APP_RELEASE` back too, and `NUM_PROXIES` stays, which `v1.5.1` understands). When migrations ran, a rollback means restoring the dump of C.1: see the upgrade skill's `deploy.md`. Restoring a dump is only for
-damaged data or a cross-version rollback; it discards everything written since the dump.
+Tags on GHCR are never overwritten, so this runs exactly the old build. When new migrations ran, the dump of C.1 must be
+restored as well: see "Rollback" in the upgrade skill's
+[`deploy.md`](../../.agents/skills/lantabura-plane-upgrade/deploy.md). A restore, also one for damaged data, discards
+everything written since the dump.
 
 ## Where release files go
 

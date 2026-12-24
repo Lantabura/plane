@@ -36,7 +36,7 @@ The branch `lantabura/v1.5.3-realtime` holds `lb.9`, the live release.
 | `lb.8`   | `58ab5a2548` | 2026-12-23 13:14 UTC  | UI/UX round 3: Plane's commercial interface hidden, own release notes in "What's new?"     |
 | `lb.9`   | `f90d169be9` | 2026-12-24 08:04 UTC  | Upgrade to Plane `v1.5.3`; UTF-16 text attachments; three upstream fixes replace fork code |
 
-Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
+Each release has an annotated git tag `<plane tag>-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
 tag date so they sort below `lb.3`. Before the fork the service ran the official images (`deploy/compose.current.yml`).
 
@@ -131,6 +131,8 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 
 ## Waiting for the user
 
+- **Four questions of the `v1.5.3` upgrade:** `upgrades/v1.5.3.md`, "Open questions" (two about the upgrade skill, one about
+  a text check, one about the oldest release dump).
 - **Uploads have no copy elsewhere:** `/mnt/data/plane/uploads` (6.5 GB) and every dump sit on the same disk
   (`/dev/sda1`, a 3.6 TB USB HDD in the same server; the system SSD is `nvme0n1`). Coolify backs up only the
   database. Deferred until after `lb.4`; the destination (laptop, another
@@ -154,8 +156,8 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 | ------------------------------------------- | ---------- | -------------------------------------------------------------------- |
 | `lantabura/v1.5.1-realtime`                 | origin     | The fork up to `lb.8`, kept for rollback                             |
 | `lantabura/v1.5.3-realtime`                 | origin     | **The fork.** Releases are built from it. Never merged into upstream |
-| `lantabura/upgrade-skill`                   | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
-| `lantabura/ui-ux-feedback`                  | origin     | Work branch of `lb.6` to `lb.8`; equal to the fork                   |
+| `lantabura/upgrade-skill`                   | origin     | Where the upgrade skill and runbook were built; merged into the fork |
+| `lantabura/ui-ux-feedback`                  | origin     | Work branch of `lb.6` to `lb.8`; merged into the fork                |
 | tags `v1.5.1-lb.1` to `lb.8`, `v1.5.3-lb.9` | origin     | Source commit of each release; `lb.9` is live                        |
 | `lantabura/v1.5.2-rc1-realtime`             | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
 | `lantabura/r2`, `lantabura/r2-*`            | one laptop | Old work branches, merged into the fork                              |

@@ -10,9 +10,11 @@ the checks runnable against the new code:
 
 ```bash
 git switch -c lantabura/$TAG-realtime $TAG
-git checkout $OLD_BRANCH -- apps/realtime apps/web/lantabura lantabura LANTABURA.md \
+git checkout $OLD_BRANCH -- apps/realtime apps/web/lantabura packages/services/src/file/lantabura lantabura LANTABURA.md \
   .github/workflows/lantabura-tests.yml .agents/skills/lantabura-plane-upgrade .claude/skills/lantabura-plane-upgrade
 ```
+
+The list is `fork_owned` in `lantabura/upstream-touchpoints.yml`; when they differ, the manifest is right.
 
 Do **not** commit the touchpoint edits yet. Collect, for `lantabura/upgrades/$TAG.md` (section "Feasibility"):
 
@@ -25,14 +27,13 @@ Do **not** commit the touchpoint edits yet. Collect, for `lantabura/upgrades/$TA
 2. **Changed tables and columns:** `bun run lantabura/checks/grants.ts` on this branch (it reads the new
    models); `git diff $BASE..$TAG -- apps/api/plane/db/models`; and `topics.ts` for new or changed activity fields.
 3. **Upstream features that overlap the fork's** (SKILL.md section 6), with the evidence.
-4. **New database migrations:** `git diff --name-status $BASE..$TAG -- apps/api/plane/db/migrations apps/api/migrations_lockfile.txt`,
-   and whether any touches a table the fork reads.
+4. **New database migrations:** the migrations diff (SKILL.md section 2), and whether any touches a table the fork reads.
 5. **Effort per feature**: R1 (realtime: server + frontend + touchpoints), R-ID (locale values, default language),
    R2 (entity sync), infra (Caddy, images, compose). Say small / medium / large and why, in units the user can use
    (files to re-apply, tests to rewrite), not hours.
 6. **Recommendation** with the reason, and what _postpone_ and _stay_ mean concretely.
 
-Commit only `lantabura/upgrades/$TAG.md` (and nothing else) on the branch. Tell the user and ask:
+Commit only `lantabura/upgrades/$TAG.md`, and the lessons (SKILL.md section 7), on the branch. Tell the user and ask:
 
 - **Continue**: do part 2.
 - **Postpone**: stop; the report stays on its branch. Say when to look again (next patch release).
@@ -46,7 +47,7 @@ Wait for the answer. Do not start part 2 on your own.
 Release in stages, **R1 first**: finish, verify and report each stage before the next. Each stage has its own
 release number: it continues from the last release of the old version (`lb.8`, then `<tag>-lb.9`, `<tag>-lb.10`, and so on).
 
-1. **Base.** The branch from Part 1 already has the fork's three directories and the pointers. Update the
+1. **Base.** The branch from Part 1 already has the fork's own directories and the pointers. Update the
    versions (merge.md section 5). Re-apply the non-code touchpoints: `.gitignore` (`!lantabura/scripts/`),
    `AGENTS.md` (section "Lantabura fork"), `apps/web/package.json` (`test` script, `vitest`
    devDependency), `apps/web/vitest.config.ts`, then `pnpm install --lockfile-only`.

@@ -40,7 +40,10 @@ Special cases:
 When nothing conflicts, the merge can still break a touchpoint silently (an upstream rename changes what the
 fork's code calls). Step 2 finds those.
 
-Finish the merge: `git add -A && git commit` (message `merge: upstream $TAG into the Lantabura fork`).
+Finish the merge: `git add -A && git commit` (message `merge: upstream $TAG into the Lantabura fork`). After a conflict
+the pre-commit hook lints every file of the merge, upstream's too, and denies warnings. A refusal is a stop; the hook
+stays on. What the user may approve: a file-level `oxlint-disable` of the named rule with a `lantabura:` comment
+and its own manifest entry ("Lint exception only"), as in `v1.5.3`.
 
 ## 2. Re-check the touchpoints and dependencies
 
@@ -91,20 +94,24 @@ warning is new and needs a decision.
 
 ## 5. Versions and release number
 
-Release numbering continues with the new tag: `<tag>-lb.<N>`, `<N>` one above the last release. Find every place of the old version and update it:
+Release numbering continues with the new tag: `<tag>-lb.<N>`, `<N>` one above the last release. The version is the
+**tag's**: upstream's `package.json` can lag behind it (tag `v1.5.3` says `1.5.2`). Find every place of the old version and update it:
 
 ```bash
-grep -rn "$BASE" lantabura LANTABURA.md .github --include='*' | grep -v '^lantabura/upgrades/'
+grep -rnF "${BASE#v}" lantabura LANTABURA.md AGENTS.md .github apps/web/lantabura apps/realtime --exclude-dir=node_modules |
+  grep -v '^lantabura/upgrades/'
 ```
 
-At least: `PLANE_VERSION` in `lantabura/scripts/build-images.sh`, `ARG PLANE_VERSION` in
+At least: `PLANE_VERSION` in `lantabura/scripts/build-images.sh` and in
+`apps/web/lantabura/release-notes/plane-version.ts` (the number users see; a unit test compares the two), `ARG PLANE_VERSION` in
 `lantabura/docker/proxy.Dockerfile`, the `PLANE_VERSION:-` defaults and the three `lb` image defaults in
 `lantabura/local/docker-compose.yml`, the three `ghcr.io/lantabura/plane-*:<tag>-lb.<N>` images in
 `lantabura/deploy/compose.yml`, and the version text in `LANTABURA.md` (lines about the current version and the
-image tags) and `lantabura/local/README.md`. Do not change the old branch or old tags. Edit the deploy compose
+image tags), `AGENTS.md` and `lantabura/local/README.md`; the branch name in `lantabura/deploy/RUNBOOK.md`. Do not change the old branch or old tags. Edit the deploy compose
 **file** only; deploying it is a server step.
 
-Leave alone what the grep also finds but describes history or an example: `lantabura/SPEC.md`,
+Leave alone what the grep also finds but describes history or an example: `lantabura/SPEC.md`, `lantabura/STATUS.md`
+(it changes with the deploy), notes in `upstream-touchpoints.yml`,
 `lantabura/deploy/first-deploy-lb1.md` and `compose.diff` (they describe releases that exist), the example tags in
 `lantabura/deploy/RUNBOOK.md`,
 `lantabura/local/evidence/`, `lantabura/acceptance/CRITERIA.md` (`v<base>-lb.3` names a feature release),
@@ -127,4 +134,4 @@ acceptance. Commit fixes as you go; keep the branch buildable.
 
 The merge is committed, every check, test, migration and acceptance item of `verify.md` passed (or a stop was
 reported), the overlap question (SKILL.md section 6) is answered or the fork's version was kept, and
-`lantabura/upgrades/<tag>.md` is committed. Nothing is pushed or deployed until the user says so.
+`lantabura/upgrades/<tag>.md` is committed with its lessons (SKILL.md section 7). Nothing is pushed or deployed until the user says so.

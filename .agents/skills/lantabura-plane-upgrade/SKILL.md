@@ -43,16 +43,20 @@ Read the file for the current step when you reach it (same folder):
 
 ## 1. Pre-flight (read-only)
 
-Find the target and the signals. The only changes before the opening are the `upstream` remote and the
-fetched tags.
+Read the lessons, then find the target and the signals. The only changes before the opening are the `upstream` remote
+and the fetched refs.
+
+**Lessons first.** Read the section "Lessons" of every report in `lantabura/upgrades/` (skim a report that has none).
+List those that can matter for this target, whatever their status: they go into the opening.
 
 ```bash
 git status --short                       # must be clean; if not, stop and ask
 OLD_BRANCH=$(git branch --show-current)  # must be the fork branch to upgrade from (a `lantabura/v<base>-realtime` line, or
                                          # a branch cut from it); on any other branch stop and ask which one it is
+git fetch origin                         # a local fork branch can be stale: it must contain its `origin/` copy
 BASE=$(sed -n 's/^PLANE_VERSION="\(.*\)"/\1/p' lantabura/scripts/build-images.sh)    # upstream tag the fork is on
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/makeplane/plane.git
-git fetch upstream --tags
+git fetch upstream 'refs/tags/*:refs/tags/*'   # tags only; `--tags` also brings hundreds of branches
 git tag --list 'v*' --sort=-v:refname | head -15
 (cd lantabura/acceptance && npm ci --no-audit --no-fund && node browsers.mjs)   # Playwright can start both browsers
 ```
@@ -70,7 +74,18 @@ git tag --list 'v*' --sort=-v:refname | head -15
 
 `TAG` is the target the user named, or, when they did not name one, the newest tag that the policy below
 allows (propose it, do not assume it). Read the release notes of every release between `BASE` and `TAG` at
-`https://github.com/makeplane/plane/releases` (a security fix is called out there or in a GitHub security advisory).
+`https://github.com/makeplane/plane/releases` (a security fix is called out there or in a GitHub security advisory),
+their upgrade notes included.
+
+**Changed defaults.** A new default can break the server although every check is green. Read
+
+```bash
+git diff $BASE..$TAG -- apps/api/plane/settings apps/api/.env.example deployments/cli/community
+```
+
+and compare every new or changed variable with `lantabura/deploy/compose.yml`, `lantabura/local/docker-compose.yml` and
+the way a request takes on the server (Cloudflare, Coolify's proxy, the fork's `apps/proxy/Caddyfile.ce`, `api`). For
+each one, note: no effect, or the value the fork needs, set in both compose files.
 
 **Policy: which release to take**
 
@@ -89,8 +104,12 @@ Then compute the signals for the mode (next section) and give the opening.
 bun run lantabura/checks/touchpoints.ts --upstream-diff $BASE..$TAG --dry-merge   # % touchpoints conflicting or gone
 git diff --stat $BASE..$TAG -- apps/api/plane/db/models apps/api/plane/db/mixins.py
 git diff --stat $BASE..$TAG -- apps/web/store/issue apps/web/components/issues/issue-layouts apps/web/components/gantt-chart
-git diff --name-only $BASE..$TAG -- apps/api/plane/db/migrations
+git diff --name-status $BASE..$TAG -- ':(glob)apps/api/plane/*/migrations/**' apps/api/migrations_lockfile.txt   # new migrations
 ```
+
+The last command is the **migrations diff**. It decides how a rollback works (section 8), so say the result in the
+opening. A third-party Django app (`django_celery_beat`) can bring migrations it does not show; the `migrator` log of
+verify.md section 3 is the final word.
 
 Propose **porting** when any of these holds, otherwise **merge**:
 
@@ -118,9 +137,12 @@ before building or changing anything:
    (on Claude, for example, Sonnet 5.5 at high effort). If your tool has no subagents, say you will work
    serially. Subagents get one bounded job (translate a locale file, port one feature, read release notes);
    decisions and every stop rule stay with you.
-3. **The plan:** target tag, the proposed mode with the numbers behind it, and the gates ahead: the user decides
-   mode, overlap with upstream features, deploy; permission is needed to download a dump, push, and touch a server.
-4. **No server is touched without the user's permission.**
+3. **The plan:** target tag, the proposed mode with the numbers behind it, new migrations or none, changed defaults
+   that matter, and the gates ahead: the user decides mode, overlap with upstream features, deploy; permission is
+   needed to download a dump, push, and touch a server.
+4. **Lessons that apply:** which lessons of earlier upgrades matter for this target and what you do about each, or
+   "none".
+5. **No server is touched without the user's permission.**
 
 ## 4. Do the upgrade
 
@@ -135,7 +157,7 @@ After the user answered the opening and chose the mode:
 [verify.md](verify.md) lists the commands. In short, all of these must pass, on the upgrade branch:
 
 - the five fork checks (`touchpoints`, `grants`, `topics`, `locales`, `branding`) and `bun test lantabura/checks`;
-- `pnpm check`, `bun test` in `apps/realtime`, `pnpm --filter=web test`, `pnpm --filter=@plane/i18n sync:check`;
+- `pnpm check`, `bun test` in `apps/realtime`, the tests of `web` and `@plane/services`, `pnpm --filter=@plane/i18n sync:check`;
 - new English keys translated to Indonesian (`.claude/skills/translate/SKILL.md`, path given explicitly
   because your tool may not load it, plus the fork's rules in `lantabura/R-ID.md`);
 - the new version's database migrations on the local stack, ideally over a restored production dump;
@@ -158,8 +180,15 @@ the notes, the unread dot and the build gate need every number once, newest firs
 ## 6. Overlap with upstream features
 
 Upstream may now ship what the fork added (live updates, an Indonesian locale, project-entity refresh, ...).
-Look for it in the release notes and in `git log --oneline $BASE..$TAG` (words such as realtime, websocket,
-sse, live, sync, language, locale, Indonesian). For each overlapping feature, compare upstream with the fork
+Look for it in:
+
+- the release notes and `git log --oneline $BASE..$TAG` (words such as realtime, websocket, sse, live, sync, language,
+  locale, Indonesian);
+- every touchpoint whose file upstream changed, conflict or not: did upstream solve the same problem?
+- every manifest entry that says "drop" or "when upstream" (`grep -ni 'drop\|when upstream' lantabura/upstream-touchpoints.yml`).
+  Such a note is a proposal, the answer is still the user's.
+
+For each overlapping feature, compare upstream with the fork
 against the fork's acceptance criteria (`lantabura/acceptance/CRITERIA.md`: <= 3 s, a description being typed is
 never overwritten, highlight, no flicker, ...) and tell the user what you found. Then ask, **per feature**:
 _use upstream_, _keep the fork's_, or _combine_. This needs an **explicit answer**. Until it comes, keep the
@@ -171,10 +200,25 @@ Every run, including a stopped one or a dry run, writes `lantabura/upgrades/<tag
 [report-template.md](report-template.md) and commits it on the upgrade branch. Keep it factual: commands run,
 results, what you decided and why, what waits for the user. Show the user the "Open questions" first.
 
+**Lessons (mandatory).** The run is over only when the report's section "Lessons" is filled and every general lesson
+is in the skill. Do it when the run ends (finished, stopped or dry run) and again after a deploy:
+
+1. Go through the conversation, the commits, the test logs and the user's corrections. Look for: surprises, steps that
+   failed or ran twice, what cost time, instructions of this skill that were wrong or missing. Write only what has
+   evidence, and mark a guess as a guess. "None" is a valid result.
+2. A lesson that holds for any upgrade goes into the file of the step it belongs to (`SKILL.md`, `merge.md`,
+   `porting.md`, `verify.md`, `deploy.md`). Correct the instruction that was wrong instead of adding a note beside it.
+   What concerns one release stays in its report.
+3. A change that would loosen a permission, a stop rule, a test or the acceptance is a question to the user, never an edit.
+4. Commit the report and the skill edits apart from code. When the upgrade branch will not become the fork branch
+   (stopped, dry run), bring that commit to a `lantabura/<topic>` branch cut from the fork branch and ask the user to
+   merge it: the next pre-flight reads only what the fork branch holds.
+
 ## 8. Deploy (only after explicit permission)
 
 Never deploy on your own. When everything above is green and reported, ask whether to deploy. Before you ask,
-explain: **a new upstream version runs database migrations; switching image tags back does not undo them, so a
-rollback across versions means restoring the dump taken before the deploy.** Then follow
+explain how a rollback would work: **with no new migrations, the old image tags and the old `APP_RELEASE` go back and the
+data stays; with new migrations, the dump taken before the deploy must be restored as well, and everything written since is
+lost.** The dump is taken before every deploy, in both cases. Then follow
 [deploy.md](deploy.md) and `lantabura/deploy/RUNBOOK.md`, asking for permission at each server step. Release
 candidates are never deployed. Pushing the branch or the images is a separate permission.

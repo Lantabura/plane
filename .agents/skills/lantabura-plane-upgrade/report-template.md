@@ -55,26 +55,31 @@ New Indonesian keys translated: <n keys in n files, by whom>. Terms rewritten: <
 | `pnpm check`                                          |        |
 | `cd apps/realtime && bun test`                        |        |
 | `pnpm --filter=web test`                              |        |
+| `pnpm --filter=@plane/services test`                  |        |
 | `lantabura/scripts/build-images.sh <N>` (local build) |        |
 
 ## Migrations
 
-- **New migrations:** <list from `git diff --name-status $BASE..$TAG -- apps/api/plane/db/migrations`, or none>.
+- **New migrations:** <list from the migrations diff (SKILL.md section 2), or none>.
 - **Touching tables the fork reads:** <none | which>.
 - **Tested on:** <a restored production dump of <date> | a freshly seeded database only>. Result: <applied, `showmigrations` shows nothing pending | failed: ...>.
 - **Dump deletion:** <not used | deleted `<path>` on <time>, `dc down -v` done, no copy left>.
+- **Way back without a restore** (verify.md section 3 C): <rehearsed, result | not possible, new migrations | not done>.
 - `/realtime/health` and `db-grants` on that database: <result>.
 
 ## Acceptance
 
-| Script      | Chromium | Firefox |
-| ----------- | -------- | ------- |
-| `rid.mjs`   |          |         |
-| `smoke.mjs` |          |         |
-| `r2.mjs`    |          |         |
+Images built from: <commit>. Command: `fresh-run.sh both`, <seconds>.
+
+| Script                                         | Chromium | Firefox |
+| ---------------------------------------------- | -------- | ------- |
+| <one row per script that `run.sh` runs> `.mjs` |          |         |
+| **Total**                                      |          |         |
 
 Failures and repeats: <none | which check, how often, what it was>.
 Manual criteria (`lantabura/acceptance/CRITERIA.md`): <per row: done and result | not done: needs a person>.
+Login limit per visitor (verify.md section 2): <result>.
+User's trial: <date, build (commit), what they said | not done>. Code changed after it: <no | what, and what ran again>.
 
 ## Overlap with upstream features
 
@@ -86,9 +91,24 @@ Manual criteria (`lantabura/acceptance/CRITERIA.md`): <per row: done and result 
 
 **Status:** awaiting permission | not requested | done.
 Steps still waiting for the user's permission: <push branch, push images, pull on server, dump, grants, swap compose + `APP_RELEASE`, restart, checks>.
-Rollback across versions: restore the dump taken before the deploy (explained to the user: <yes>).
-(after a deploy) Log: <dump file and size, mounts file, grants output, restart time, migrator result, post-deploy checks>.
+Rollback (deploy.md "Rollback"): <no new migrations: swap back | new migrations: swap back and restore the dump>; explained to the user: <yes>.
+Pushed: <branch, images, git tag, CI run | not done>.
+(after a deploy) Log: <dump file and size, mounts file, grants output, swap diff, `APP_RELEASE`, restart time, downtime,
+migrator result, visitor's address, post-deploy checks, what was not checked>.
 
 ## Open questions
 
 1. <question for the user, first those that block the next step>
+
+## Lessons
+
+Mandatory for every run, also a stopped one or a dry run (SKILL.md section 7). The next pre-flight reads this section. Only
+what has evidence; mark a guess as a guess; "none" is a valid result. One block per lesson:
+
+### L1. <the lesson in one line>
+
+- **Happened:** <what, with the evidence: commit, command, number>
+- **Impact:** <what it cost, or would have cost>
+- **Cause:** <fact | guess: ...>
+- **Next time:** <what to do>
+- **Status:** <in the skill (`<file>`) | this release only | needs the user's decision>

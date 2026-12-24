@@ -73,7 +73,7 @@ On a new machine (Linux x86_64; the images are `linux/amd64`):
 | `apps/web/lantabura/`                        | Frontend module that applies those events to the open pages  |
 | `apps/web/lantabura/branding/`               | Hides Plane's commercial and promotional interface           |
 | `apps/web/lantabura/release-notes/`          | The fork's own "What's new" window and its notes             |
-| `apps/web/caddy/Caddyfile`                   | No rate limit and one-year caching for `/assets/*`           |
+| `apps/web/caddy/Caddyfile`                   | No rate limit for `/assets/*`                                |
 | `apps/proxy/Caddyfile.ce`                    | Real visitor IP from Cloudflare; routes `/realtime/*`        |
 | `lantabura/`                                 | Specification, build script, proxy image, deploy, local test |
 | Other upstream files (a few lines per place) | Marked with a `lantabura:` comment                           |
@@ -137,11 +137,11 @@ The pieces it uses:
   `touchpoints.ts --upstream-diff <old>..<new>` says how much of the fork a release hits.
 - [`lantabura/acceptance/`](lantabura/acceptance/README.md): the acceptance criteria and the Playwright scripts
   for the local stack.
+- [`lantabura/upgrades/`](lantabura/upgrades/README.md): the report of every upgrade, with the lessons that the next one
+  starts from.
 
-A new Plane version runs database migrations. Setting old image tags back does not undo them, so rolling back
-across versions means restoring the dump taken before the deploy. When deploying, change `APP_RELEASE` in
-Coolify **and** the three `lb` tags in the compose together: `web` and `proxy` no longer follow `APP_RELEASE`,
-so changing only one leaves frontend and backend on different versions.
+The dump before a deploy is always taken; a rollback restores it only when the newer Plane brought new database
+migrations (the skill's `deploy.md`, "Rollback").
 
 ## Decisions
 
