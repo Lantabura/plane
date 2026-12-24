@@ -50,7 +50,7 @@ x-app-env:
 services:
   proxy:
     # lantabura: official proxy plus apps/proxy/Caddyfile.ce (lantabura/docker/proxy.Dockerfile).
-    image: 'ghcr.io/lantabura/plane-proxy:v1.5.1-lb.8'
+    image: 'ghcr.io/lantabura/plane-proxy:v1.5.3-lb.9'
     environment:
       - SERVICE_URL_PLANE
       - 'APP_DOMAIN=${SERVICE_URL_PLANE}'
@@ -77,7 +77,7 @@ services:
       retries: 15
   web:
     # lantabura: web built from this fork; its Caddyfile is inside the image.
-    image: 'ghcr.io/lantabura/plane-web:v1.5.1-lb.8'
+    image: 'ghcr.io/lantabura/plane-web:v1.5.3-lb.9'
     depends_on:
       - api
       - worker
@@ -88,7 +88,7 @@ services:
       retries: 15
   # lantabura: pushes change events to open tabs (apps/realtime). Reads Postgres as plane_realtime.
   realtime:
-    image: 'ghcr.io/lantabura/plane-realtime:v1.5.1-lb.8'
+    image: 'ghcr.io/lantabura/plane-realtime:v1.5.3-lb.9'
     environment:
       DATABASE_URL: 'postgresql://plane_realtime:${REALTIME_DB_PASSWORD:?}@plane-db:5432/plane'
       PLANE_API_URL: 'http://api:8000'
@@ -167,6 +167,9 @@ services:
       SECRET_KEY: $SERVICE_PASSWORD_64_SECRETKEY
       AMQP_URL: 'amqp://${SERVICE_USER_RABBITMQ}:${SERVICE_PASSWORD_RABBITMQ}@plane-mq:${RABBITMQ_PORT:-5672}/plane'
       API_KEY_RATE_LIMIT: '${API_KEY_RATE_LIMIT:-60/minute}'
+      # lantabura: the visitor's IP is the second entry from the right in X-Forwarded-For (Caddyfile.ce puts it there,
+      # then the proxy adds its own peer). With upstream's default of 1 everybody shares one login limit.
+      NUM_PROXIES: '2'
       MINIO_ENDPOINT_SSL: '${MINIO_ENDPOINT_SSL:-0}'
       LIVE_SERVER_SECRET_KEY: $SERVICE_PASSWORD_64_LIVESECRET
       PGHOST: plane-db

@@ -28,9 +28,10 @@ x-backend-env: &backend-env
   AWS_S3_BUCKET_NAME: uploads
   FILE_SIZE_LIMIT: "${FILE_SIZE_LIMIT:-5242880}"
   AUTHENTICATION_RATE_LIMIT: 100/minute
+  NUM_PROXIES: "2" # as on the server, see lantabura/deploy/compose.yml
 
 x-backend: &backend
-  image: makeplane/plane-backend:${PLANE_VERSION:-v1.5.1}
+  image: makeplane/plane-backend:${PLANE_VERSION:-v1.5.3}
   environment: *backend-env
   restart: unless-stopped
 
@@ -166,7 +167,7 @@ services:
         condition: service_completed_successfully
 
   realtime:
-    image: ${REALTIME_IMAGE:-ghcr.io/lantabura/plane-realtime:v1.5.1-lb.8}
+    image: ${REALTIME_IMAGE:-ghcr.io/lantabura/plane-realtime:v1.5.3-lb.9}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://plane_realtime:plane_realtime@plane-db:5432/plane
@@ -184,13 +185,13 @@ services:
       start_period: 10s
 
   web:
-    image: ${WEB_IMAGE:-ghcr.io/lantabura/plane-web:v1.5.1-lb.8}
+    image: ${WEB_IMAGE:-ghcr.io/lantabura/plane-web:v1.5.3-lb.9}
     restart: unless-stopped
     depends_on:
       - api
 
   proxy:
-    image: ${PROXY_IMAGE:-ghcr.io/lantabura/plane-proxy:v1.5.1-lb.8}
+    image: ${PROXY_IMAGE:-ghcr.io/lantabura/plane-proxy:v1.5.3-lb.9}
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ":80"
@@ -204,7 +205,7 @@ services:
 
   # Not needed for the realtime tests. Start with: --profile extras
   live:
-    image: makeplane/plane-live:${PLANE_VERSION:-v1.5.1}
+    image: makeplane/plane-live:${PLANE_VERSION:-v1.5.3}
     profiles: [extras]
     restart: unless-stopped
     environment:
@@ -217,14 +218,14 @@ services:
       - api
 
   space:
-    image: makeplane/plane-space:${PLANE_VERSION:-v1.5.1}
+    image: makeplane/plane-space:${PLANE_VERSION:-v1.5.3}
     profiles: [extras]
     restart: unless-stopped
     depends_on:
       - api
 
   admin:
-    image: makeplane/plane-admin:${PLANE_VERSION:-v1.5.1}
+    image: makeplane/plane-admin:${PLANE_VERSION:-v1.5.3}
     profiles: [extras]
     restart: unless-stopped
     depends_on:

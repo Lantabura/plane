@@ -1,6 +1,6 @@
 # Lantabura fork of Plane
 
-Plane `v1.5.1` with realtime updates: changes made by others appear in open tabs within 1–3 s,
+Plane `v1.5.3` with realtime updates: changes made by others appear in open tabs within 1–3 s,
 without a page reload. The full specification is [`lantabura/SPEC.md`](lantabura/SPEC.md).
 What runs on the server now, what is next and what waits for a decision:
 [`lantabura/STATUS.md`](lantabura/STATUS.md). Read it before you start.
@@ -16,7 +16,7 @@ These hold for every person and every coding agent working on the fork.
   Permission for one step does not cover the next, and an earlier "go ahead" does not cover a later push.
 - **Data on the server is never deleted without the owner's OK per item:** dumps, Docker or Coolify volumes.
   **Never delete Coolify `local_file_volumes` id 4** (minio uploads). Take a `pg_dump` before every deploy.
-- **Branches:** the fork is `lantabura/v1.5.1-realtime`. Work on a `lantabura/<topic>` branch cut from it; never
+- **Branches:** the fork is `lantabura/v1.5.3-realtime` (before `lb.9`: `lantabura/v1.5.1-realtime`). Work on a `lantabura/<topic>` branch cut from it; never
   merge into `preview` or open a PR to upstream. Commits: conventional style, scope `lantabura` for docs and
   tooling (`chore(lantabura): ...`), the app's scope for code (`feat(web): ...`, `fix(realtime): ...`).
 - **Upstream files:** keep every edit small, mark it with a `lantabura:` comment, and list it in
@@ -84,7 +84,7 @@ Find every edit to an upstream file with:
 git grep -n "lantabura:"
 ```
 
-JSON files cannot hold comments. Find locale changes with `git diff v1.5.1 -- packages/i18n`. All of them are
+JSON files cannot hold comments. Find locale changes with `git diff v1.5.3 -- packages/i18n`. All of them are
 listed in [`lantabura/upstream-touchpoints.yml`](lantabura/upstream-touchpoints.yml), which a check compares
 with the markers.
 
@@ -102,7 +102,7 @@ lantabura/scripts/build-images.sh <N>          # local build, linux/amd64
 lantabura/scripts/build-images.sh <N> --push   # release to ghcr.io/lantabura
 ```
 
-Images: `plane-web`, `plane-proxy` and `plane-realtime`, tagged `v1.5.1-lb.<N>`. There is no
+Images: `plane-web`, `plane-proxy` and `plane-realtime`, tagged `v1.5.3-lb.<N>`. There is no
 `latest`, and a pushed tag is never reused.
 
 ## Test locally
@@ -114,7 +114,7 @@ seeded project. The acceptance criteria and the Playwright scripts that run agai
 ## Deploy
 
 [`lantabura/deploy/RUNBOOK.md`](lantabura/deploy/RUNBOOK.md): every `lb.<N>` release, from the laptop (test the
-images locally, push the branch, the images and the git tag `v1.5.1-lb.<N>`) to the server (the scripts in
+images locally, push the branch, the images and the git tag `v1.5.3-lb.<N>`) to the server (the scripts in
 `lantabura/deploy/release/`: back up, pull, swap the three tags, restart, verify, roll back). Treat the server as
 production; every push and every server step needs the user's OK. The first deploy and the pending cleanup:
 [`lantabura/deploy/first-deploy-lb1.md`](lantabura/deploy/first-deploy-lb1.md).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # lantabura: build (and optionally push) the three Lantabura images for linux/amd64.
 #
-#   lantabura/scripts/build-images.sh <N>          # build v1.5.1-lb.<N> locally
+#   lantabura/scripts/build-images.sh <N>          # build v1.5.3-lb.<N> locally
 #   lantabura/scripts/build-images.sh <N> --push   # build, then push to GHCR
 #
 # IMAGES="web proxy realtime" (default) limits what is built, for local testing.
@@ -13,7 +13,7 @@
 # that version and that text.
 set -euo pipefail
 
-PLANE_VERSION="v1.5.1"
+PLANE_VERSION="v1.5.3"
 REGISTRY="ghcr.io/lantabura"
 PLATFORM="linux/amd64"
 ALL_IMAGES="web proxy realtime"

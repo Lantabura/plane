@@ -1,7 +1,7 @@
 # lantabura: thin proxy image: the official Plane proxy with only the Caddyfile replaced.
 # Build context is apps/proxy (see lantabura/scripts/build-images.sh):
 #   docker build -f lantabura/docker/proxy.Dockerfile apps/proxy
-ARG PLANE_VERSION=v1.5.1
+ARG PLANE_VERSION=v1.5.3
 FROM makeplane/plane-proxy:${PLANE_VERSION}
 
 COPY Caddyfile.ce /etc/caddy/Caddyfile
