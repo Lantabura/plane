@@ -2,38 +2,39 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-24 (`v1.5.3-lb.9` pushed, waits for the deploy).
+Last update: 2026-12-24 (`v1.5.3-lb.9` deployed).
 
 ## Live on staging
 
-| What            | Value                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------- |
-| Release         | `v1.5.1-lb.8`, since 2026-12-23 13:14 UTC                                                      |
-| Source commit   | `58ab5a2548`, git tag `v1.5.1-lb.8`                                                            |
-| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.1-lb.8` (public packages)                   |
-| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.1` in the Coolify environment                  |
-| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                    |
-| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`               |
-| Last dump       | `/mnt/data/plane/backups/plane-20261223-131148-pre-v1.5.1-lb.8.dump` (mounts, images, compose) |
-| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4        |
-| Rollback        | `lb.8` → `lb.7.1` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed               |
+| What            | Value                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Release         | `v1.5.3-lb.9`, since 2026-12-24 08:04 UTC                                                                        |
+| Source commit   | `f90d169be9`, git tag `v1.5.3-lb.9`                                                                              |
+| Fork images     | `ghcr.io/lantabura/plane-{web,proxy,realtime}:v1.5.3-lb.9` (public packages)                                     |
+| Official images | `makeplane/*:${APP_RELEASE}`, `APP_RELEASE=v1.5.3` in the Coolify environment                                    |
+| Server          | Coolify service id 6, uuid `rq9vi9ymq7vqo6yl7iq2qv2g`, host `192.168.1.200`                                      |
+| URL             | `https://plane.itlantabura.my.id`; Coolify at `https://server.itlantabura.my.id`                                 |
+| Last dump       | `/mnt/data/plane/backups/plane-20261224-080016-pre-v1.5.3-lb.9.dump` (mounts, images, compose)                   |
+| Scheduled dumps | Coolify → plane → `plane-db` → Backups: daily 00:00 WIB keep 7, Sunday 01:00 WIB keep 4                          |
+| Rollback        | `v1.5.3-lb.9` → `v1.5.1-lb.8` with `release/swap.sh` (RUNBOOK "Rollback"); no restore needed (no new migrations) |
 
-The branch `lantabura/v1.5.1-realtime` holds `lb.8`, the live release.
+The branch `lantabura/v1.5.3-realtime` holds `lb.9`, the live release.
 
 ## Releases
 
-| Release  | Source       | Deployed              | Content                                                                                  |
-| -------- | ------------ | --------------------- | ---------------------------------------------------------------------------------------- |
-| `lb.1`   | `5f99b8a819` | 2026-12-11            | R1: realtime service, boards, peek, notifications; Caddy config into the images          |
-| `lb.2`   | `671693ff9b` | 2026-12-11 12:37 UTC  | R-ID: Indonesian terms, Indonesian by default (`UPDATE profiles` ran once, 3 ids saved)  |
-| `lb.3`   | `b346a00f6a` | 2026-12-12 ~09:05 UTC | R2 core: states, labels, cycles, modules, members; session recheck, counts, Gantt, CI    |
-| `lb.4`   | `7c24f65749` | never                 | R3 part 1; replaced by `lb.4.1` before deploy (Home flickered on project events)         |
-| `lb.4.1` | `3090551dfb` | 2026-12-16 08:10 UTC  | R3 part 1: sidebar, removed member, Your Work, workspace views, estimates, default state |
-| `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net           |
-| `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox           |
-| `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`         |
-| `lb.7.1` | `d435c59fb8` | 2026-12-23 10:02 UTC  | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top  |
-| `lb.8`   | `58ab5a2548` | 2026-12-23 13:14 UTC  | UI/UX round 3: Plane's commercial interface hidden, own release notes in "What's new?"   |
+| Release  | Source       | Deployed              | Content                                                                                    |
+| -------- | ------------ | --------------------- | ------------------------------------------------------------------------------------------ |
+| `lb.1`   | `5f99b8a819` | 2026-12-11            | R1: realtime service, boards, peek, notifications; Caddy config into the images            |
+| `lb.2`   | `671693ff9b` | 2026-12-11 12:37 UTC  | R-ID: Indonesian terms, Indonesian by default (`UPDATE profiles` ran once, 3 ids saved)    |
+| `lb.3`   | `b346a00f6a` | 2026-12-12 ~09:05 UTC | R2 core: states, labels, cycles, modules, members; session recheck, counts, Gantt, CI      |
+| `lb.4`   | `7c24f65749` | never                 | R3 part 1; replaced by `lb.4.1` before deploy (Home flickered on project events)           |
+| `lb.4.1` | `3090551dfb` | 2026-12-16 08:10 UTC  | R3 part 1: sidebar, removed member, Your Work, workspace views, estimates, default state   |
+| `lb.5`   | `27209c3953` | 2026-12-17 01:18 UTC  | R3 part 2: Intake, project detail, open views, Pages, Home recents, safety net             |
+| `lb.6`   | `871420ecd8` | 2026-12-20 ~08:30 UTC | UI/UX round 1: drop overlays, multi-file drop, text files, attachment lightbox             |
+| `lb.7`   | `6f169b09c1` | never                 | UI/UX round 2: files in comments, attachment links, Intake; replaced by `lb.7.1`           |
+| `lb.7.1` | `d435c59fb8` | 2026-12-23 10:02 UTC  | `lb.7` plus Edit and Make a copy save from the "..." menu (upstream bug); copies on top    |
+| `lb.8`   | `58ab5a2548` | 2026-12-23 13:14 UTC  | UI/UX round 3: Plane's commercial interface hidden, own release notes in "What's new?"     |
+| `lb.9`   | `f90d169be9` | 2026-12-24 08:04 UTC  | Upgrade to Plane `v1.5.3`; UTF-16 text attachments; three upstream fixes replace fork code |
 
 Each release has an annotated git tag `v1.5.1-lb.<N>` on its source commit. `lb.1` and `lb.2` were tagged
 afterwards (2026-12-12) from the `org.opencontainers.image.revision` label of their images, with the commit date as
@@ -42,17 +43,11 @@ tag date so they sort below `lb.3`. Before the fork the service ran the official
 ## Next
 
 All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`. UI/UX round 2 is live since
-`lb.7.1` and round 3 since `lb.8` (both 2026-12-23); later feedback goes to `lb.9`. Release numbers never restart, also
+`lb.7.1` and round 3 since `lb.8` (both 2026-12-23); Plane `v1.5.3` since `lb.9`; later feedback goes to `lb.10`. Release numbers never restart, also
 on a newer Plane.
 
-1. **E-mail templates and demo project** (`ui-ux/FEEDBACK-3.md`, "Not in `lb.8`"): after `lb.8` is stable, its own server
+1. **E-mail templates and demo project** (`ui-ux/FEEDBACK-3.md`, "Not in `lb.8`"): after `lb.9` is stable, its own server
    step.
-2. **Deploy `v1.5.3-lb.9`** (upgrade to Plane `v1.5.3`): ready since 2026-12-24, the owner names the moment. Branch, images and
-   git tag (`f90d169be9`) are pushed, CI and acceptance green, the owner's local trial fine. Follow the RUNBOOK from C.0 with
-   `FROM=v1.5.1-lb.8 TO=v1.5.3-lb.9`; skip C.2 (no new grants). This `swap.sh` also changes `APP_RELEASE` and adds
-   `NUM_PROXIES` and has never run on the server: read its diff before the restart. After it, check that `last_login_ip` of a
-   fresh sign-in is the visitor's address, and tell the admins about god-mode and invitations
-   ([`upgrades/v1.5.3.md`](upgrades/v1.5.3.md)).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
 
@@ -63,6 +58,12 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
   Recents, Recents' 20 entries, requests per burst on an open intake item).
 
 ## Done
+
+- **`lb.9` live, 2026-12-24** (upgrade to Plane `v1.5.3`, report in [`upgrades/v1.5.3.md`](upgrades/v1.5.3.md)). Scheduled by the owner
+  for 15:00 WIB. C.0–C.5 as root over SSH: dump `plane-20261224-080016-pre-v1.5.3-lb.9.dump` (4.4 MB, 110 tables), no
+  grants (C.2 skipped), swap diff the three image lines and `NUM_PROXIES`, `APP_RELEASE` in `.env` `v1.5.3`, API down 117 s
+  (08:02:50–08:04:47 UTC), 13 containers healthy, no migrations, only the anonymous minio volume differs, the 46 proxy
+  errors are from while `api` started. The API sees the visitor's address behind Cloudflare.
 
 - **`lb.8` live, 2026-12-23** (UI/UX round 3, `ui-ux/FEEDBACK-3.md`). Acceptance passed in Chromium (219) and Firefox
   (211), CI green. C.0–C.5 as root over SSH: dump `plane-20261223-131148-pre-v1.5.1-lb.8.dump` (4.4 MB, 110 tables), no
@@ -149,15 +150,15 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 
 ## Branches and tags
 
-| Ref                              | Where      | What                                                                 |
-| -------------------------------- | ---------- | -------------------------------------------------------------------- |
-| `lantabura/v1.5.1-realtime`      | origin     | **The fork.** Releases are built from it. Never merged into upstream |
-| `lantabura/v1.5.3-realtime`      | origin     | The upgrade to `v1.5.3`, release `lb.9`                              |
-| `lantabura/upgrade-skill`        | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
-| `lantabura/ui-ux-feedback`       | origin     | Work branch of `lb.6` to `lb.8`; equal to the fork                   |
-| tags `v1.5.1-lb.1` to `lb.8`     | origin     | Source commit of each release; `lb.8` is live                        |
-| `lantabura/v1.5.2-rc1-realtime`  | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
-| `lantabura/r2`, `lantabura/r2-*` | one laptop | Old work branches, merged into the fork                              |
+| Ref                                         | Where      | What                                                                 |
+| ------------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| `lantabura/v1.5.1-realtime`                 | origin     | The fork up to `lb.8`, kept for rollback                             |
+| `lantabura/v1.5.3-realtime`                 | origin     | **The fork.** Releases are built from it. Never merged into upstream |
+| `lantabura/upgrade-skill`                   | origin     | Where the upgrade skill and runbook were built; equal to the fork    |
+| `lantabura/ui-ux-feedback`                  | origin     | Work branch of `lb.6` to `lb.8`; equal to the fork                   |
+| tags `v1.5.1-lb.1` to `lb.8`, `v1.5.3-lb.9` | origin     | Source commit of each release; `lb.9` is live                        |
+| `lantabura/v1.5.2-rc1-realtime`             | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
+| `lantabura/r2`, `lantabura/r2-*`            | one laptop | Old work branches, merged into the fork                              |
 
 ## Access a maintainer needs
 
