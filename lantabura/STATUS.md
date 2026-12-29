@@ -53,6 +53,11 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
 
 - **Upstream's check for untranslated texts** (`pnpm --filter=@plane/i18n check:hardcoded`) as a sixth fork check, and the
   two English texts of `lb.8` it finds (`upgrades/v1.5.3.md`, "Checks"). Agreed 2026-12-24, for a later release.
+- **Asia/Jakarta (GMT+7) as the default time zone of new accounts and new workspaces**, instead of Plane's `UTC`
+  (`User.user_timezone`, `Workspace.timezone`; a new project takes its workspace's zone). Asked by the user on
+  2026-12-29, after every existing account and workspace on staging was set by hand in the database. The defaults
+  live in the API, which runs the official `makeplane/plane-backend` image, so first choose where the change goes:
+  the web app, a database step, or an own backend image.
 - **Uploads backup to another place:** `/mnt/data/plane/uploads` (about 6.5 GB) and every dump sit on the same
   NAS disk (see Known gaps).
 - **Automating the R1 criteria 1–9** (`acceptance/CRITERIA.md`), deferred since 2026-12-16; checked by hand now.
