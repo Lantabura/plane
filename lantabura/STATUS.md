@@ -2,7 +2,7 @@
 
 The living state of the Lantabura fork: what runs, what is next, what waits for a decision. **Update this file in
 the same commit as the change it describes** (a release, a decision, a cleanup), and on every deploy (RUNBOOK C.6).
-Last update: 2026-12-24 (`v1.5.3-lb.9` deployed).
+Last update: 2027-01-02 (Cicle data moved into staging; Dicicle paused).
 
 ## Live on staging
 
@@ -46,8 +46,10 @@ All planned phases for v1.5.1 (R1, R-ID, R2, R3) are live since `lb.5`. UI/UX ro
 `lb.7.1` and round 3 since `lb.8` (both 2026-12-23); Plane `v1.5.3` since `lb.9`; later feedback goes to `lb.10`. Release numbers never restart, also
 on a newer Plane.
 
-1. **E-mail templates and demo project** (`ui-ux/FEEDBACK-3.md`, "Not in `lb.8`"): after `lb.9` is stable, its own server
+1. **UI/UX feedback, round 4**, for `lb.10`: asked by the owner on 2027-01-02, scope still to be agreed.
+2. **E-mail templates and demo project** (`ui-ux/FEEDBACK-3.md`, "Not in `lb.8`"): after `lb.9` is stable, its own server
    step.
+3. **Dicicle data into Plane**: paused on 2027-01-02 until the UI/UX round is done ([`migrations/dicicle.md`](migrations/dicicle.md)).
 
 Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime features:
 
@@ -65,6 +67,10 @@ Kept for later (the user, 2026-12-17: "maybe in the future"), not new realtime f
   Recents, Recents' 20 entries, requests per burst on an open intake item).
 
 ## Done
+
+- **Cicle data on staging, 2026-12-29** ([`migrations/cicle.md`](migrations/cicle.md)): a new workspace with 9 private projects, 231
+  work items and 1,607 comments, equal to the source. All accounts, workspaces and projects are on `Asia/Jakarta` since that day.
+  The temporary export (3.6 GB) on the server waits for the owner's OK to delete.
 
 - **`lb.9` live, 2026-12-24** (upgrade to Plane `v1.5.3`, report in [`upgrades/v1.5.3.md`](upgrades/v1.5.3.md)). Scheduled by the owner
   for 15:00 WIB. C.0–C.5 as root over SSH: dump `plane-20261224-080016-pre-v1.5.3-lb.9.dump` (4.4 MB, 110 tables), no
@@ -159,15 +165,16 @@ value`, `states."default"`), swap, restart 08:08:37 UTC, API answering 08:10:47 
 
 ## Branches and tags
 
-| Ref                                         | Where      | What                                                                 |
-| ------------------------------------------- | ---------- | -------------------------------------------------------------------- |
-| `lantabura/v1.5.1-realtime`                 | origin     | The fork up to `lb.8`, kept for rollback                             |
-| `lantabura/v1.5.3-realtime`                 | origin     | **The fork.** Releases are built from it. Never merged into upstream |
-| `lantabura/upgrade-skill`                   | origin     | Where the upgrade skill and runbook were built; merged into the fork |
-| `lantabura/ui-ux-feedback`                  | origin     | Work branch of `lb.6` to `lb.8`; merged into the fork                |
-| tags `v1.5.1-lb.1` to `lb.8`, `v1.5.3-lb.9` | origin     | Source commit of each release; `lb.9` is live                        |
-| `lantabura/v1.5.2-rc1-realtime`             | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)         |
-| `lantabura/r2`, `lantabura/r2-*`            | one laptop | Old work branches, merged into the fork                              |
+| Ref                                         | Where      | What                                                                                       |
+| ------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------ |
+| `lantabura/v1.5.1-realtime`                 | origin     | The fork up to `lb.8`, kept for rollback                                                   |
+| `lantabura/v1.5.3-realtime`                 | origin     | **The fork.** Releases are built from it. Never merged into upstream                       |
+| `lantabura/upgrade-skill`                   | origin     | Where the upgrade skill and runbook were built; merged into the fork                       |
+| `lantabura/cycle-migration`                 | origin     | Documents only: `migrations/` and the notes above. To be merged into the fork with `lb.10` |
+| `lantabura/ui-ux-feedback`                  | origin     | Work branch of `lb.6` to `lb.8`; merged into the fork                                      |
+| tags `v1.5.1-lb.1` to `lb.8`, `v1.5.3-lb.9` | origin     | Source commit of each release; `lb.9` is live                                              |
+| `lantabura/v1.5.2-rc1-realtime`             | one laptop | Proof of concept of the upgrade skill. **Never deploy** (RC)                               |
+| `lantabura/r2`, `lantabura/r2-*`            | one laptop | Old work branches, merged into the fork                                                    |
 
 ## Access a maintainer needs
 

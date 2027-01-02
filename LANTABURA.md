@@ -143,6 +143,11 @@ The pieces it uses:
 The dump before a deploy is always taken; a rollback restores it only when the newer Plane brought new database
 migrations (the skill's `deploy.md`, "Rollback").
 
+## Move data from another app
+
+Read [`lantabura/migrations/README.md`](lantabura/migrations/README.md) first: the steps, the mapping, what an import straight into the
+database must do itself, how to verify, and the lessons of the earlier moves.
+
 ## Decisions
 
 - **Polling, not triggers or CDC.** A read-only role polls every 1.5 s with an overlap window. No
